@@ -8,6 +8,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='14' font-size='14'%3E%F0%9F%9A%80%3C/text%3E%3C/svg%3E">
   <!-- Fonts are self-hosted (fonts/ + @font-face in rendering/ui-tokens.css); no network font loads. -->
   <link rel="stylesheet" href="rendering/ui-tokens.css">
+  <link rel="stylesheet" href="startup-loading.css">
   <link rel="stylesheet" href="rendering/onboarding-tooltips.css">
   <link rel="stylesheet" href="rendering/revert-to-launch.css?v=oct23c">
   <link rel="stylesheet" href="construction/construction-ui.css?v=2026-09-11-vab-dialogs-replaypaperdialog-uidomscale-l10n1026-apslots1102-e8ui-replaylib1126-legsdep1129-techstats1207-burntime1209-mainctl1209">
@@ -178,6 +179,17 @@
   </script>
 </head>
 <body>
+  <div id="startup-loading" role="status" aria-live="polite" aria-label="Loading 9.8 Demo">
+    <div class="startup-loading__panel">
+      <div class="startup-loading__brand">9.8</div>
+      <div id="startup-loading-label" class="startup-loading__label">Loading game files</div>
+      <div id="startup-loading-track" class="startup-loading__track" role="progressbar" aria-label="Game loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="startup-loading-fill" class="startup-loading__fill"></div>
+      </div>
+      <div id="startup-loading-percent" class="startup-loading__percent">0%</div>
+    </div>
+  </div>
+  <script src="startup-loading.js"></script>
   <canvas id="game"></canvas>
   <canvas id="game-hud" aria-hidden="true"></canvas>
   <div id="sim-pause-overlay" role="status" aria-live="polite" aria-hidden="true">
