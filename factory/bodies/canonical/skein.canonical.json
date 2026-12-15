@@ -1,0 +1,57 @@
+{
+  "format": "factory-canonical-body-sidecar/v1",
+  "bodyKey": "skein",
+  "generatedBy": "tools/publish_body.mjs",
+  "publicationSequence": 25,
+  "facePolicy": {
+    "version": "face-by-radius-2",
+    "faceSize": 512,
+    "policyFace": 512,
+    "policyRadiusWu": 672,
+    "offPolicy": false
+  },
+  "terrain": {
+    "heightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "fragmentHeightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "heightAtlas": {
+      "url": "assets/planets/skein/canonical-surface-v1/height.png",
+      "faceSize": 512,
+      "encodeMin": -0.99,
+      "encodeSpan": 2.59
+    },
+    "canonicalGeometry": {
+      "surfaceRevision": 1,
+      "manifestPath": "assets/planets/skein/canonical-surface-v1/manifest.json",
+      "manifestSha256": "7bb00699546914ea73dd45a5e38c1d514a319eea1b43d2cbc223d671337c5513",
+      "heightSha256": "94c0fd803c5d7b46a12137a1a8f9cbb311155cc2cf5834ba98255448db4d2c01"
+    },
+    "colliderSource": "json",
+    "baseShapeGLSL": null,
+    "baseShapeFold": {
+      "valueSpace": "folded-base",
+      "relief": 0.55,
+      "baseShapeSha256": "1c185ae6f6c3bf9ef616dbda4ad95471bd95aeb04909a13f79cd770a32784ecf"
+    }
+  },
+  "publication": {
+    "bodyName": "Skein",
+    "hudLabel": "SKEIN",
+    "foundationMode": "canonical"
+  },
+  "contact": {
+    "bodyRadiusWu": 384,
+    "coverageRadiusWu": 234,
+    "halfCoverageRad": 0.1427,
+    "ring": {
+      "count": 45,
+      "anchorRad": -1.5707963267948966,
+      "forceAnchorChunk": false
+    },
+    "capture": {
+      "height": 1280,
+      "masterShortPx": 1536
+    },
+    "maxAssetBytes": 1048576,
+    "colliderSmoothing": "none"
+  }
+}

@@ -1,0 +1,1 @@
+var PartGlobals={jointBreakThreshold:75};

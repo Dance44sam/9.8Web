@@ -1,0 +1,47 @@
+{
+  "format": "factory-canonical-body-sidecar/v1",
+  "bodyKey": "nacre",
+  "generatedBy": "tools/publish_body.mjs",
+  "publicationSequence": 15,
+  "facePolicy": {
+    "version": "face-by-radius-2",
+    "faceSize": 512,
+    "policyFace": 512,
+    "policyRadiusWu": 1280,
+    "offPolicy": false
+  },
+  "terrain": {
+    "heightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "fragmentHeightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "heightAtlas": {
+      "url": "assets/planets/nacre/canonical-surface-v1/height.png",
+      "faceSize": 512,
+      "encodeMin": -0.23,
+      "encodeSpan": 0.27
+    },
+    "canonicalGeometry": {
+      "surfaceRevision": 2,
+      "manifestPath": "assets/planets/nacre/canonical-surface-v1/manifest.json",
+      "manifestSha256": "d400e0b6875679a715f2d1f0332bbd3d7e9ee1a1bacbfc09adb6a8258824c846",
+      "heightSha256": "9f6fbb3399fe48ee1eb493d28284992265780fbba0cdf64cf0fe250c79ac3ac1"
+    },
+    "colliderSource": "json"
+  },
+  "publication": {
+    "bodyName": "Nacre",
+    "hudLabel": "NACRE",
+    "foundationMode": "canonical"
+  },
+  "contact": {
+    "bodyRadiusWu": 1280,
+    "halfCoverageRad": 0.0354,
+    "ring": {
+      "count": 148,
+      "anchorRad": -1.5707963267948966,
+      "forceAnchorChunk": false
+    },
+    "capture": null,
+    "maxAssetBytes": 2097152,
+    "colliderSmoothing": "none"
+  }
+}

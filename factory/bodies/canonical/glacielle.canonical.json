@@ -1,0 +1,57 @@
+{
+  "format": "factory-canonical-body-sidecar/v1",
+  "bodyKey": "glacielle",
+  "generatedBy": "tools/publish_body.mjs",
+  "publicationSequence": 27,
+  "facePolicy": {
+    "version": "face-by-radius-2",
+    "faceSize": 1024,
+    "policyFace": 1024,
+    "policyRadiusWu": 3238.87923281,
+    "offPolicy": false
+  },
+  "terrain": {
+    "heightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "fragmentHeightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "heightAtlas": {
+      "url": "assets/planets/glacielle/canonical-surface-v1/height.png",
+      "faceSize": 1024,
+      "encodeMin": -0.74,
+      "encodeSpan": 3.44
+    },
+    "canonicalGeometry": {
+      "surfaceRevision": 1,
+      "manifestPath": "assets/planets/glacielle/canonical-surface-v1/manifest.json",
+      "manifestSha256": "0f504be6cfc568f52341dbe881fd786f78a8309386fec543f39602042783853e",
+      "heightSha256": "6e2c0a914ad2ddf6653c45ae49e002d164888b1c5e922673639e00747ecdebf7"
+    },
+    "colliderSource": "json",
+    "baseShapeGLSL": null,
+    "baseShapeFold": {
+      "valueSpace": "folded-base",
+      "relief": 0.35,
+      "baseShapeSha256": "0799f29884dd22c3f359c7c5536b757e5e21a707bfeca9ac24c3f047d8ee1536"
+    }
+  },
+  "publication": {
+    "bodyName": "Glacielle",
+    "hudLabel": "GLACIELLE",
+    "foundationMode": "canonical"
+  },
+  "contact": {
+    "bodyRadiusWu": 2880,
+    "coverageRadiusWu": 2437,
+    "halfCoverageRad": 0.0167,
+    "ring": {
+      "count": 334,
+      "anchorRad": -1.5707963267948966,
+      "forceAnchorChunk": false
+    },
+    "capture": {
+      "height": 768,
+      "masterShortPx": 1536
+    },
+    "maxAssetBytes": 4194304,
+    "colliderSmoothing": "none"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "9-8-demo-web",
+  "version": "0.6.47-web.2",
+  "private": true,
+  "description": "Browser port of the 9.8 Steam demo renderer",
+  "scripts": {
+    "dev": "node server.cjs",
+    "start": "node server.cjs",
+    "build": "node build.cjs",
+    "build:lite": "node build.cjs --lite",
+    "preview": "node server.cjs --root dist",
+    "preview:lite": "node server.cjs --root dist-lite"
+  }
+}

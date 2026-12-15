@@ -1,0 +1,47 @@
+{
+  "format": "factory-canonical-body-sidecar/v1",
+  "bodyKey": "nyxspring",
+  "generatedBy": "tools/publish_body.mjs",
+  "publicationSequence": 12,
+  "facePolicy": {
+    "version": "face-by-radius-2",
+    "faceSize": 512,
+    "policyFace": 512,
+    "policyRadiusWu": 1024,
+    "offPolicy": false
+  },
+  "terrain": {
+    "heightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "fragmentHeightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "heightAtlas": {
+      "url": "assets/planets/nyxspring/canonical-surface-v1/height.png",
+      "faceSize": 512,
+      "encodeMin": -0.16,
+      "encodeSpan": 0.23
+    },
+    "canonicalGeometry": {
+      "surfaceRevision": 2,
+      "manifestPath": "assets/planets/nyxspring/canonical-surface-v1/manifest.json",
+      "manifestSha256": "4fdefe44ff67229af27cd39a3a45dc4134ea2ebf880efe98b8b802892710bfb9",
+      "heightSha256": "64f36f1c9f5e8d6bed4d8ca8438fb7b039d70770796f41db61f40d39cdf4df5d"
+    },
+    "colliderSource": "json"
+  },
+  "publication": {
+    "bodyName": "Nyxspring",
+    "hudLabel": "NYXSPRING",
+    "foundationMode": "canonical"
+  },
+  "contact": {
+    "bodyRadiusWu": 1024,
+    "halfCoverageRad": 0.0441,
+    "ring": {
+      "count": 119,
+      "anchorRad": -1.5707963267948966,
+      "forceAnchorChunk": false
+    },
+    "capture": null,
+    "maxAssetBytes": 1572864,
+    "colliderSmoothing": "none"
+  }
+}

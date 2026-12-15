@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Rocket Assembly Prototype</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: radial-gradient(circle at 40% 20%, #1a2337, #05070f 65%);
+        --panel: rgba(12, 16, 28, 0.94);
+        --panel-border: rgba(120, 220, 255, 0.16);
+        --panel-soft: rgba(9, 13, 20, 0.86);
+        --grid-line: rgba(120, 220, 255, 0.12);
+        --grid-highlight: rgba(120, 220, 255, 0.22);
+        --text: #e8f3ff;
+        --muted: rgba(200, 220, 240, 0.72);
+        --accent: #7cd7ff;
+        --success: #8fffd0;
+        --warning: #ffb870;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+        padding: clamp(24px, 4vw, 40px);
+      }
+
+      header {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        max-width: 960px;
+      }
+
+      header h1 {
+        margin: 0;
+        font-size: clamp(2.1rem, 3vw, 2.8rem);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      header p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.6;
+        max-width: 720px;
+      }
+
+      main.layout {
+        display: grid;
+        grid-template-columns: minmax(280px, 320px) minmax(320px, 1fr);
+        gap: clamp(20px, 3vw, 32px);
+      }
+
+      aside.control-panel {
+        background: var(--panel);
+        border: 1px solid var(--panel-border);
+        border-radius: 20px;
+        padding: clamp(18px, 3vw, 28px);
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        box-shadow: 0 24px 38px rgba(0, 0, 0, 0.35);
+      }
+
+      .panel-section {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .panel-section h2 {
+        margin: 0;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: rgba(180, 225, 255, 0.85);
+      }
+
+      .parts-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .part-button {
+        border: 1px solid transparent;
+        border-radius: 14px;
+        padding: 10px 12px;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 12px;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.04);
+        color: inherit;
+        cursor: pointer;
+        text-align: left;
+        transition: border 0.2s ease, background 0.2s ease, transform 0.2s ease;
+      }
+
+      .part-button:hover {
+        border-color: rgba(120, 220, 255, 0.28);
+        transform: translateY(-1px);
+      }
+
+      .part-button.selected {
+        border-color: var(--accent);
+        background: rgba(120, 220, 255, 0.12);
+        box-shadow: 0 0 0 1px rgba(120, 220, 255, 0.16);
+      }
+
+      .part-button canvas {
+        background: rgba(8, 12, 20, 0.82);
+        border-radius: 10px;
+        image-rendering: crisp-edges;
+      }
+
+      .part-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .part-meta strong {
+        font-size: 0.95rem;
+        letter-spacing: 0.04em;
+      }
+
+      .part-meta span {
+        color: var(--muted);
+        font-size: 0.75rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      dl.stat-grid {
+        margin: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 16px;
+      }
+
+      dl.stat-grid dt {
+        font-size: 0.7rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      dl.stat-grid dd {
+        margin: 4px 0 0;
+        font-weight: 600;
+        font-size: 1.05rem;
+        display: flex;
+        gap: 6px;
+        align-items: baseline;
+      }
+
+      .stat-delta[data-delta="positive"] {
+        color: var(--success);
+      }
+
+      .stat-delta[data-delta="negative"] {
+        color: var(--warning);
+      }
+
+      .stat-delta[data-delta="baseline"] {
+        color: rgba(180, 215, 240, 0.6);
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .modal-shell {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 50;
+      }
+
+      .modal-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(3, 7, 14, 0.72);
+        backdrop-filter: blur(6px);
+      }
+
+      .modal-panel {
+        position: relative;
+        width: min(460px, calc(100vw - 32px));
+        background: var(--panel);
+        border: 1px solid var(--panel-border);
+        border-radius: 20px;
+        padding: 22px;
+        box-shadow: 0 24px 38px rgba(0, 0, 0, 0.35);
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .modal-panel h3 {
+        margin: 0;
+        font-size: 1rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .modal-panel p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .modal-actions {
+        display: flex;
+        gap: 10px;
+      }
+
+      .modal-actions button {
+        flex: 1;
+      }
+
+      button.primary,
+      button.secondary {
+        padding: 10px 14px;
+        border-radius: 12px;
+        border: none;
+        font-size: 0.95rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      }
+
+      button.primary {
+        background: linear-gradient(135deg, rgba(120, 220, 255, 0.85), rgba(120, 220, 255, 0.55));
+        color: #04101d;
+      }
+
+      button.primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 12px 22px rgba(120, 220, 255, 0.25);
+      }
+
+      button.secondary {
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--text);
+      }
+
+      button.secondary:hover {
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .status-message {
+        min-height: 1.4rem;
+        font-size: 0.82rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .status-message.success {
+        color: var(--success);
+      }
+
+      .status-message.warning {
+        color: var(--warning);
+      }
+
+      section.workspace {
+        background: var(--panel-soft);
+        border: 1px solid var(--panel-border);
+        border-radius: 24px;
+        padding: clamp(18px, 3vw, 28px);
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        box-shadow: inset 0 0 0 1px rgba(120, 220, 255, 0.05), 0 24px 40px rgba(0, 0, 0, 0.32);
+      }
+
+      .canvas-shell {
+        position: relative;
+        align-self: center;
+        background: rgba(2, 6, 12, 0.9);
+        border-radius: 16px;
+        padding: 16px;
+        box-shadow: inset 0 0 0 1px rgba(120, 220, 255, 0.08);
+      }
+
+      canvas#grid {
+        display: block;
+        image-rendering: crisp-edges;
+      }
+
+      .workspace-hint {
+        font-size: 0.8rem;
+        color: var(--muted);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        text-align: center;
+      }
+
+      @media (max-width: 900px) {
+        main.layout {
+          grid-template-columns: 1fr;
+        }
+        .canvas-shell {
+          margin: 0 auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Alpha Prime Assembly Menu</h1>
+      <p>
+        Stack modular components that match the rocket perched on Alpha Prime 1.
+        Every sprite and collider is code-drawn from the same palette as the
+        in-game craft. Left click the canvas to add the selected part to the
+        central column, right click to remove a module and anything above it.
+      </p>
+    </header>
+    <main class="layout">
+      <aside class="control-panel">
+        <section class="panel-section">
+          <h2>Parts Palette</h2>
+          <div class="parts-list" id="parts-list"></div>
+        </section>
+        <section class="panel-section">
+          <h2>Stack Totals</h2>
+          <dl class="stat-grid" id="stat-grid"></dl>
+        </section>
+        <section class="panel-section actions">
+          <button class="secondary" id="clear-btn" type="button">Clear Assembly</button>
+          <button class="primary" id="export-btn" type="button">Export to Alpha Prime 1</button>
+          <p class="status-message" id="status">Ready for assembly.</p>
+        </section>
+      </aside>
+      <section class="workspace">
+        <div class="canvas-shell">
+          <canvas id="grid" width="360" height="720"></canvas>
+        </div>
+        <div class="workspace-hint">
+          Central stack is locked to the pad footprint. Attach parts sequentially
+          from the engine upward.
+        </div>
+      </section>
+    </main>
+    <div class="modal-shell" id="pad-warning-modal" aria-hidden="true">
+      <div class="modal-backdrop" id="pad-warning-backdrop"></div>
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="pad-warning-title">
+        <h3 id="pad-warning-title">Pad Occupied</h3>
+        <p id="pad-warning-message"></p>
+        <div class="modal-actions">
+          <button class="primary" id="pad-warning-confirm" type="button">Remove Vehicle</button>
+          <button class="secondary" id="pad-warning-cancel" type="button">Cancel Launch</button>
+        </div>
+      </div>
+    </div>
+    <script type="module">import{PARTS as t,DEFAULT_CELL_SIZE as e,drawPart as n,getPartById as a,computePartTotals as o,STAT_ORDER as i,STAT_META as s,formatStatValue as c}from"./parts.js";const r=12,l=e,d=Math.floor(1),u="rocket-assembly/last-design",f="index.html",h=o(["basic-engine","basic-tank","basic-nosecone"]),p=[];let m=t[0]?.id??null,g=null,y=null,w="idle";const b=document.getElementById("parts-list"),x=document.getElementById("status"),v=document.getElementById("stat-grid"),k=document.getElementById("export-btn"),M=document.getElementById("clear-btn"),S=document.getElementById("pad-warning-modal"),I=document.getElementById("pad-warning-message"),L=document.getElementById("pad-warning-confirm"),E=document.getElementById("pad-warning-cancel"),R=document.getElementById("pad-warning-backdrop"),P=document.getElementById("grid"),C=P.getContext("2d"),A=window.devicePixelRatio||1;P.width=3*l*A,P.height=r*l*A,P.style.width=3*l+"px",P.style.height=r*l+"px",C.scale(A,A);const B=new Map;for(const t of i){const e=s[t];if(!e)continue;const n=document.createElement("dt");n.textContent=e.label;const a=document.createElement("dd");a.innerHTML=`<span class="stat-value" data-key="${t}">0</span><span class="stat-delta" data-delta="baseline"></span>`,v.append(n,a),B.set(t,{value:a.querySelector(".stat-value"),delta:a.querySelector(".stat-delta")})}const O=[];for(const a of t){const t=document.createElement("button");t.className="part-button",t.type="button",t.dataset.partId=a.id;const o=document.createElement("canvas"),i=o.getContext("2d"),s=.9*e;o.width=Math.ceil(a.size.width*s+24),o.height=Math.ceil(a.size.height*s+24),i.translate(12,12),n(i,a,s,{drawAttachmentGuides:!0}),t.append(o);const c=document.createElement("div");c.className="part-meta",c.innerHTML=`<strong>${a.name}</strong><span>${a.type}</span>`,t.append(c),t.addEventListener("click",()=>{m=a.id,z(),_(`${a.name} selected.`,"info")}),O.push(t),b.append(t)}function z(){for(const t of O)t.dataset.partId===m?t.classList.add("selected"):t.classList.remove("selected")}function D(){const t=3*l,e=r*l;C.clearRect(0,0,t,e),C.fillStyle="rgba(6, 10, 18, 0.92)",C.fillRect(0,0,t,e),C.strokeStyle="rgba(120, 220, 255, 0.08)",C.lineWidth=1;for(let t=0;t<=3;t++){const n=t*l;C.beginPath(),C.moveTo(n+.5,0),C.lineTo(n+.5,e),C.stroke()}for(let e=0;e<=r;e++){const n=e*l;C.beginPath(),C.moveTo(0,n+.5),C.lineTo(t,n+.5),C.stroke()}const o=d*l;C.fillStyle="rgba(120, 220, 255, 0.08)",C.fillRect(o,10*l,l,2*l),C.fillStyle="rgba(120, 220, 255, 0.18)",C.fillRect(o-.35*l,11*l+6,1.7*l,6);const i=[...p].sort((t,e)=>t.y-e.y);for(const t of i){const e=a(t.id);e&&n(C,e,l,{offsetX:t.x*l,offsetY:t.y*l,drawAttachmentGuides:!0})}}function T(t,e){const n=s[t];if(!n)return"";const a=n.precision??0,o=Math.abs(e).toFixed(a);if(Math.abs(e)<Math.pow(10,-(a+2)))return"stock";return`${e>0?"+":"−"}${o}${n.unit?` ${n.unit}`:""}`}function $(){const t=o(p.map(t=>t.id));for(const[e,n]of B){const a=t[e]??0;n.value.textContent=c(e,a);const o=a-(h[e]??0);Math.abs(o)<.001?(n.delta.textContent="stock",n.delta.dataset.delta="baseline"):(n.delta.textContent=T(e,o),n.delta.dataset.delta=o>0?"positive":"negative")}}function N(t,e){const{x:n,y:o}=e,{width:i,height:s}=t.size;if(n<0||o<0||n+i>3||o+s>r)return!1;for(const n of p){const o=a(n.id);if(o&&G(e,t.size,n,o.size))return!1}const c=o+s===r,l=U(e,t.size,"below"),d=U(e,t.size,"above");if(c){if(!t.attachment?.bottom)return!1}else if(!l.length)return!1;for(const e of l){const n=a(e.id);if(!n?.attachment?.top||!t.attachment?.bottom)return!1}for(const e of d){const n=a(e.id);if(!n?.attachment?.bottom||!t.attachment?.top)return!1}return!0}function G(t,e,n,a){return t.x<n.x+a.width&&t.x+e.width>n.x&&t.y<n.y+a.height&&t.y+e.height>n.y}function U(t,e,n){const o=[],i=t.y,s=t.y+e.height,c=t.x,r=t.x+e.width;for(const t of p){const e=a(t.id);if(!e)continue;const l=t.y,d=t.y+e.size.height,u=t.x,f=t.x+e.size.width;Math.min(r,f)-Math.max(c,u)<=0||("below"===n&&d===i||"above"===n&&l===s)&&o.push(t)}return o}function F(t=!1){const e={version:1,grid:{cols:3,rows:r,cellSize:l},placements:p.map(t=>({id:t.id,x:t.x,y:t.y}))};return t&&(e.totals=o(p.map(t=>t.id)),e.createdAt=Date.now()),e}function J(){const t=F(!0);try{localStorage.setItem(u,JSON.stringify(t))}catch(t){console.warn("[assembly] Failed to persist design",t)}}function _(t,e="info"){x.textContent=t,x.classList.remove("success","warning"),"success"===e?x.classList.add("success"):"warning"===e&&x.classList.add("warning")}function V(){y=null,S&&(S.style.display="none",S.setAttribute("aria-hidden","true"))}function X(t,e){const{totals:n}=e,a=t?.ship;if(!a)return!1;try{if("waiting"===w)return"pending-confirm";if("canceled"===w)return"canceled";if("function"==typeof t.getLaunchPadOccupant){const n=t.getLaunchPadOccupant(0,{excludeVehicleId:a.id});if(n){const a="function"==typeof t.getLaunchPadOccupantLabel?t.getLaunchPadOccupantLabel(n):"Vehicle";return o=`${a} is sitting on Alpha Prime 1. Remove this vehicle and continue launch?`,y="function"==typeof(i=()=>{"function"==typeof t.removeLaunchPadOccupant&&t.removeLaunchPadOccupant(n),!0===X(t,e)&&_("Design exported to Alpha Prime 1. Switch to the game to fly it!","success")})?i:null,w="waiting",I&&(I.textContent=o),S&&(S.style.display="flex",S.setAttribute("aria-hidden","false")),_("Alpha Prime 1 is occupied.","warning"),"pending-confirm"}}"number"==typeof n.thrust&&n.thrust>0&&(a.thrustPower=n.thrust),"number"==typeof n.fuelCapacity&&n.fuelCapacity>0&&(a.fuelMax=n.fuelCapacity,a.fuel=Math.min(a.fuelMax,a.fuelMax)),"number"==typeof n.heatMax&&n.heatMax>0&&(a.heatMax=n.heatMax,a.heat=Math.min(a.heat,a.heatMax)),a.hitRadius&&(a.hitRadius=a.hitRadius),a.hue=190;const s=t.launchPlatforms?.[0],c=s?.parentIndex??s?.planet??0,r="planet"===s?.parentType?t.planets?.[c]:t.planets?.[0];if(s&&r){const e="function"==typeof t._getShipOnPadSurfR?t._getShipOnPadSurfR(r,s):r.r+s.thickness+3+(a.hitRadius||a.hitR||10)+.6,n=s.angle??-Math.PI/2;a.x=r.x+Math.cos(n)*e,a.y=r.y+Math.sin(n)*e,a.vx=0,a.vy=0,a.angle=n,a.angVel=0,a.landed=!0,a.landedBody={kind:"platform",index:0,surfaceR:e,angleOnBody:n}}if(t.__lastImportedRocketDesign=e,"function"==typeof t.addToast)try{t.addToast("Custom assembly imported from hangar.",0)}catch(t){console.warn("[assembly] addToast failed",t)}return!0}catch(t){return console.warn("[assembly] Failed to apply design",t),!1}var o,i}L&&L.addEventListener("click",()=>{const t=y;V(),w="idle",t&&t()}),E&&E.addEventListener("click",()=>{V(),w="canceled",_("Launch canceled: pad occupied.","warning")}),R&&R.addEventListener("click",()=>{V(),w="canceled",_("Launch canceled: pad occupied.","warning")}),window.applyStoredRocketDesign=function(t=window.opener||window.parent||window){const e=localStorage.getItem(u);if(!e)return console.warn("[assembly] No stored design to apply."),!1;try{const n=JSON.parse(e);if(!n)return!1;if(X(t,n))return console.log("[assembly] Custom rocket applied to game window."),!0}catch(t){console.warn("[assembly] Unable to parse stored design",t)}return!1},P.addEventListener("click",function(t){const e=P.getBoundingClientRect(),n=(t.clientX,e.left,t.clientY-e.top);!function(t){if(!m)return void _("Select a part before placing.","warning");const e=a(m);if(!e)return void _("Unknown part selected.","warning");const n=d,o=Math.max(0,Math.min(t,r-e.size.height)),i={id:e.id,x:n,y:o};N(e,i)?(p.push(i),p.sort((t,e)=>t.y-e.y),J(),D(),$(),_(`${e.name} anchored to the stack.`,"success")):_("Invalid placement. Parts must stack from the engine upward.","warning")}(Math.floor(n/e.height*r))}),P.addEventListener("contextmenu",function(t){t.preventDefault();const e=P.getBoundingClientRect(),n=t.clientX-e.left,o=t.clientY-e.top,i=function(t,e){for(const n of p){const o=a(n.id);if(o&&t>=n.x&&t<n.x+o.size.width&&e>=n.y&&e<n.y+o.size.height)return n}return null}(Math.floor(n/e.width*3),Math.floor(o/e.height*r));i?function(t){if(!t)return!1;const e=t.y;let n=!1;for(let t=p.length-1;t>=0;t-=1)p[t].y<=e&&(p.splice(t,1),n=!0);n&&(J(),D(),$(),_("Removed segment and everything above it.","info"))}(i):_("No module to remove at that position.","warning")}),M.addEventListener("click",()=>{p.length=0,J(),D(),$(),_("Assembly cleared.","info")}),k.addEventListener("click",function(){if(!p.length)return void _("Place at least one part before exporting.","warning");const t=F(!0);try{localStorage.setItem(u,JSON.stringify(t))}catch(t){console.warn("[assembly] Unable to persist export",t)}_("Design saved. Attempting to sync with Alpha Prime 1...","info"),function(t){g&&(clearInterval(g),g=null);let e=null;try{e=window.open(f,"alpha-prime-a")}catch(t){console.warn("[assembly] window.open blocked",t)}if(!e)return void _("Game window blocked. Open index.html and run applyStoredRocketDesign() from the console.","warning");const n=()=>{try{if(!e||e.closed)return _("Game window closed before import completed.","warning"),"done";if(e.ship&&e.planets&&e.launchPlatforms){const n=X(e,t);return!0===n?(_("Design exported to Alpha Prime 1. Switch to the game to fly it!","success"),"done"):"pending-confirm"===n?"pending":"canceled"===n?"done":"blocked"}}catch(t){return console.warn("[assembly] Unable to access game window",t),"blocked"}return"pending"},a=n();if("done"===a)return;if("blocked"===a)return void _("Could not sync automatically. Use applyStoredRocketDesign() inside the game window.","warning");let o=0;g=setInterval(()=>{o+=1;const t=n();("done"===t||"blocked"===t||o>40)&&(clearInterval(g),g=null,"blocked"===t?_("Auto-sync failed. Call applyStoredRocketDesign() from the game console.","warning"):"done"!==t&&_("Gave up waiting for the game window. Design remains saved locally.","warning"))},500)}(t)}),z(),function(){const t=localStorage.getItem(u);if(t)try{const e=JSON.parse(t);if(!e||!Array.isArray(e.placements))return;if(3!==e.grid?.cols||e.grid?.rows!==r)return;p.length=0;const n=[...e.placements].sort((t,e)=>e.y-t.y);for(const t of n){const e=a(t.id);if(!e)continue;const n={id:e.id,x:0|t.x,y:0|t.y};N(e,n)&&p.push(n)}p.sort((t,e)=>t.y-e.y),D(),$(),p.length&&_("Restored last saved assembly.","info")}catch(t){console.warn("[assembly] Failed to restore design",t)}}(),D(),$();</script>
+  </body>
+</html>

@@ -1,0 +1,178 @@
+/* Paper-instrument pass (2026-08-29): these surfaces read the shared --ui-*
+   tokens, which are still the night set, so the roots pin the paper palette
+   locally (the flight-control.css pattern). Amber follow-up accents fold
+   into rust; gold identity becomes brass. */
+#playtest-survey-overlay, .odf-panel, #ops-dock .od-icon.od-feedback {
+  --ui-bg: #F4F3F0;
+  --ui-surface: #ECE9E1;
+  --ui-surface-raised: #FDFBF5;
+  --ui-border: #B3ADA2;
+  --ui-border-bright: #8F8A82;
+  --ui-hairline: #DDD9D0;
+  --ui-text-1: #28241E;
+  --ui-text-2: #5E584F;
+  --ui-text-3: #948D80;
+  --ui-gold: #8A6A1C;
+  --ui-gold-rule: rgba(138, 106, 28, 0.35);
+  --ui-cyan: #B04A11;
+  --ui-amber: #B04A11;
+  --ui-ok: #8A6A1C;
+  --ui-warn: #9B2C15;
+  /* Form roles (2026-09-30 dark treatment). Paper values are exactly what
+     these rules rendered as literals before; UITheme projects the dark
+     set inline on each scope root (rendering/ui-tokens.js NAMES_UI). */
+  --ui-on-accent: #FDFBF5;
+  --ui-accent-wash: rgba(176, 74, 17, 0.10);
+  --ui-gold-wash: rgba(138, 106, 28, 0.10);
+  --ui-gold-tint: rgba(138, 106, 28, 0.06);
+  --ui-scrim: rgba(5, 8, 13, 0.82);
+  --ui-placeholder: #757575;
+  --ui-color-scheme: normal;
+  --ui-radius: 0;
+  --ui-radius-lg: 0;
+}
+
+/* Timed playtest forms and the permanent Ops Dock feedback composer. Uses the
+   game's UI token system: flat controls, hairline rules, display headings. */
+
+#playtest-survey-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  overflow: auto;
+  background: var(--ui-scrim);
+  color: var(--ui-text-1);
+  color-scheme: var(--ui-color-scheme);
+  font-family: var(--ui-font);
+  pointer-events: auto;
+}
+.pts-card {
+  width: min(680px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  box-sizing: border-box;
+  overflow-y: auto;
+  padding: 24px;
+  background: var(--ui-bg);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-lg);
+  box-shadow: 6px 7px 0 rgba(18, 14, 6, 0.28);
+}
+.pts-eyebrow {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--ui-gold-rule);
+  color: var(--ui-gold);
+  font-family: var(--ui-font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.pts-card h2 { margin: 13px 0 4px; font: 700 28px/1.1 var(--ui-font-display); }
+.pts-intro { margin: 0 0 16px; color: var(--ui-text-2); font-size: 14px; }
+.pts-question { margin: 0; padding: 16px 0; border: 0; border-top: 1px solid var(--ui-hairline); }
+.pts-question legend { width: 100%; padding: 0 0 11px; color: var(--ui-text-1); font-size: 15px; font-weight: 700; }
+.pts-question legend span { color: var(--ui-text-3); font-weight: 400; }
+.pts-rating { display: grid; grid-template-columns: repeat(5, minmax(44px, 1fr)); gap: 8px; }
+.pts-rating label input, .pts-labelled-scale label input, .pts-check input { position: absolute; opacity: 0; pointer-events: none; }
+.pts-rating label span {
+  display: grid; place-items: center; min-height: 40px;
+  border: 1px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text-2); cursor: pointer;
+}
+.pts-rating label input:checked + span, .pts-rating label input:focus-visible + span {
+  border-color: var(--ui-cyan); color: var(--ui-cyan); background: var(--ui-accent-wash);
+}
+.pts-anchors { display: flex; justify-content: space-between; gap: 16px; margin-top: 8px; color: var(--ui-text-3); font-size: 11px; }
+.pts-labelled-scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.pts-labelled-scale label span {
+  display: flex; min-height: 64px; box-sizing: border-box; flex-direction: column; gap: 4px; padding: 8px;
+  border: 1px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text-2); font-size: 11px; cursor: pointer;
+}
+.pts-labelled-scale label b { color: var(--ui-text-1); font-family: var(--ui-font-mono); font-size: 13px; }
+.pts-labelled-scale input:checked + span, .pts-labelled-scale input:focus-visible + span { border-color: var(--ui-cyan); color: var(--ui-text-1); background: var(--ui-accent-wash); }
+.pts-labelled-scale input:checked + span b { color: var(--ui-cyan); }
+.pts-followup { margin: 0 0 4px 16px; padding: 16px; border: 1px solid var(--ui-border); background: var(--ui-gold-tint); }
+.pts-followup legend { color: var(--ui-amber); }
+.pts-followup[hidden] { display: none; }
+.pts-check { display: flex; margin: 6px 0; }
+.pts-check span { position: relative; padding: 5px 8px 5px 30px; color: var(--ui-text-2); cursor: pointer; }
+.pts-check span::before { content: ''; position: absolute; left: 5px; top: 6px; width: 14px; height: 14px; border: 1px solid var(--ui-border-bright); background: var(--ui-surface); }
+.pts-check input:checked + span::before { border-color: var(--ui-amber); background: var(--ui-amber); }
+.pts-check input:checked + span::after { content: ''; position: absolute; left: 10px; top: 8px; width: 4px; height: 8px; border: solid var(--ui-on-accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+/* Optional prose inside the clarity follow-up. Borrows the composer's field
+   treatment so the two writing surfaces read as one control, and stays in the
+   follow-up's amber accent rather than introducing a third focus colour. */
+.pts-freetext { display: block; margin-top: 12px; }
+.pts-freetext > span { display: block; margin-bottom: 6px; color: var(--ui-text-2); font-size: 12px; }
+.pts-freetext > span b { color: var(--ui-text-3); font-weight: 400; }
+.pts-freetext textarea {
+  display: block; width: 100%; min-height: 66px; resize: vertical; box-sizing: border-box; padding: 9px 10px;
+  border: 1px solid var(--ui-border-bright); border-radius: var(--ui-radius); outline: none;
+  background: var(--ui-surface-raised); color: var(--ui-text-1); font: 13px/1.45 var(--ui-font);
+}
+.pts-freetext textarea:focus { border-color: var(--ui-amber); }
+.pts-freetext textarea::placeholder { color: var(--ui-placeholder); }
+.pts-status { min-height: 20px; color: var(--ui-warn); font-size: 12px; }
+.pts-actions { display: flex; justify-content: flex-end; gap: 10px; padding-top: 12px; border-top: 1px solid var(--ui-gold-rule); }
+.pts-actions button, .odf-panel button {
+  min-height: 40px; padding: 0 16px; border: 1px solid var(--ui-border-bright); border-radius: var(--ui-radius);
+  background: var(--ui-surface); color: var(--ui-text-1); font: 700 13px var(--ui-font); cursor: pointer;
+}
+.pts-actions .pts-primary { border-color: var(--ui-cyan); background: var(--ui-cyan); color: var(--ui-on-accent); }
+.pts-actions button:focus-visible, .pts-actions button:hover { border-color: var(--ui-cyan); }
+
+#ops-dock .od-icon.od-feedback { color: var(--ui-gold); border-color: var(--ui-gold-rule); }
+#ops-dock .od-icon.od-feedback:hover, #ops-dock .od-icon.od-feedback.od-active { color: var(--ui-gold); border-color: var(--ui-gold); background: var(--ui-gold-wash); }
+.odf-panel { width: 360px; max-width: calc(100vw - 92px); box-sizing: border-box; user-select: text; color-scheme: var(--ui-color-scheme); }
+/* The X in the top right corner, matching #ods-techtree .tta-x: square, one
+   hairline, no glow. The eyebrow takes margin-left:auto so it and the X sit
+   together at the right; without it the head’s space-between would strand
+   "Optional" in the middle. The rule has to out-specify .odf-panel button,
+   which is a 40px-tall form button. */
+#ops-feedback-panel .odf-head .ods-head-r { margin-left: auto; }
+#ops-feedback-panel .odf-x {
+  align-self: center;
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  flex: 0 0 20px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--ui-hairline);
+  border-radius: 0;
+  color: var(--ui-text-2);
+  font: 14px/1 var(--ui-font, system-ui, sans-serif);
+  cursor: pointer;
+}
+#ops-feedback-panel .odf-x:hover,
+#ops-feedback-panel .odf-x:focus-visible {
+  border-color: var(--ui-border-bright);
+  color: var(--ui-text-1);
+  outline: none;
+}
+.odf-panel .odf-head { color: var(--ui-gold); border-color: var(--ui-gold-rule); }
+.odf-copy { margin: 0 0 12px; color: var(--ui-text-2); font-size: 13px; line-height: 1.4; }
+.odf-panel label { display: block; margin-bottom: 6px; color: var(--ui-text-1); font-size: 12px; font-weight: 700; }
+.odf-panel textarea {
+  display: block; width: 100%; min-height: 150px; resize: vertical; box-sizing: border-box; padding: 10px;
+  border: 1px solid var(--ui-border-bright); border-radius: var(--ui-radius); outline: none;
+  background: var(--ui-surface-raised); color: var(--ui-text-1); font: 13px/1.45 var(--ui-font);
+}
+.odf-panel textarea:focus { border-color: var(--ui-gold); }
+.odf-panel textarea::placeholder { color: var(--ui-placeholder); }
+.odf-meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; color: var(--ui-text-3); font-size: 10px; }
+.odf-meta [data-count] { flex: 0 0 auto; font-family: var(--ui-font-mono); }
+.odf-privacy { margin: 10px 0 0; color: var(--ui-text-3); font-size: 11px; line-height: 1.4; }
+.odf-status { min-height: 20px; margin-top: 7px; color: var(--ui-ok); font-size: 12px; }
+.odf-status.odf-error { color: var(--ui-warn); }
+.odf-panel button { width: 100%; border-color: var(--ui-gold); background: var(--ui-gold); color: var(--ui-on-accent); }
+.odf-panel button:disabled { opacity: 0.55; cursor: wait; }
+
+@media (max-width: 620px) {
+  #playtest-survey-overlay { padding: 8px; place-items: start center; }
+  .pts-card { width: calc(100vw - 16px); max-height: calc(100vh - 16px); padding: 16px; }
+  .pts-labelled-scale { grid-template-columns: 1fr; }
+  .pts-labelled-scale label span { min-height: 0; flex-direction: row; align-items: baseline; }
+}

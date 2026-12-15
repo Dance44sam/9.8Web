@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "note": "VISUAL-ONLY VAB-body-only mockup manifest. No gameplay system depends on this.",
+  "scope": "stableOnlineVABBodyOnly",
+  "framePolicy": "USER DECISION 2026-06-01 'span the range': v1 stays in the current W30xH44 frame; v2 leans into the user concept art (roof dish rises above the cap, green band added); v3 is a heavier structural reading. Skirt/foundation/construction phases/rise-collapse/crane/dust/shop all stay in the existing 2D systems.",
+  "axis": {
+    "surfaceOut": "+Y",
+    "foundation": "-Y",
+    "tangent": "X",
+    "depth": "Z"
+  },
+  "units": "blender",
+  "family": "vab",
+  "origin": "baseContactCenter",
+  "nominalGameWidth": 30,
+  "nominalGameHeight": 44,
+  "approvalView": "fixed in-game-style orthographic front elevation (no tilt/orbit)",
+  "neonCounterpart": {
+    "renderer": "rendering/ui-infrastructure.js:drawVABAdjacent (~4291), online phase 4",
+    "preservedTraits": [
+      "tall rectangular mass (vabW=30 x vabH=44)",
+      "thick corner structure",
+      "one large central assembly bay door",
+      "roof cap + compact roof equipment",
+      "cool blue/cyan online status identity (kept restrained on real materials)"
+    ]
+  },
+  "variants": [
+    {
+      "id": "v1_faithful",
+      "label": "V1 - Faithful In-Frame",
+      "description": "VAB body only: cool-steel mass rebuilt as tactile slabs, bifold bay door, side cyan window slots, compact antenna/sensor mast. Stays inside the current W30xH44 frame.",
+      "model": "assets/3d/buildings/vab_faithful_v1_faithful.glb"
+    },
+    {
+      "id": "v2_concept_hangar",
+      "label": "V2 - Concept Hangar",
+      "description": "VAB body only: gray paneled body, green painted lower band, segmented sectional bay door, white roof satellite dish, yellow corner beacon. The user concept art realized.",
+      "model": "assets/3d/buildings/vab_faithful_v2_concept_hangar.glb"
+    },
+    {
+      "id": "v3_heavy",
+      "label": "V3 - Heavy Structural",
+      "description": "VAB body only: exposed corner pylons, heavy header beam + door guide rails, dark kick band, roof service curb with sensor mast + small dish. Assembly building with visible bones.",
+      "model": "assets/3d/buildings/vab_faithful_v3_heavy.glb"
+    },
+    {
+      "id": "v3_readability_pass",
+      "label": "V3 Readability Pass",
+      "description": "VAB body only: v2 revised to READ at gameplay zoom. Value hierarchy (lighter wall > graphite columns/roof > darkest deep-recessed bay door), dominant 4-panel framed bay door, thick shoulders, thick roof cap + mounted dish on a plinth, green as paneled service cladding. Fewer, larger forms.",
+      "model": "assets/3d/buildings/vab_faithful_v3_readability_pass.glb"
+    },
+    {
+      "id": "v4_refined",
+      "label": "V4 Refined",
+      "description": "Near-final hybrid: readability-pass hierarchy + load-bearing header lintel (structural honesty). Lighter roof cap, purposeful column vent+hatch, door panels with recessed rubber seals (not graphic black lines), narrow subordinate green, base plinth + base/under-roof grime grounding, dish on a real mount.",
+      "model": "assets/3d/buildings/vab_faithful_v4_refined.glb",
+      "runtimeModel": "assets/3d/buildings/__vab_monolith_context_probe.glb"
+    }
+  ],
+  "phases": {
+    "phase_0": {
+      "model": "assets/3d/buildings/vab_faithful_phase_0.glb",
+      "runtimeModel": "assets/3d/buildings/__vab_phase_0_aero_probe.glb",
+      "fallback2d": true
+    },
+    "phase_1": {
+      "model": "assets/3d/buildings/vab_faithful_phase_1.glb",
+      "runtimeModel": "assets/3d/buildings/__vab_phase_1_aero_probe.glb",
+      "fallback2d": true
+    },
+    "phase_2": {
+      "model": "assets/3d/buildings/vab_faithful_phase_2.glb",
+      "runtimeModel": "assets/3d/buildings/__vab_phase_2_aero_probe.glb",
+      "fallback2d": true
+    },
+    "phase_3": {
+      "model": "assets/3d/buildings/vab_faithful_phase_3.glb",
+      "runtimeModel": "assets/3d/buildings/__vab_phase_3_aero_probe.glb",
+      "fallback2d": true
+    }
+  },
+  "phaseNote": "Optional construction-state siblings derived from the accepted v4_refined online body (same origin/frame/materials). Phase order mirrors drawVABAdjacent(): phase_0 structural frame (posts/inner columns/beams/X-bracing), phase_1 lower shell (~40% walls), phase_2 full shell with a gaping dark bay (no door), phase_3 roof + door panels being fitted + services (near-complete, no online glow). Construction dressing uses the shared colony-canonical kit (scaffold/wrap/amber beacons/crane-on-the-right per the 2D). Runtime selects min(3, materialsDeposited); every phase falls back to the 2D renderer when its GLB is absent."
+}

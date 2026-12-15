@@ -1,0 +1,27 @@
+{
+  "format": "factory-canonical-collider-artifact/v1",
+  "bodyKey": "qelnara",
+  "surfaceRevision": 4,
+  "terrainProgramRevision": "height-program-candidate-portable-fract-v1",
+  "geometryManifest": {
+    "path": "assets/planets/qelnara/canonical-surface-v1/manifest.json",
+    "sha256": "31818c36570efabd997d7d0685947f0f1e951ee86f0d8e06e490de706e27adf7",
+    "byteLength": 1041
+  },
+  "asset": {
+    "path": "assets/planets/qelnara/canonical-surface-v1/qelnara.bake.json",
+    "sha256": "1b11c2f80220024fb200e68e70ce4b1d1e198af0520cf659b51febb1c9db4761",
+    "byteLength": 872311
+  },
+  "bake": {
+    "version": 1,
+    "bakeToolVersion": 2,
+    "configHash": "dc6be6e8",
+    "type": "radii",
+    "sampleCount": 16384,
+    "bakeSize": 4096,
+    "lodDiamPx": 8192,
+    "angleBackend": "cpu-derived-from-atlas",
+    "renderer": "tools/derive_collider_radii_from_height_atlas.mjs via tools/publish_body.mjs"
+  }
+}

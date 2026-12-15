@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "note": "VISUAL-ONLY deck-slab mockup. No gameplay system depends on this.",
+  "axis": {
+    "surfaceOut": "+Y",
+    "foundation": "-Y",
+    "tangent": "X",
+    "depth": "Z"
+  },
+  "units": "blender",
+  "visuals": {
+    "launch_pad_basic": {
+      "model": "assets/3d/buildings/launch_pad_basic.glb",
+      "family": "launchPlatform",
+      "scope": "deck_slab_only",
+      "origin": "baseContactCenter",
+      "nominalGameLength": 52,
+      "nominalGameThickness": 2,
+      "generator": "tools/blender/generate_launch_pad_basic.py",
+      "axis": "surface_building_v1",
+      "scalePolicy": "runtime_lp_length_thickness_visual_adapter",
+      "approvalView": {
+        "type": "fixed_orthographic",
+        "cameraDirection": "+Z_to_origin",
+        "orientation": "canonical_surface_building_v1",
+        "debugYawTiltOrbit": "secondary_only"
+      },
+      "rejectedGeometry": [
+        "foundation_skirt",
+        "support_feet",
+        "trusses",
+        "piers",
+        "heavy_underside",
+        "tower",
+        "adjacent_buildings"
+      ],
+      "neonCounterpart": {
+        "renderer": "rendering/ui-infrastructure.js:drawLaunchPlatforms",
+        "preservedTraits": [
+          "long flat landing deck",
+          "cyan technical guide-light identity",
+          "simple surface-base silhouette"
+        ]
+      },
+      "materials": [
+        "dark_metal",
+        "mid_metal",
+        "light_metal",
+        "black_thermal",
+        "rubber_dark",
+        "emissive_cyan",
+        "emissive_green",
+        "emissive_orange",
+        "edge_wear",
+        "dirt_soot"
+      ],
+      "tags": [
+        "launch-pad",
+        "surface",
+        "building",
+        "deck-slab",
+        "metal",
+        "thermal"
+      ],
+      "fallback2d": true
+    },
+    "airport_basic": {
+      "model": "assets/3d/buildings/airport_basic.glb",
+      "family": "airport",
+      "scope": "stableOnlineAirportBodyOnly",
+      "origin": "baseContactCenter",
+      "nominalGameLength": 208,
+      "nominalGameThickness": 2,
+      "nominalGameHeight": 36,
+      "generator": "tools/blender/buildings/generate_airport_basic.py",
+      "axis": "surface_building_v1",
+      "scalePolicy": "runtime_airport_length_visual_adapter",
+      "approvalView": {
+        "type": "fixed_orthographic",
+        "cameraDirection": "+Z_to_origin",
+        "orientation": "canonical_surface_building_v1",
+        "debugYawTiltOrbit": "secondary_only"
+      },
+      "rejectedGeometry": [
+        "terminal",
+        "hangar",
+        "planes",
+        "vehicles",
+        "roads",
+        "extra_towers",
+        "terrain",
+        "grass",
+        "collider_surface"
+      ],
+      "neonCounterpart": {
+        "renderer": "rendering/ui-infrastructure.js:drawAirportAdjacent",
+        "preservedTraits": [
+          "long low runway",
+          "warm runway edge lamps",
+          "green threshold clusters",
+          "slim near-end control tower",
+          "lit cab and beacon"
+        ]
+      },
+      "materials": [
+        "dark_metal",
+        "mid_metal",
+        "black_thermal",
+        "rubber_dark",
+        "glass_dark_blue",
+        "emissive_yellow",
+        "emissive_green",
+        "emissive_cyan",
+        "edge_wear",
+        "dirt_soot"
+      ],
+      "tags": [
+        "airport",
+        "surface",
+        "building",
+        "runway",
+        "control-tower",
+        "visual-only"
+      ],
+      "fallback2d": true
+    },
+    "refinery_basic": {
+      "model": "assets/3d/buildings/refinery_basic.glb",
+      "runtimeModel": "assets/3d/buildings/runtime/refinery_basic.runtime.glb",
+      "family": "refinery",
+      "scope": "stableOnlineRefineryBodyOnly",
+      "origin": "baseContactCenter",
+      "nominalGameRefR": 7,
+      "nominalGameDiameter": 14,
+      "modelRadiusUnits": 0.7,
+      "generator": "tools/blender/buildings/generate_refinery_basic.py",
+      "axis": "surface_building_v1",
+      "scalePolicy": "runtime_refinery_refR_visual_adapter",
+      "approvalView": {
+        "type": "fixed_orthographic",
+        "cameraDirection": "+Z_to_origin",
+        "orientation": "canonical_surface_building_v1",
+        "debugYawTiltOrbit": "secondary_only"
+      },
+      "rejectedGeometry": [
+        "top_service_platform",
+        "guard_rail",
+        "twin_stacks",
+        "large_pipe_network",
+        "front_control_panel_dashboard",
+        "large_cyan_ring",
+        "extra_tanks",
+        "foundation_skirt",
+        "terrain"
+      ],
+      "neonCounterpart": {
+        "renderer": "rendering/ui-infrastructure.js:drawRefineryAdjacent",
+        "preservedTraits": [
+          "compact round tank silhouette",
+          "dark outer rim with inset cap",
+          "short base stand",
+          "small operational beacon",
+          "single compact pad-connection pipe"
+        ]
+      },
+      "materials": [
+        "light_metal",
+        "mid_metal",
+        "dark_metal",
+        "emissive_green",
+        "edge_wear",
+        "dirt_soot"
+      ],
+      "tags": [
+        "refinery",
+        "surface",
+        "building",
+        "tank",
+        "metal",
+        "visual-only"
+      ],
+      "fallback2d": true
+    },
+    "refinery_r3_capped_tank": {
+      "model": "assets/3d/buildings/refinery_faithful_r3_capped_tank.glb",
+      "runtimeModel": "assets/3d/buildings/__refinery_aero_probe.glb",
+      "family": "refinery",
+      "scope": "stableOnlineRefineryBodyOnly",
+      "origin": "baseContactCenter",
+      "nominalGameRefR": 7,
+      "nominalGameDiameter": 14,
+      "modelRadiusUnits": 0.7,
+      "generator": "tools/blender/buildings/generate_refinery_faithful.py",
+      "axis": "surface_building_v1",
+      "scalePolicy": "runtime_refinery_refR_visual_adapter",
+      "note": "Approved + family-coherence-tuned faithful refinery (R3 capped tank). Runtime visual id since the P1 palette pass; supersedes refinery_basic.",
+      "approvalView": {
+        "type": "fixed_orthographic",
+        "cameraDirection": "+Z_to_origin",
+        "orientation": "canonical_surface_building_v1",
+        "debugYawTiltOrbit": "secondary_only"
+      },
+      "neonCounterpart": {
+        "renderer": "rendering/ui-infrastructure.js:drawRefineryAdjacent",
+        "preservedTraits": [
+          "compact round tank silhouette",
+          "dark outer rim with inset cap",
+          "short base stand",
+          "small operational beacon",
+          "single compact pad-connection pipe"
+        ]
+      },
+      "tags": [
+        "refinery",
+        "surface",
+        "building",
+        "tank",
+        "metal",
+        "visual-only"
+      ],
+      "fallback2d": true
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "format": "factory-canonical-persisted-geometry/v1",
+  "kind": "persisted-height-atlas",
+  "bodyKey": "qelnara",
+  "surfaceRevision": 4,
+  "terrainProgramRevision": "height-program-candidate-portable-fract-v1",
+  "asset": {
+    "path": "assets/planets/qelnara/canonical-surface-v1/height.png",
+    "sha256": "0238e1dcde4fd96d9b542bbcc72865e72c62fdf3837b5c7cdda060bcacc61821",
+    "byteLength": 9929955,
+    "layout": "cube-atlas-3x2",
+    "faceSize": 1024,
+    "width": 3072,
+    "height": 2048
+  },
+  "decode": {
+    "encoding": "uint16-rg-be",
+    "valueSpace": "normalized-height",
+    "filter": "nearest-fetch-manual-bilinear",
+    "addressMode": "clamp-to-face",
+    "crossFaceInterpolation": false,
+    "faceInsetTexels": 1.5,
+    "encodeRange": [
+      -1,
+      1
+    ],
+    "reliefScale": 0.25
+  },
+  "authoring": {
+    "tool": "tools/bake_height_atlas.js",
+    "zoomLevel": 4,
+    "angleBackend": "vulkan",
+    "renderer": "ANGLE (NVIDIA, Vulkan 1.4.341 (NVIDIA NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D19)), NVIDIA)"
+  }
+}

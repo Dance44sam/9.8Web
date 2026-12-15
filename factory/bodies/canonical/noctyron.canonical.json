@@ -1,0 +1,48 @@
+{
+  "format": "factory-canonical-body-sidecar/v1",
+  "bodyKey": "noctyron",
+  "generatedBy": "tools/publish_body.mjs",
+  "publicationSequence": 30,
+  "coreContract": true,
+  "facePolicy": {
+    "version": "face-by-radius-2",
+    "faceSize": 512,
+    "policyFace": 512,
+    "policyRadiusWu": 640,
+    "offPolicy": false
+  },
+  "terrain": {
+    "heightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "fragmentHeightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "heightAtlas": {
+      "url": "assets/planets/noctyron/canonical-surface-v1/height.png",
+      "faceSize": 512,
+      "encodeMin": -0.82,
+      "encodeSpan": 1.05
+    },
+    "canonicalGeometry": {
+      "surfaceRevision": 1,
+      "manifestPath": "assets/planets/noctyron/canonical-surface-v1/manifest.json",
+      "manifestSha256": "d3325fecc129e0b3464f9d3d1e1a55f7e811a5aff2ee2e86a2aed6891d949e07",
+      "heightSha256": "24c618fbeb538d6b75469ca5bc2ec9ac79dc3d8d21abc9bcf5f6bc2f0b179d90"
+    },
+    "colliderSource": "json"
+  },
+  "publication": {
+    "bodyName": "Noctyron",
+    "hudLabel": "NOCTYRON",
+    "foundationMode": "canonical"
+  },
+  "contact": {
+    "bodyRadiusWu": 640,
+    "halfCoverageRad": 0.0708,
+    "ring": {
+      "count": 74,
+      "anchorRad": -1.5707963267948966,
+      "forceAnchorChunk": false
+    },
+    "capture": null,
+    "maxAssetBytes": 1048576,
+    "colliderSmoothing": "none"
+  }
+}

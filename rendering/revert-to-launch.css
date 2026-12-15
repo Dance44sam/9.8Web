@@ -1,0 +1,229 @@
+/* Paper-instrument pass (2026-08-29): pin the paper palette locally over
+   the shared night --ui-* tokens (the flight-control.css pattern).
+   The coast warp beta notice (core/coast-warp-gate.js, Dec 1 2026) is the same
+   card in its own layer, so every layer rule names both. */
+#revert-launch-layer,
+#coast-warp-gate-layer {
+  --ui-bg: #F4F3F0;
+  --ui-surface: #ECE9E1;
+  --ui-surface-raised: #FDFBF5;
+  --ui-surface-hover: #FDFBF5;
+  --ui-border: #B3ADA2;
+  --ui-border-bright: #8F8A82;
+  --ui-hairline: #DDD9D0;
+  --ui-text-1: #28241E;
+  --ui-text-2: #5E584F;
+  --ui-text-3: #948D80;
+  --ui-text-4: #B0AB9F;
+  --ui-cyan: #B04A11;
+  --ui-gold: #8A6A1C;
+  --ui-gold-rule: rgba(138, 106, 28, 0.35);
+  --ui-amber: #B04A11;
+  --ui-ok: #8A6A1C;
+  --ui-warn: #9B2C15;
+  --ui-crit: #9B2C15;
+  --ui-radius: 0;
+  --ui-radius-lg: 0;
+}
+
+/* Revert to Launch card. Visual rules follow AI_UI_SMELL_BENCHMARK.md:
+   alpha-only navy, 0px controls inside a 2px container, NO eyebrow label, no
+   glow, no accent strip, no box inside the box, teal only for interaction.
+   Two option semantics wear two different costumes: a normal-scale filled button
+   for the safe default, a quiet underlined text action for the destructive
+   rewind, plus the checkbox for the preference. The card is deliberately small:
+   one heading, two options, one preference, and nothing that repeats them. */
+#revert-launch-layer,
+#coast-warp-gate-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1450;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 16px;
+  background: rgba(8, 10, 14, 0.58);
+  font-family: var(--ui-font);
+  color: var(--ui-text-1);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#revert-launch-layer.is-visible,
+#coast-warp-gate-layer.is-visible {
+  display: flex;
+}
+
+.revert-launch-card {
+  width: min(380px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 16px;
+  background: var(--ui-bg);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-lg);
+}
+
+.revert-launch-title {
+  margin: 0;
+  color: var(--ui-text-1);
+  font-family: var(--ui-font-display);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+/* Death cause subtitle under "Vehicle lost" (core/death-cause.js). */
+.revert-launch-subtitle {
+  margin: 4px 0 0;
+  color: var(--ui-text-4);
+  font-family: var(--ui-font);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.revert-launch-options {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Safe default: a normal-scale primary button, first in order and focused. */
+.revert-launch-dismiss {
+  min-width: 96px;
+  height: 32px;
+  padding: 0 14px;
+  background: var(--ui-surface-raised);
+  border: 1px solid var(--ui-border-bright);
+  border-radius: var(--ui-radius);
+  color: var(--ui-text-1);
+  font-family: var(--ui-font);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.revert-launch-dismiss:hover,
+.revert-launch-dismiss:focus-visible {
+  background: var(--ui-cyan);
+  border-color: var(--ui-cyan);
+  color: var(--ui-bg);
+  outline: none;
+}
+
+.revert-launch-dismiss:active {
+  background: var(--ui-surface-hover);
+  color: var(--ui-cyan);
+}
+
+/* The rewind is not a peer of that default and does not wear a button costume:
+   no border, no fill, no box. One line, plus one quiet consequence clause. */
+.revert-launch-choice {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: var(--ui-radius);
+  color: var(--ui-text-2);
+  font-family: var(--ui-font);
+  cursor: pointer;
+}
+
+.revert-launch-choice:hover,
+.revert-launch-choice:focus-visible {
+  color: var(--ui-cyan);
+  outline: none;
+}
+
+.revert-launch-choice:focus-visible {
+  outline: 1px solid var(--ui-cyan);
+  outline-offset: 3px;
+}
+
+.revert-launch-choice:active {
+  color: var(--ui-text-1);
+}
+
+.revert-launch-choice-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 18px;
+  text-decoration: underline;
+  text-decoration-color: var(--ui-border-bright);
+  text-underline-offset: 3px;
+}
+
+.revert-launch-choice:hover .revert-launch-choice-label,
+.revert-launch-choice:focus-visible .revert-launch-choice-label {
+  text-decoration-color: var(--ui-cyan);
+}
+
+.revert-launch-choice-note {
+  display: block;
+  margin-top: 2px;
+  color: var(--ui-text-4);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 14px;
+}
+
+.revert-launch-footer {
+  display: flex;
+  align-items: center;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ui-hairline);
+}
+
+.revert-launch-suppress {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--ui-text-3);
+  font-size: 12px;
+  line-height: 16px;
+  cursor: pointer;
+}
+
+.revert-launch-suppress input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  margin: 0;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border-bright);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.revert-launch-suppress input:checked {
+  background-color: var(--ui-cyan);
+  border-color: var(--ui-cyan);
+  background-image:
+    linear-gradient(45deg, transparent 43%, var(--ui-bg) 43%, var(--ui-bg) 57%, transparent 57%),
+    linear-gradient(-45deg, transparent 41%, var(--ui-bg) 41%, var(--ui-bg) 55%, transparent 55%);
+  background-position: 1px 5px, 5px 2px;
+  background-size: 5px 5px, 8px 8px;
+  background-repeat: no-repeat;
+}
+
+.revert-launch-suppress input:focus-visible {
+  outline: 1px solid var(--ui-cyan);
+  outline-offset: 2px;
+}
+
+/* Coast warp notice: its four lines are the card's body, not a faint cause
+   line, so they read in the card's secondary text token and sit apart. */
+#coast-warp-gate-layer .revert-launch-subtitle {
+  margin-top: 8px;
+  color: var(--ui-text-2);
+}

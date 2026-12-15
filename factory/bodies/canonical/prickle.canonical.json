@@ -1,0 +1,45 @@
+{
+  "format": "factory-canonical-body-sidecar/v1",
+  "bodyKey": "prickle",
+  "generatedBy": "tools/publish_body.mjs",
+  "publicationSequence": 4,
+  "facePolicy": {
+    "version": "face-by-radius-2",
+    "faceSize": 512,
+    "policyFace": 512,
+    "policyRadiusWu": 1280,
+    "offPolicy": false
+  },
+  "terrain": {
+    "heightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "heightAtlas": {
+      "url": "assets/planets/prickle/canonical-surface-v1/height.png",
+      "faceSize": 512,
+      "encodeMin": -0.41,
+      "encodeSpan": 0.44
+    },
+    "canonicalGeometry": {
+      "surfaceRevision": 2,
+      "manifestPath": "assets/planets/prickle/canonical-surface-v1/manifest.json",
+      "manifestSha256": "1cd3cccd77ba7329950203b3d0e3b8fba33147794b99c379cd1f6c07bdaba330",
+      "heightSha256": "fed0db8cc6f514c1bf7f33bb25c0a477d5723a0474d1c735bc8e91b2983cd86f"
+    },
+    "colliderSource": "json"
+  },
+  "publication": {
+    "bodyName": "Prickle",
+    "hudLabel": "PRICKLE"
+  },
+  "contact": {
+    "bodyRadiusWu": 1280,
+    "halfCoverageRad": 0.0354,
+    "ring": {
+      "count": 148,
+      "anchorRad": -1.5707963267948966,
+      "forceAnchorChunk": false
+    },
+    "capture": null,
+    "maxAssetBytes": 2097152,
+    "colliderSmoothing": "none"
+  }
+}

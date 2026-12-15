@@ -1,0 +1,1 @@
+!function(e){"use strict";const o=Object.freeze({CAM_DIST:3,RENDER_SCALE:.9435});e.WaveProjectionConstants=o,"undefined"!=typeof module&&module.exports&&(module.exports=o)}("undefined"!=typeof window?window:globalThis);

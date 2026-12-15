@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Telescope Satellite Preview</title>
+<style>
+  body { background: #111; color: #eee; font-family: monospace; margin: 20px; }
+  canvas { border: 1px solid #333; display: block; margin: 10px auto; }
+  h2 { text-align: center; color: #8ff; }
+  .row { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
+  .card { text-align: center; }
+  .label { margin-top: 6px; font-size: 13px; color: #aaa; }
+</style>
+</head>
+<body>
+<h2>Telescope Satellite Variants</h2>
+
+<h3 style="color:#0ff; text-align:center;">Small (cyan, sc=1.8)</h3>
+<div class="row">
+  <div class="card">
+    <canvas id="s0" width="200" height="200"></canvas>
+    <div class="label">Small V0 — Top dish</div>
+  </div>
+  <div class="card">
+    <canvas id="s1" width="200" height="200"></canvas>
+    <div class="label">Small V1 — Offset dish</div>
+  </div>
+  <div class="card">
+    <canvas id="s2" width="200" height="200"></canvas>
+    <div class="label">Small V2 — Side dish (right)</div>
+  </div>
+</div>
+
+<h3 style="color:#ffa500; text-align:center; margin-top:30px;">Large (gold, sc=2.2)</h3>
+<div class="row">
+  <div class="card">
+    <canvas id="l0" width="320" height="260"></canvas>
+    <div class="label">Large V0 — Tube + comm dish (left)</div>
+  </div>
+  <div class="card">
+    <canvas id="l1" width="320" height="260"></canvas>
+    <div class="label">Large V1 — Dual-segment + sunshade</div>
+  </div>
+  <div class="card">
+    <canvas id="l2" width="320" height="260"></canvas>
+    <div class="label">Large V2 — Hex bus + scope tube</div>
+  </div>
+</div>
+
+<script>var planets=[],moons=[],telescopeSatellites=[],gameTime=0;function calculateDayNightShading(){return 1}function computePlanetShineAt(){return{r:0,g:0,b:0,intensity:0}}function drawWithLiquidSplit(t,e,n){n()}</script>
+<script src="telescope-sat-renderer.js"></script>
+<script>function drawVariant(a,r,t,e){const n=document.getElementById(a),l=n.getContext("2d"),i=n.width,o=n.height;l.clearRect(0,0,i,o),l.strokeStyle="#222",l.lineWidth=.5,l.beginPath(),l.moveTo(i/2,0),l.lineTo(i/2,o),l.moveTo(0,o/2),l.lineTo(i,o/2),l.stroke();const s="large"===r?45:180,d="large"===r?2.2:1.8;l.save(),l.translate(i/2,o/2);const w=.7+.3*Math.sin(3*e);l.shadowColor=`hsla(${s}, 100%, 70%, ${.8*w})`,l.shadowBlur=12*d;("large"===r?[drawLargeVariant0,drawLargeVariant1,drawLargeVariant2]:[drawSmallVariant0,drawSmallVariant1,drawSmallVariant2])[t](l,{scanning:!1,alive:!0,seed:0},d,s,1,{r:0,g:0,b:0,intensity:0},e),l.shadowColor="transparent",l.shadowBlur=0,l.restore()}function animate(){const a=performance.now()/1e3;drawVariant("s0","small",0,a),drawVariant("s1","small",1,a),drawVariant("s2","small",2,a),drawVariant("l0","large",0,a),drawVariant("l1","large",1,a),drawVariant("l2","large",2,a),requestAnimationFrame(animate)}animate();</script>
+</body>
+</html>

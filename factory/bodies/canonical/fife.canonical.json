@@ -1,0 +1,54 @@
+{
+  "format": "factory-canonical-body-sidecar/v1",
+  "bodyKey": "fife",
+  "generatedBy": "tools/publish_body.mjs",
+  "publicationSequence": 31,
+  "facePolicy": {
+    "version": "face-by-radius-2",
+    "faceSize": 512,
+    "policyFace": 512,
+    "policyRadiusWu": 288,
+    "offPolicy": false
+  },
+  "terrain": {
+    "heightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "fragmentHeightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "heightAtlas": {
+      "url": "assets/planets/fife/canonical-surface-v1/height.png",
+      "faceSize": 512,
+      "encodeMin": -1.7,
+      "encodeSpan": 0.66
+    },
+    "canonicalGeometry": {
+      "surfaceRevision": 1,
+      "manifestPath": "assets/planets/fife/canonical-surface-v1/manifest.json",
+      "manifestSha256": "f8d7972211504992d18c64d69f9056c31703494bcd3d677feb22ce2169bd5596",
+      "heightSha256": "dcd67df050a41c7ba6c598cefb2a38362f65f39ea8158e11c22b0958b01524c5"
+    },
+    "colliderSource": "json",
+    "baseShapeGLSL": null,
+    "baseShapeFold": {
+      "valueSpace": "folded-base",
+      "relief": 0.45,
+      "baseShapeSha256": "4945062b358936b723d6740e50982797a800991d0dabeb8adb7f90d47851be61"
+    }
+  },
+  "publication": {
+    "bodyName": "Fife",
+    "hudLabel": "FIFE",
+    "foundationMode": "canonical"
+  },
+  "contact": {
+    "bodyRadiusWu": 288,
+    "coverageRadiusWu": 88,
+    "halfCoverageRad": 0.2805,
+    "ring": {
+      "count": 33,
+      "anchorRad": -1.5707963267948966,
+      "forceAnchorChunk": false
+    },
+    "capture": null,
+    "maxAssetBytes": 524288,
+    "colliderSmoothing": "none"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "format": "factory-canonical-body-sidecar/v1",
+  "bodyKey": "kite",
+  "generatedBy": "tools/publish_body.mjs",
+  "publicationSequence": 2,
+  "facePolicy": {
+    "version": "face-by-radius-2",
+    "faceSize": 1024,
+    "policyFace": 1024,
+    "policyRadiusWu": 2048,
+    "offPolicy": false
+  },
+  "terrain": {
+    "heightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "fragmentHeightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "heightAtlas": {
+      "url": "assets/planets/kite/canonical-surface-v1/height.png",
+      "faceSize": 1024,
+      "encodeMin": -0.33,
+      "encodeSpan": 0.44
+    },
+    "canonicalGeometry": {
+      "surfaceRevision": 2,
+      "manifestPath": "assets/planets/kite/canonical-surface-v1/manifest.json",
+      "manifestSha256": "17a29b054d024d99e19ca5d0ad09922cef23a64380e535459c7d0a89a0253379",
+      "heightSha256": "06f77bbe061eb87e4fc36d6423369c7f7ed2e889373cb8d52d7f7e22cbff7670"
+    },
+    "colliderSource": "json"
+  },
+  "publication": {
+    "bodyName": "Kite",
+    "hudLabel": "KITE",
+    "foundationMode": "canonical"
+  },
+  "contact": {
+    "bodyRadiusWu": 2048,
+    "halfCoverageRad": 0.022,
+    "ring": {
+      "count": 237,
+      "anchorRad": -1.5707963267948966,
+      "forceAnchorChunk": false
+    },
+    "capture": null,
+    "maxAssetBytes": 2621440,
+    "colliderSmoothing": "none"
+  }
+}

@@ -1,0 +1,413 @@
+/* replay-editor-ui.css -- geometry only for the replay editor's DOM surfaces
+   (window.__REPLAY_EDITOR_UI = 'A' | 'B' | 'C'; 'today' builds nothing).
+
+   EVERY COLOUR, FACE AND RADIUS HERE IS A var() INTO THE PAPER TOKEN BLOCK
+   defined once in construction/construction-ui.css, whose two selector lists
+   now include #replay-editor-ui and #replay-keyframes-panel, exactly as they
+   already include #flight-stage-plan. Do not restate a hex, a face or a radius
+   in this file.
+
+   The chrome itself is the VAB's own unscoped classes, used as they ship:
+     .ctl-section-header / .ctl-section-title  the small-caps eyebrow + rule
+     .ctl-section-count                        its mono counter
+     .ctl-mode-btn.active                      the tab underlined in #B04A11 (B)
+     .ctl-action-group                         the hairline-split clusters
+     .ctl-btn / .ctl-btn:disabled              the text button and inert print
+     .ctl-btn-close                            the glyph-only close
+     kbd                                       the parts-search shortcut hint
+   The VAB's quieter toolbar treatment and its <kbd> appearance are id-scoped
+   in construction-ui.css, so that file lists these two ids alongside its own
+   rather than the values being written out a second time here.
+
+   What this file owns is genuinely surface-only: the two fixed boxes, the
+   rows, and the two rails (seek and speed), which the canvas strip drew and
+   which have no DOM equivalent anywhere else in the game.
+
+   Round two (Andre, Sep 10). Ruling 3 is enforced by CSS as well as by the
+   written height: the box is `overflow: hidden` and every row is `nowrap`, so
+   there is no content this surface can be given that makes it grow. Ruling 2
+   is enforced by there being nowhere in .re-toolbar for a keyframe to go: the
+   chips are in #replay-keyframes-panel, a different box. */
+
+#replay-editor-ui,
+#replay-keyframes-panel {
+  position: fixed;
+  z-index: 950;              /* above the world, below the ops dock rail (999) */
+  display: none;
+  box-sizing: border-box;
+  overflow: hidden;          /* ruling 3: nothing here may grow the box */
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 5px 6px 0 rgba(18, 14, 6, 0.25);   /* the in-flight paper shadow */
+  padding: 7px 9px 8px;
+  pointer-events: auto;
+  user-select: none;
+  font-family: var(--ui-font);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-1);
+}
+#replay-editor-ui *,
+#replay-keyframes-panel * { box-sizing: border-box; }
+/* B is the VAB's two-tier top bar idiom, so it runs on the tighter padding the
+   top bar uses; C is one row and owns no vertical padding at all. */
+#replay-editor-ui.re-B { padding: 4px 9px 5px; }
+#replay-editor-ui.re-C { padding: 0 8px; }
+
+#replay-editor-ui .ctl-section-header,
+#replay-keyframes-panel .ctl-section-header { padding: 0 0 5px; }
+#replay-editor-ui .re-tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 0 0;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--ui-hairline);
+}
+
+/* Ruling 2 and 3: every row is one line, always. A control cannot move to a
+   second line, so no control can move another control. */
+#replay-editor-ui .re-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+#replay-editor-ui .re-toolbar,
+#replay-editor-ui .re-camerarow { height: 27px; }
+#replay-editor-ui .re-seekrow { height: 16px; margin-top: 6px; }
+#replay-editor-ui.re-C .re-toolbar { height: 34px; }
+#replay-editor-ui .re-seekkeys { flex: 0 0 auto; display: inline-flex; align-items: center; }
+
+#replay-editor-ui .ctl-action-group,
+#replay-keyframes-panel .ctl-action-group { flex-wrap: nowrap; min-width: 0; }
+/* Only the seek rail may take the slack; every control keeps its own width, so
+   a narrow view shortens the timeline and never a button. In A and B the file
+   cluster is pushed to the right edge, which is the VAB toolbar's own reading:
+   transport on the left, the things that produce a file on the right. */
+#replay-editor-ui .re-row > .ctl-action-group { flex: 0 0 auto; }
+#replay-editor-ui:not(.re-C) .re-toolbar > .ctl-action-group:last-child { margin-left: auto; }
+
+/* Numerics are mono; labels are not. Same split the canvas strip makes. */
+#replay-editor-ui .re-time,
+#replay-editor-ui .re-mono,
+#replay-keyframes-panel .re-mono {
+  font-family: var(--ui-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+#replay-editor-ui .re-glyph { min-width: 28px; padding: 4px 8px; display: inline-flex; align-items: center; justify-content: center; }
+#replay-editor-ui .re-glyph svg { width: 12px; height: 12px; fill: currentColor; stroke: none; }
+
+/* The shortcut hint sits inside its button, after the label, one gap away.
+   Its appearance is the parts-search <kbd>, shared not copied. */
+#replay-editor-ui .ctl-btn,
+#replay-keyframes-panel .ctl-btn { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+#replay-editor-ui kbd,
+#replay-keyframes-panel kbd { font-size: 10px; padding: 1px 4px; line-height: 1.2; }
+#replay-editor-ui .re-glyph kbd { margin-left: 1px; }
+
+/* The two rails. One vocabulary for both, because they are the same semantic
+   (one value along a range) - a 2px hairline rail, a 2px square handle, no
+   radius and no track fill beyond the played part. */
+#replay-editor-ui .re-track { position: relative; flex: 1 1 40px; min-width: 40px; height: 16px; cursor: ew-resize; }
+#replay-editor-ui .re-speed { position: relative; flex: 0 0 auto; width: 48px; height: 16px; cursor: ew-resize; }
+#replay-editor-ui .re-rail { position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: var(--border); }
+#replay-editor-ui .re-fill { position: absolute; left: 0; top: 7px; height: 2px; width: 0; background: var(--neon-cyan); }
+#replay-editor-ui .re-knob { position: absolute; top: 3px; width: 2px; height: 10px; margin-left: -1px; background: var(--neon-cyan); }
+#replay-editor-ui .re-detent { position: absolute; top: 5px; width: 1px; height: 6px; background: var(--text-4); }
+#replay-editor-ui .re-marks { position: absolute; left: 0; right: 0; top: 10px; height: 4px; }
+#replay-editor-ui .re-mark { position: absolute; top: 0; width: 1px; height: 4px; background: var(--text-3); }
+#replay-editor-ui .re-mark.re-at { background: var(--neon-cyan); }
+#replay-editor-ui .re-trim {
+  position: absolute;
+  top: 0;
+  width: 12px;
+  height: 16px;
+  margin-left: -6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ui-font-mono);
+  font-size: 13px;
+  line-height: 1;
+  color: var(--status-ok);
+  cursor: ew-resize;
+}
+
+/* ── The keyframes panel (ruling 4) ───────────────────────────────────────
+   The same paper, the same eyebrow, its own count and its own list. The list
+   is the ONLY thing on either surface that wraps, and it wraps inside a fixed
+   height with a scroll past it, which is how twenty chips stay on screen. */
+#replay-keyframes-panel .rk-walk { margin-right: 10px; gap: 6px; }
+#replay-keyframes-panel .rk-list {
+  display: flex;
+  align-items: flex-start;
+  align-content: flex-start;
+  flex-wrap: wrap;
+  gap: 4px;
+  height: 56px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ── Layout D (Andre, Sep 10): one bar ─────────────────────────────────────
+   No outer card beyond the paper itself, no second panel. Controls are 24 px,
+   6 px apart inside a group, 8 px between groups, 12 px bar padding. The
+   scrubber carries the keyframes as diamonds. Key hints are hidden until the
+   keys toggle reveals them. The bar fades during playback when idle. Every
+   value here is geometry; colours and faces stay var() tokens. */
+#replay-editor-ui.re-D { padding: 0 12px; transition: opacity 0.25s; }
+#replay-editor-ui.re-D .re-toolbar { height: 40px; gap: 8px; }
+#replay-editor-ui.re-D .re-toolbar > .ctl-action-group { gap: 6px; padding-left: 8px; margin-left: 0; }
+#replay-editor-ui.re-D .re-toolbar > .ctl-action-group:first-child { padding-left: 0; flex: 1 1 auto; min-width: 0; }
+#replay-editor-ui.re-D .re-toolbar > .ctl-action-group:last-child { margin-left: auto; flex: 0 0 auto; }
+#replay-editor-ui.re-D .re-timeline { display: flex; align-items: center; gap: 4px; flex: 1 1 60px; min-width: 60px; }
+#replay-editor-ui.re-D .ctl-btn { height: 24px; padding: 0 8px; font-size: 12px; }
+#replay-editor-ui.re-D .re-icon,
+#replay-editor-ui.re-D .re-glyph { min-width: 24px; height: 24px; padding: 0 5px; display: inline-flex; align-items: center; justify-content: center; }
+#replay-editor-ui.re-D .re-icon svg,
+#replay-editor-ui.re-D .re-glyph svg { width: 12px; height: 12px; fill: currentColor; }
+#replay-editor-ui.re-D .ctl-btn-close { height: 24px; padding: 0 6px; font-size: 16px; }
+#replay-editor-ui.re-D .re-keys.active { color: var(--text-1); }
+#replay-editor-ui.re-D kbd { display: none; }
+#replay-editor-ui.re-D.re-showkeys kbd { display: inline-block; }
+#replay-editor-ui.re-D .re-track { height: 20px; }
+#replay-editor-ui.re-D .re-rail,
+#replay-editor-ui.re-D .re-fill { top: 9px; }
+#replay-editor-ui.re-D .re-trim { height: 20px; }
+#replay-editor-ui.re-D .re-marks { top: 6px; height: 8px; }
+#replay-editor-ui.re-D .re-mark {
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  transform: rotate(45deg);
+  background: var(--surface);
+  border: 1px solid var(--text-2);
+  cursor: pointer;
+}
+#replay-editor-ui.re-D .re-mark.re-sel { background: var(--text-1); border-color: var(--text-1); }
+#replay-editor-ui.re-D .re-mark.re-at { border-color: var(--neon-cyan); }
+#replay-editor-ui.re-D .re-count { flex: 0 0 auto; }
+/* Lane AY: the frame readout keeps one width (the widest of Screen and the
+   ratios) so stepping it never moves the tools to its right. */
+#replay-editor-ui .re-frame-value { display: inline-block; min-width: 6ch; text-align: left; }
+/* Lane P (Sep 26): nothing in the bar may shrink below its own content. The
+   transport group is the flexible one, and its children used to shrink with
+   it, so on a narrow window the time readout slid under the play key hint,
+   the trim brackets under the walker hints and the keyframe count under the
+   speed readout. Now only the scrubber track gives. The fit pass in
+   replay-editor-ui.js measures the bar and, when even that is not enough,
+   first drops the key hints (re-tight) and then the spacing (re-tighter). */
+#replay-editor-ui.re-D .ctl-action-group > *,
+#replay-editor-ui.re-D .re-timeline > * { flex-shrink: 0; }
+#replay-editor-ui.re-D .re-timeline { min-width: min-content; }
+#replay-editor-ui.re-D .re-timeline > .re-track { flex: 1 1 40px; min-width: 40px; }
+#replay-editor-ui.re-D.re-tight kbd { display: none; }
+#replay-editor-ui.re-D.re-tighter .re-toolbar { gap: 4px; }
+#replay-editor-ui.re-D.re-tighter .re-toolbar > .ctl-action-group { gap: 3px; padding-left: 4px; }
+#replay-editor-ui.re-D.re-tighter .ctl-btn { padding: 0 5px; }
+/* Sep 27: two more levels for narrow scaled windows (see fitD). */
+#replay-editor-ui.re-D.re-drop-count .re-count { display: none; }
+#replay-editor-ui.re-D.re-drop-speed .re-speed { display: none; }
+/* The held-key legend (58c): one quiet line above the bar's right end, the
+   caption of the camera tools beneath it. Quietest ink, no surface, no
+   border, no pointer. Keys in the mono the readouts use, verbs in the UI
+   face. It is shown and hidden by the module with the key hints and carries
+   the bar's own idle opacity. */
+#replay-editor-legend {
+  position: fixed;
+  z-index: 950;
+  display: none;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  font-family: var(--ui-font);
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--text-4);
+  transition: opacity 0.25s;
+}
+#replay-editor-legend .re-legend-key {
+  font-family: var(--ui-font-mono);
+  font-weight: 500;
+  color: var(--text-3);
+  margin-right: 5px;
+}
+#replay-editor-legend .re-legend-key + .re-legend-verb + .re-legend-key { margin-left: 14px; }
+
+/* The mode/subject notice: the editor's own toast, because the game's toast
+   overlay is suppressed for the whole of a playback. The bar's paper, one
+   line, centred over the bar, two seconds, then a fade. */
+#replay-editor-notice {
+  position: fixed;
+  z-index: 951;
+  display: none;
+  transform: translateX(-50%);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  box-sizing: border-box;
+  padding: 5px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 5px 6px 0 rgba(18, 14, 6, 0.25);
+  font-family: var(--ui-font);
+  font-size: 12px;
+  line-height: 1.2;
+  color: var(--text-1);
+  transition: opacity 0.3s;
+}
+
+/* ── The Export dialog (lane AZ, Andre Sep 26) ────────────────────────────
+   The bar's paper and the bar's classes: the eyebrow, .ctl-btn, the quiet
+   toggles with .active for the chosen preset and range, <kbd> hints that ride
+   the keys toggle, the seek bar's rail and fill for progress. Geometry only;
+   every colour is a var() into the paper token block (construction-ui.css),
+   which the UITheme dark projection switches. No blur over the game canvas. */
+#replay-export-dialog {
+  position: fixed;
+  z-index: 952;              /* above the bar (950) and its notice (951) */
+  display: none;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  min-width: 340px;
+  max-width: calc(100vw - 32px);
+  padding: 7px 12px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 5px 6px 0 rgba(18, 14, 6, 0.25);   /* the in-flight paper shadow */
+  pointer-events: auto;
+  user-select: none;
+  white-space: nowrap;
+  font-family: var(--ui-font);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-1);
+}
+#replay-export-dialog * { box-sizing: border-box; }
+#replay-export-dialog .ctl-section-header { padding: 0 0 6px; }
+#replay-export-dialog .red-row { display: flex; align-items: center; gap: 8px; min-height: 28px; }
+#replay-export-dialog .red-label { flex: 0 0 64px; font-size: 11px; color: var(--text-3); }
+#replay-export-dialog .red-seg { display: inline-flex; align-items: center; gap: 4px; }
+#replay-export-dialog .red-value,
+#replay-export-dialog .re-mono { font-family: var(--ui-font-mono); font-size: 11px; font-weight: 500; color: var(--text-2); }
+#replay-export-dialog .red-message { font-size: 12px; color: var(--text-2); }
+#replay-export-dialog .red-message.red-failed { color: var(--status-warn); }
+#replay-export-dialog .red-actions { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--ui-hairline); }
+#replay-export-dialog .ctl-btn { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 10px; font-size: 12px; }
+#replay-export-dialog .red-primary { color: var(--text-1); border-color: var(--border-bright); }
+#replay-export-dialog .red-primary:hover { color: var(--neon-cyan); }
+#replay-export-dialog kbd { display: none; font-size: 10px; padding: 1px 4px; line-height: 1.2; }
+#replay-export-dialog.red-showkeys kbd { display: inline-block; }
+#replay-export-dialog .red-bar { position: relative; height: 12px; margin: 4px 0 2px; }
+#replay-export-dialog .re-rail { position: absolute; left: 0; right: 0; top: 5px; height: 2px; background: var(--border); }
+#replay-export-dialog .re-fill { position: absolute; left: 0; top: 5px; height: 2px; width: 0; background: var(--neon-cyan); }
+
+/* The permanent work-in-progress note (Sep 22 2026). It rides inside
+   #replay-editor-ui itself, in the box's own bottom-right corner, under the
+   toolbar's right-aligned last cluster in stacking order rather than in its
+   flow, so it never pushes the box (ruling 3: overflow:hidden clips it
+   instead). Quietest ink, no surface, no border, no pointer, same treatment
+   as #replay-editor-legend. */
+#replay-editor-wip {
+  /* Andre, Sep 22: top right of the screen, clear of the control bar. */
+  position: fixed;
+  top: 10px;
+  right: 14px;
+  z-index: 951;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  font-family: var(--ui-font);
+  font-size: 10px;
+  line-height: 1;
+  color: var(--text-4);
+}
+
+/* ── The Library panel (replay library stage 1, Nov 26 2026) ──────────────
+   The saved replays list, on the same paper as the export dialog and anchored
+   the same way (centred, 12 px above the bar). Geometry only; colours are
+   var() tokens from the paper block in construction-ui.css. The list scrolls
+   inside a fixed height, so no number of replays grows the box. */
+#replay-library-panel {
+  position: fixed;
+  z-index: 952;
+  display: none;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  min-width: 380px;
+  max-width: calc(100vw - 32px);
+  padding: 7px 12px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 5px 6px 0 rgba(18, 14, 6, 0.25);
+  pointer-events: auto;
+  user-select: none;
+  white-space: nowrap;
+  font-family: var(--ui-font);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-1);
+}
+#replay-library-panel * { box-sizing: border-box; }
+#replay-library-panel .ctl-section-header { display: flex; align-items: center; gap: 8px; padding: 0 0 6px; }
+#replay-library-panel .ctl-section-count { margin-left: auto; }
+#replay-library-panel .ctl-btn-close { height: 22px; padding: 0 6px; font-size: 15px; }
+#replay-library-panel .rl-list { display: flex; flex-direction: column; gap: 2px; max-height: 240px; overflow-y: auto; overflow-x: hidden; }
+#replay-library-panel .rl-row { display: flex; align-items: center; gap: 10px; width: 100%; height: 26px; text-align: left; }
+#replay-library-panel .rl-row:disabled { opacity: 0.6; }
+#replay-library-panel .re-mono { font-family: var(--ui-font-mono); font-size: 11px; font-weight: 500; color: var(--text-2); }
+#replay-library-panel .rl-len { min-width: 48px; text-align: right; }
+#replay-library-panel .rl-tag { font-size: 10px; padding: 0 5px; border: 1px solid var(--border); color: var(--text-2); }
+#replay-library-panel .rl-last { border-color: var(--border-bright); color: var(--text-1); }
+#replay-library-panel .rl-bad { font-size: 11px; color: var(--status-warn); }
+#replay-library-panel .rl-note { font-size: 12px; color: var(--text-2); padding: 4px 0; }
+
+/* One speed control (Dec 9 2026): the chips that replace the slider and the
+   readout, and the speed bands on the timeline. Tokens only, no new colour:
+   fast stretches in the accent, slow ones in the ok status, mixed in grey. */
+#replay-editor-ui .re-speed-chips { display: inline-flex; align-items: center; gap: 2px; flex: 0 0 auto; }
+#replay-editor-ui .re-speed-chips .re-chip { padding: 0 5px; min-width: 0; }
+#replay-editor-ui .re-speed-chips .re-chip.active { color: var(--text-1); box-shadow: inset 0 -2px 0 var(--neon-cyan); }
+#replay-editor-ui .re-speed-chips .re-chip:disabled { opacity: 0.45; }
+#replay-editor-ui .re-speed-lock { font-size: 11px; color: var(--text-3); margin-left: 6px; white-space: nowrap; }
+#replay-editor-ui .re-bands { position: absolute; left: 0; right: 0; top: 0; bottom: 0; pointer-events: none; }
+#replay-editor-ui .re-band { position: absolute; top: 2px; bottom: 2px; pointer-events: auto; opacity: 0.35; overflow: visible; }
+#replay-editor-ui .re-band-fast { background: var(--neon-cyan); }
+#replay-editor-ui .re-band-slow { background: var(--status-ok); }
+#replay-editor-ui .re-band-mixed { background: var(--text-3); }
+#replay-editor-ui .re-band:hover { opacity: 0.55; }
+#replay-editor-ui .re-band-label { position: absolute; left: 3px; top: -1px; font-size: 9px; line-height: 10px; color: var(--text-1); pointer-events: none; white-space: nowrap; }
+#replay-editor-ui .re-band-edge { position: absolute; top: -2px; bottom: -2px; width: 6px; cursor: ew-resize; }
+#replay-editor-ui .re-band-edge-in { left: -3px; }
+#replay-editor-ui .re-band-edge-out { right: -3px; }
+/* Keyframe QoL (Dec 9 2026): every marker is a press and drag target, with a
+   hit area wider than its 1 px tick, and the selected key is drawn larger,
+   ringed and lit so the key being edited is never in doubt. The editing label
+   names it. Classes only appear with window.__REPLAY_KEYFRAMES_QOL on. */
+#replay-editor-ui .re-mark[data-re-ui="marker"] { cursor: ew-resize; }
+#replay-editor-ui .re-mark[data-re-ui="marker"]::before { content: ""; position: absolute; left: -5px; right: -5px; top: -6px; bottom: -6px; }
+#replay-editor-ui .re-mark.re-selq { width: 3px; height: 10px; top: -3px; margin-left: -1px; background: var(--neon-cyan); box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--neon-cyan); }
+#replay-editor-ui.re-D .re-mark.re-selq { width: 9px; height: 9px; top: -1px; margin-left: -4.5px; background: var(--neon-cyan); border-color: var(--neon-cyan); box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--neon-cyan); }
+#replay-editor-ui .re-editing,
+#replay-keyframes-panel .re-editing { flex: 0 0 auto; color: var(--neon-cyan); white-space: nowrap; margin: 0 6px; }
+
+/* -- Timeline zoom (Dec 9 2026): the overview strip ------------------------
+   The whole clip on a 6 px hairline that hangs above the track in the gap the
+   fixed bar already leaves (D: a 40 px row around a 20 px track, 10 px above
+   it). Absolute, so it adds no height to any row; it scales with the bar
+   because it lives inside it. No text in it, so no text gets smaller. */
+#replay-editor-ui .re-ov { position: absolute; left: 0; right: 0; bottom: 100%; margin-bottom: 1px; height: 6px; background: var(--border); cursor: pointer; }
+#replay-editor-ui .re-ov-cut { position: absolute; top: 0; bottom: 0; background: var(--surface); opacity: 0.7; pointer-events: none; }
+#replay-editor-ui .re-ov-ticks { position: absolute; left: 0; right: 0; top: 0; bottom: 0; pointer-events: none; }
+#replay-editor-ui .re-ov-tick { position: absolute; top: 1px; bottom: 1px; width: 1px; background: var(--text-3); }
+#replay-editor-ui .re-ov-tick.re-ov-band { background: var(--status-ok); }
+#replay-editor-ui .re-ov-head { position: absolute; top: -1px; bottom: -1px; width: 1px; background: var(--neon-cyan); pointer-events: none; }
+#replay-editor-ui .re-ov-box { position: absolute; top: -1px; bottom: -1px; min-width: 3px; box-sizing: border-box; border: 1px solid var(--neon-cyan); cursor: grab; }
+#replay-editor-ui .re-whole.active { color: var(--text-1); }

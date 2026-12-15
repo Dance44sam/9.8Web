@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "body": "kite",
+  "kind": "height",
+  "layout": "cube-atlas-3x2",
+  "projection": "cube",
+  "faceSize": 1024,
+  "width": 3072,
+  "height": 2048,
+  "encoding": "uint16-rg-be",
+  "encodeRange": [
+    -0.33,
+    0.11
+  ],
+  "observedRange": [
+    -0.28543266956588087,
+    0.07450995651178755
+  ],
+  "valueSpace": "normalized-height",
+  "relief": 0.5,
+  "seaLevel": 0,
+  "generatedBy": "tools/bake_height_atlas.js",
+  "zoomLevel": 4,
+  "angleBackend": "vulkan",
+  "renderer": "ANGLE (NVIDIA, Vulkan 1.4.341 (NVIDIA NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D19)), NVIDIA)",
+  "terrainProgramRevision": "height-program-v3-exact-corners"
+}

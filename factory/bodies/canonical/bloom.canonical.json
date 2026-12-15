@@ -1,0 +1,47 @@
+{
+  "format": "factory-canonical-body-sidecar/v1",
+  "bodyKey": "bloom",
+  "generatedBy": "tools/publish_body.mjs",
+  "publicationSequence": 11,
+  "facePolicy": {
+    "version": "face-by-radius-2",
+    "faceSize": 512,
+    "policyFace": 512,
+    "policyRadiusWu": 896,
+    "offPolicy": false
+  },
+  "terrain": {
+    "heightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "fragmentHeightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "heightAtlas": {
+      "url": "assets/planets/bloom/canonical-surface-v1/height.png",
+      "faceSize": 512,
+      "encodeMin": -0.27,
+      "encodeSpan": 0.38
+    },
+    "canonicalGeometry": {
+      "surfaceRevision": 2,
+      "manifestPath": "assets/planets/bloom/canonical-surface-v1/manifest.json",
+      "manifestSha256": "1848170349f486870bb6c7cb92192ba8e98b6843c9f086580f403ab7180a85d5",
+      "heightSha256": "66601515c21ecee02cbd125f024241e83a21d50cf5176b2d6c8975901e197e8b"
+    },
+    "colliderSource": "json"
+  },
+  "publication": {
+    "bodyName": "Bloom",
+    "hudLabel": "BLOOM",
+    "foundationMode": "canonical"
+  },
+  "contact": {
+    "bodyRadiusWu": 896,
+    "halfCoverageRad": 0.0505,
+    "ring": {
+      "count": 104,
+      "anchorRad": -1.5707963267948966,
+      "forceAnchorChunk": false
+    },
+    "capture": null,
+    "maxAssetBytes": 1572864,
+    "colliderSmoothing": "none"
+  }
+}

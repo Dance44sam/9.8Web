@@ -1,0 +1,47 @@
+{
+  "format": "factory-canonical-body-sidecar/v1",
+  "bodyKey": "tholara",
+  "generatedBy": "tools/publish_body.mjs",
+  "publicationSequence": 10,
+  "facePolicy": {
+    "version": "face-by-radius-2",
+    "faceSize": 512,
+    "policyFace": 512,
+    "policyRadiusWu": 896,
+    "offPolicy": false
+  },
+  "terrain": {
+    "heightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "fragmentHeightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "heightAtlas": {
+      "url": "assets/planets/tholara/canonical-surface-v1/height.png",
+      "faceSize": 512,
+      "encodeMin": -0.12,
+      "encodeSpan": 0.28
+    },
+    "canonicalGeometry": {
+      "surfaceRevision": 2,
+      "manifestPath": "assets/planets/tholara/canonical-surface-v1/manifest.json",
+      "manifestSha256": "427d446e5d95fc5d77dd0b09cd8e21ce93d6b2071333fdc07dd721ca0ae67abf",
+      "heightSha256": "12cccd4c2caac9388ee8cb69764d42e4298dfaf9fb9c3f9c1e7e208ddb3d43e8"
+    },
+    "colliderSource": "json"
+  },
+  "publication": {
+    "bodyName": "Tholara",
+    "hudLabel": "THOLARA",
+    "foundationMode": "canonical"
+  },
+  "contact": {
+    "bodyRadiusWu": 896,
+    "halfCoverageRad": 0.0505,
+    "ring": {
+      "count": 104,
+      "anchorRad": -1.5707963267948966,
+      "forceAnchorChunk": false
+    },
+    "capture": null,
+    "maxAssetBytes": 1572864,
+    "colliderSmoothing": "none"
+  }
+}

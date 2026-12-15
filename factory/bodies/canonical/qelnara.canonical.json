@@ -1,0 +1,59 @@
+{
+  "format": "factory-canonical-body-sidecar/v1",
+  "bodyKey": "qelnara",
+  "generatedBy": "tools/publish_body.mjs",
+  "publicationSequence": 1,
+  "terrain": {
+    "heightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "fragmentHeightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "heightAtlas": {
+      "url": "assets/planets/qelnara/canonical-surface-v1/height.png",
+      "faceSize": 1024,
+      "encodeMin": -1,
+      "encodeSpan": 2
+    },
+    "canonicalGeometry": {
+      "surfaceRevision": 4,
+      "manifestPath": "assets/planets/qelnara/canonical-surface-v1/manifest.json",
+      "manifestSha256": "31818c36570efabd997d7d0685947f0f1e951ee86f0d8e06e490de706e27adf7",
+      "heightSha256": "0238e1dcde4fd96d9b542bbcc72865e72c62fdf3837b5c7cdda060bcacc61821"
+    },
+    "colliderSource": "json"
+  },
+  "publication": {
+    "bodyName": "Qel'Nara",
+    "hudLabel": "QN",
+    "foundationMode": "canonical",
+    "focusOwnerPadId": "qelnara:pad:alpha-prime-a",
+    "primary": true
+  },
+  "contact": {
+    "bodyRadiusWu": 3840,
+    "halfCoverageRad": 0.018,
+    "ring": {
+      "count": 445,
+      "anchorRad": -1.5707963267948966,
+      "forceAnchorChunk": true
+    },
+    "capture": {
+      "centerPlacement": {
+        "rule": "preserve-atlas-snapped-centres/v1",
+        "centresPath": "assets/contact-sectors/qelnara.capture-centres.json"
+      },
+      "sectorOverrides": [
+        {
+          "index": 118,
+          "height": 1024,
+          "masterShortPx": 1536
+        },
+        {
+          "index": 119,
+          "height": 1024,
+          "masterShortPx": 1536
+        }
+      ]
+    },
+    "maxAssetBytes": 6291456,
+    "colliderSmoothing": "none"
+  }
+}

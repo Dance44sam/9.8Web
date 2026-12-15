@@ -1,0 +1,57 @@
+{
+  "version": 2,
+  "note": "VISUAL-ONLY refinery-body-only mockup manifest. No gameplay system depends on this.",
+  "scope": "stableOnlineRefineryBodyOnly",
+  "approvedVariant": "r3_capped_tank",
+  "framePolicy": "Corrected 2026-06-01: compact CLEAN end-on cylindrical tank per the Exact Reference Lock. No top service platform, guard rail, twin stacks, large pipe network, or front dashboard. One tank body + simple rim/cap + one small beacon/vent + compact stand + one optional pad pipe. Brightness from light_metal under shared calibration lighting, not a per-asset boost.",
+  "axis": {
+    "surfaceOut": "+Y",
+    "foundation": "-Y",
+    "tangent": "X",
+    "depth": "Z"
+  },
+  "units": "blender",
+  "family": "refinery",
+  "origin": "baseContactCenter",
+  "nominalGameDiameter": 14,
+  "nominalGameRefR": 7,
+  "approvalView": "fixed in-game-style orthographic side-on (no tilt/orbit)",
+  "neonCounterpart": {
+    "renderer": "rendering/ui-infrastructure.js:drawRefineryAdjacent (~1937)",
+    "preservedTraits": [
+      "compact round tank silhouette (the 2D circle)",
+      "short base band/stand",
+      "operational beacon",
+      "single compact pad-connection pipe",
+      "restrained inner-rim highlight; blue/cyan technical identity"
+    ]
+  },
+  "variants": [
+    {
+      "id": "r1_clean_tank",
+      "label": "R1 - Clean Tank",
+      "description": "Tank body only: wide dark rim, clean light inset cap, small top beacon, compact stand, one pad pipe.",
+      "model": "assets/3d/buildings/refinery_faithful_r1_clean_tank.glb"
+    },
+    {
+      "id": "r2_banded_tank",
+      "label": "R2 - Banded Tank",
+      "description": "Tank body only: subtle reinforcement bands, inset cap with inner ring, stand brackets, one pad pipe.",
+      "model": "assets/3d/buildings/refinery_faithful_r2_banded_tank.glb"
+    },
+    {
+      "id": "r3_capped_tank",
+      "label": "R3 - Capped Tank",
+      "description": "Tank body only: inset cap with inner ring, small beacon plus a tiny top vent nub (smoke origin), compact stand, one pad pipe.",
+      "model": "assets/3d/buildings/refinery_faithful_r3_capped_tank.glb"
+    }
+  ],
+  "phases": {
+    "frame": {
+      "model": "assets/3d/buildings/refinery_faithful_frame.glb",
+      "runtimeModel": "assets/3d/buildings/__refinery_frame_aero_probe.glb",
+      "fallback2d": true
+    }
+  },
+  "phaseNote": "Optional construction-state sibling derived from the accepted r3_capped_tank online body: the `frame` state is the SAME compact end-on tank under assembly \u2014 r3 stand + first hull course (open front, dark interior) + front rim ring + longitudinal stringers + staged hull plates, dressed with the shared colony-canonical construction kit (scaffold, amber crown beacon, survey post, crates, dust). The dished cap, pad pipe, vent, and green beacon arrive only at online. The 2D wireframe-tank frame renderer remains the fallback when this GLB is absent."
+}

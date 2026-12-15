@@ -1,0 +1,208 @@
+/* Paper-instrument pass (2026-08-29): pin the paper palette locally over
+   the shared night --ui-* tokens (the flight-control.css pattern). */
+#onboarding-tooltip-layer {
+  --ui-bg: #F4F3F0;
+  --ui-surface: #ECE9E1;
+  --ui-surface-raised: #FDFBF5;
+  --ui-surface-hover: #FDFBF5;
+  --ui-border: #B3ADA2;
+  --ui-border-bright: #8F8A82;
+  --ui-hairline: #DDD9D0;
+  --ui-text-1: #28241E;
+  --ui-text-2: #5E584F;
+  --ui-text-3: #948D80;
+  --ui-text-4: #B0AB9F;
+  --ui-cyan: #B04A11;
+  --ui-gold: #8A6A1C;
+  --ui-gold-rule: rgba(138, 106, 28, 0.35);
+  --ui-amber: #B04A11;
+  --ui-ok: #8A6A1C;
+  --ui-warn: #9B2C15;
+  --ui-crit: #9B2C15;
+  --ui-radius: 0;
+  --ui-radius-lg: 0;
+}
+
+/* Situational onboarding notices. Visual rules follow AI_UI_SMELL_BENCHMARK.md:
+   alpha-only navy, 0/2px geometry, no glow, and teal reserved for interaction. */
+#onboarding-tooltip-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 16px;
+  background: rgba(8, 10, 14, 0.58);
+  font-family: var(--ui-font);
+  color: var(--ui-text-1);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#onboarding-tooltip-layer.is-visible {
+  display: flex;
+}
+
+.onboarding-tooltip-card {
+  width: min(480px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 24px;
+  background: var(--ui-bg);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-lg);
+}
+
+#onboarding-tooltip-layer.is-left-of-base-options .onboarding-tooltip-card,
+#onboarding-tooltip-layer.is-anchored .onboarding-tooltip-card {
+  position: absolute;
+}
+
+.onboarding-tooltip-context {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  color: var(--ui-gold);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+.onboarding-tooltip-context::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--ui-gold-rule);
+}
+
+.onboarding-tooltip-title {
+  margin: 16px 0 0;
+  color: var(--ui-text-1);
+  font-family: var(--ui-font-display);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 32px;
+}
+
+.onboarding-tooltip-body {
+  margin: 16px 0 0;
+  color: var(--ui-text-2);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  white-space: pre-line;
+}
+
+.onboarding-tooltip-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ui-hairline);
+}
+
+.onboarding-tooltip-disable {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--ui-text-3);
+  font-size: 12px;
+  line-height: 16px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.onboarding-tooltip-disable input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  margin: 0;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border-bright);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.onboarding-tooltip-disable input:checked {
+  background-color: var(--ui-cyan);
+  border-color: var(--ui-cyan);
+  background-image:
+    linear-gradient(45deg, transparent 43%, var(--ui-bg) 43%, var(--ui-bg) 57%, transparent 57%),
+    linear-gradient(-45deg, transparent 41%, var(--ui-bg) 41%, var(--ui-bg) 55%, transparent 55%);
+  background-position: 1px 5px, 5px 2px;
+  background-size: 5px 5px, 8px 8px;
+  background-repeat: no-repeat;
+}
+
+.onboarding-tooltip-disable input:focus-visible {
+  outline: 1px solid var(--ui-cyan);
+  outline-offset: 2px;
+}
+
+.onboarding-tooltip-ok {
+  width: 88px;
+  height: 36px;
+  flex: 0 0 88px;
+  padding: 0;
+  background: var(--ui-surface-raised);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  color: var(--ui-text-1);
+  font-family: var(--ui-font);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.onboarding-tooltip-ok:hover,
+.onboarding-tooltip-ok:focus-visible {
+  background: var(--ui-cyan);
+  border-color: var(--ui-cyan);
+  color: var(--ui-bg);
+  outline: none;
+}
+
+.onboarding-tooltip-ok:active {
+  background: var(--ui-surface-hover);
+  color: var(--ui-cyan);
+}
+
+/* Tutorial clip frame (foundation, behind window.__TOOLTIP_MEDIA). One muted
+   looping clip sits between the body copy and the footer; the poster frame
+   carries the first paint. Geometry follows AI_UI_SMELL_BENCHMARK.md: square
+   corners, one hairline, no shadow, no accent strip, no glow. */
+.onboarding-tooltip-media {
+  margin: 16px 0 0;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-hairline);
+  /* The slot owns the geometry, not the file. A clip card is pinned to 432 px,
+     so this box is 384 x 216 CSS px and holds that height from the first paint,
+     before a frame decodes: the card never grows under the player's cursor.
+     Clips are authored at 768 x 432, exactly 2x. */
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.onboarding-tooltip-media-el {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--ui-surface);
+}
+
+@media (max-width: 520px) {
+  .onboarding-tooltip-card {
+    padding: 20px;
+  }
+
+  .onboarding-tooltip-footer {
+    align-items: flex-end;
+  }
+}

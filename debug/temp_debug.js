@@ -1,0 +1,1 @@
+window.DEBUG_SAT_DEPLOY=!0;

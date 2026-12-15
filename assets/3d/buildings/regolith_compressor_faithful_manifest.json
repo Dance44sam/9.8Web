@@ -1,0 +1,109 @@
+{
+  "version": 2,
+  "note": "VISUAL-ONLY regolith-compressor online-body mockup. No gameplay system depends on this.",
+  "scope": "stableOnlineCompressorBodyOnly",
+  "materialResponse": "Role-distinct C8 metals (lifted hull/frame/roof-hopper/feed-chute/accumulator tanks/conveyor/trim), recessed amber compaction throat + dark smoked pressure-gauge glass (glass darker than glow), authored occlusion (collars/seams/recesses), bevel+weighted-normal catches, sparse edge wear.",
+  "animationCues": "Per-element emissives (visible amber compaction windows, emiss_core cyan pressure-gauge breathe, emiss_beacon pulse) animated in the visual layer.",
+  "axis": {
+    "surfaceOut": "+Y",
+    "foundation": "-Y",
+    "tangent": "X",
+    "depth": "Z"
+  },
+  "units": "blender",
+  "family": "regolithCompressor",
+  "defaultVariant": "c8_online_processor",
+  "origin": "baseContactCenter",
+  "nominalGameWidth": 30,
+  "nominalGameHeightAboveFoundation": 36,
+  "modelWidthUnits": 3.0,
+  "approvalView": "fixed in-game-style orthographic side-on (no tilt/orbit)",
+  "neonCounterpart": {
+    "renderer": "rendering/ui-infrastructure.js:drawRegolithCompressorAdjacent (~4945)",
+    "preservedTraits": [
+      "stepped three-tier silhouette (30/24/18 wide)",
+      "vertical hydraulic press and compression throat",
+      "narrow cyan pressure gauge as dark inset glass",
+      "paired external hydraulic accumulator tanks with feed hoses",
+      "open roof hopper receiving a diagonal bucket conveyor",
+      "central regolith feed chute tying hopper to press throat",
+      "subordinate service stacks with cyan center beacon",
+      "output conveyor tunnel with pressed regolith blocks",
+      "green online status light; dark steel + amber heat / cyan cool"
+    ]
+  },
+  "variants": [
+    {
+      "id": "c8_online_processor",
+      "label": "C8 - Hydraulic Compressor Architecture",
+      "description": "Architecture approval candidate: explicit intake-to-hopper-to-ram-to-output compressor flow, vertical hydraulic press silhouette, reduced face-read, and authored material hierarchy.",
+      "model": "assets/3d/buildings/regolith_compressor_faithful_c8_online_processor.glb",
+      "runtimeModel": "assets/3d/buildings/__regolith_compressor_aero_probe.glb"
+    },
+    {
+      "id": "c7_online_processor",
+      "label": "C7 - Production Reduction Pass",
+      "description": "Reduced approval candidate: clearer regolith intake/compressor role, quieter planes, two active furnace windows, deeper smoked core glass, and restrained animated cues.",
+      "model": "assets/3d/buildings/regolith_compressor_faithful_c7_online_processor.glb"
+    },
+    {
+      "id": "c6_online_processor",
+      "label": "C6 - Finished Layered Glass Processor",
+      "description": "Approval candidate with C5 body finish plus layered smoked glass, inner lens volumes, rim occlusion, specular strokes, scratches, gauge caps, and animated cyan/amber/beacon glass cues.",
+      "model": "assets/3d/buildings/regolith_compressor_faithful_c6_online_processor.glb"
+    },
+    {
+      "id": "c5_online_processor",
+      "label": "C5 - Value-Polished Indie Processor",
+      "description": "Approval candidate with lifted graphite values, smoothed painted-metal texture, functional asymmetry, readable pipe racks, authored ledge chips, and active cyan/amber/green cues.",
+      "model": "assets/3d/buildings/regolith_compressor_faithful_c5_online_processor.glb"
+    },
+    {
+      "id": "c4_online_processor",
+      "label": "C4 - Art-Directed Weathered Processor",
+      "description": "Approval candidate with smoothed painted-metal textures, coordinated blue-gray value script, readable service modules, roof hardware, pipe gauges, geometry edge wear, and active emissive cues.",
+      "model": "assets/3d/buildings/regolith_compressor_faithful_c4_online_processor.glb"
+    },
+    {
+      "id": "c3_online_processor",
+      "label": "C3 - Weathered Indie Quality Pass",
+      "description": "Texture-led approval candidate: weathered painted metal, chipped trim, layered cladding, bolts, cables, roof hardware, pipe brackets, deep ports, and local animated cues.",
+      "model": "assets/3d/buildings/regolith_compressor_faithful_c3_online_processor.glb"
+    },
+    {
+      "id": "c2_online_processor",
+      "label": "C2 - Value Script Rebuild",
+      "description": "Default approval candidate: shaped tier shells, deep cassette heat ports, oval smoked core vessel, layered panels, exportable wear/dust, and animated emissive cues.",
+      "model": "assets/3d/buildings/regolith_compressor_faithful_c2_online_processor.glb"
+    },
+    {
+      "id": "c1_online_processor",
+      "label": "C1 - Online Processor",
+      "description": "Faithful online body with material-response treatment: recessed framed amber ports, dark inset cyan glass core, role-distinct metals, authored occlusion, animated emissive cues.",
+      "model": "assets/3d/buildings/regolith_compressor_faithful_c1_online_processor.glb"
+    }
+  ],
+  "phases": {
+    "phase_0": {
+      "model": "assets/3d/buildings/regolith_compressor_faithful_phase_0.glb",
+      "runtimeModel": "assets/3d/buildings/__regolith_compressor_phase_0_aero_probe.glb",
+      "fallback2d": true
+    },
+    "phase_1": {
+      "model": "assets/3d/buildings/regolith_compressor_faithful_phase_1.glb",
+      "runtimeModel": "assets/3d/buildings/__regolith_compressor_phase_1_aero_probe.glb",
+      "fallback2d": true
+    },
+    "phase_2": {
+      "model": "assets/3d/buildings/regolith_compressor_faithful_phase_2.glb",
+      "runtimeModel": "assets/3d/buildings/__regolith_compressor_phase_2_aero_probe.glb",
+      "fallback2d": true
+    },
+    "phase_3": {
+      "model": "assets/3d/buildings/regolith_compressor_faithful_phase_3.glb",
+      "runtimeModel": "assets/3d/buildings/__regolith_compressor_phase_3_aero_probe.glb",
+      "fallback2d": true
+    }
+  },
+  "phaseNote": "Optional construction-state siblings derived from the accepted c8_online_processor body (verbatim C8 coordinates/materials). Build order follows the C8 process sentence bottom-up: phase_0 foundation + heavy end frames + press guide columns, phase_1 lower compression hall + press bed + output casing, phase_2 press systems (rams, feed chute, accumulators; gauge/throat housings dark), phase_3 hopper/conveyor/stacks near-complete with an EMPTY hopper and no process material. Regolith beds/loads/blocks and all amber/cyan emissives arrive only at online. Construction dressing is the shared colony-canonical kit; crane on the right, climbing with the tiers, struck by phase_3. Runtime selects min(3, materialsDeposited); missing GLBs fall back to the 2D renderer."
+}

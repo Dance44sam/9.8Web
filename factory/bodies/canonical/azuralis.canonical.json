@@ -1,0 +1,51 @@
+{
+  "format": "factory-canonical-body-sidecar/v1",
+  "bodyKey": "azuralis",
+  "generatedBy": "tools/publish_body.mjs",
+  "publicationSequence": 19,
+  "facePolicy": {
+    "version": "face-by-radius-2",
+    "faceSize": 1024,
+    "policyFace": 1024,
+    "policyRadiusWu": 3360,
+    "offPolicy": false
+  },
+  "terrain": {
+    "heightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "fragmentHeightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "heightAtlas": {
+      "url": "assets/planets/azuralis/canonical-surface-v1/height.png",
+      "faceSize": 1024,
+      "encodeMin": -1.09,
+      "encodeSpan": 1.06
+    },
+    "canonicalGeometry": {
+      "surfaceRevision": 2,
+      "manifestPath": "assets/planets/azuralis/canonical-surface-v1/manifest.json",
+      "manifestSha256": "38a004c48a4730e4ad88396ca3b1daad9641004a07aaf1d109429f42c8275e65",
+      "heightSha256": "c0016ae80741235290bccba58f1429ad327cd82730eef8ddd9dced362a3108e5"
+    },
+    "colliderSource": "json"
+  },
+  "publication": {
+    "bodyName": "Azuralis",
+    "hudLabel": "AZURALIS",
+    "foundationMode": "canonical"
+  },
+  "contact": {
+    "bodyRadiusWu": 3360,
+    "halfCoverageRad": 0.0135,
+    "ring": {
+      "count": 389,
+      "anchorRad": -1.5707963267948966,
+      "forceAnchorChunk": false
+    },
+    "capture": {
+      "height": 2816,
+      "masterShortPx": 3072
+    },
+    "maxAssetBytes": 9437184,
+    "colliderSmoothing": "none",
+    "canonicalInsetWu": -0.15
+  }
+}

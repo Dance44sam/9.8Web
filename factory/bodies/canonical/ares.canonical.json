@@ -1,0 +1,51 @@
+{
+  "format": "factory-canonical-body-sidecar/v1",
+  "bodyKey": "ares",
+  "generatedBy": "tools/publish_body.mjs",
+  "publicationSequence": 18,
+  "facePolicy": {
+    "version": "face-by-radius-2",
+    "faceSize": 1024,
+    "policyFace": 1024,
+    "policyRadiusWu": 2560,
+    "offPolicy": false
+  },
+  "terrain": {
+    "heightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "fragmentHeightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "heightAtlas": {
+      "url": "assets/planets/ares/canonical-surface-v1/height.png",
+      "faceSize": 1024,
+      "encodeMin": -0.44,
+      "encodeSpan": 0.68
+    },
+    "canonicalGeometry": {
+      "surfaceRevision": 2,
+      "manifestPath": "assets/planets/ares/canonical-surface-v1/manifest.json",
+      "manifestSha256": "e33f13400cd3f6d05d1615798cdd8a1699972582c3e2778e89dcd30783a37aa7",
+      "heightSha256": "de2d820a04fdfcbe98d6e601abc39e94c8030d15eea60d880abb11276660f178"
+    },
+    "colliderSource": "json"
+  },
+  "publication": {
+    "bodyName": "Ares",
+    "hudLabel": "ARES",
+    "foundationMode": "canonical"
+  },
+  "contact": {
+    "bodyRadiusWu": 2560,
+    "halfCoverageRad": 0.0177,
+    "ring": {
+      "count": 297,
+      "anchorRad": -1.5707963267948966,
+      "forceAnchorChunk": false
+    },
+    "capture": {
+      "height": 1024,
+      "masterShortPx": 1536
+    },
+    "maxAssetBytes": 4194304,
+    "colliderSmoothing": "none",
+    "canonicalInsetWu": -0.58
+  }
+}

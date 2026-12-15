@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "note": "VISUAL-ONLY orbital-sensor-grid telemetry-station mockup. No gameplay system depends on this.",
+  "scope": "stableOnlineSensorGridBodyAndLocalScanCue",
+  "familySplit": "Compact pad telemetry station, subordinate to the tracking station. Small dish + radar ring + local sweep + beacon + two service cabinets. NO long beam, NO large aimed communications dish, NO telescope-like feed horn.",
+  "materialResponse": "Conforms to the master light/material language (no IBL, raking key, no shadow maps): 3D read comes from CURVED hero forms - a real parabolic reflector bowl (z=depth*(r/R)^2, ported from the approved tracking-station dish_bowl) with radial gores + concentric seam rings + rolled rim + back cone/hub + round tripod feed, and a ROUND mast column. Low-metalness painted utility metals (so faces light under ambient), role-distinct values (plinth/cabinet/frame/trim/recess/light-reflector), recessed framed doors + louvered vents, dark inset status lenses, hex bolts at joins, panel-zone textures, big gameplay-readable bevels + weighted normals, authored occlusion (seams, cable channels, collars), sparse edge wear.",
+  "lightLanguage": "Calibrated against preview_tracking_station_faithful_3d.html under the shared V0.2 rig. Curved surfaces gradient; flat camera-facing slabs do not, so dishes are parabolic bowls and the dominant column is round.",
+  "accentPolicy": "CYAN ONLY, minimal area: beacon + cabinet status lenses (in GLB) and the rotating local sweep (visual-layer overlay).",
+  "animationCues": "Beacon emissive pulse (in GLB, emiss_beacon) + restrained rotating local sweep over the dish (added by the visual layer: three.js in preview, 2D overlay in game).",
+  "sweepStrategy": "Local sweep is an overlay, not GLB geometry, per the handoff option 'keep the sweep aligned to the 3D dish/ring'. Keeps it from reading as a tracking-station beam.",
+  "axis": {
+    "surfaceOut": "+Y",
+    "foundation": "-Y",
+    "tangent": "X",
+    "depth": "Z"
+  },
+  "units": "blender",
+  "family": "orbitalSensorGrid",
+  "defaultVariant": "s1_telemetry_station",
+  "origin": "baseContactCenter",
+  "nominalGameWidth": 16.0,
+  "nominalGameHeightAboveFoundation": 26.02,
+  "nominalGameDishRadius": 5.12,
+  "modelWidthUnits": 1.6,
+  "approvalView": "fixed in-game-style orthographic front-on (no tilt/orbit)",
+  "neonCounterpart": {
+    "renderer": "rendering/ui-infrastructure.js:drawOrbitalSensorGridAdjacent (~3105)",
+    "dims": "entities.js:getOrbitalSensorGridDims (~373)",
+    "collider": "buildings/building_colliders.js:getSensorGridLocalPoly (~363)",
+    "preservedTraits": [
+      "low trapezoid plinth wider at the base",
+      "two side service cabinets flanking the mast",
+      "central vertical telemetry mast",
+      "small dish with a concentric radar ring",
+      "rotating local scan sweep",
+      "blinking cyan beacon above the dish",
+      "blue/cyan pad identity with subtle ground glow"
+    ]
+  },
+  "variants": [
+    {
+      "id": "s1_telemetry_station",
+      "label": "S1 - Compact Telemetry Station",
+      "description": "Pad telemetry station: equipment plinth (access hatch + signal junction box + ground conduits), two framed service cabinets, round central mast pedestal (cable tray + inline junction box + azimuth rotary joint), a REAL concave parabolic dish (gore/ring paneling, rolled rim, tripod feed horn) on a yoke + elevation actuator, caged cyan beacon. Curved hero forms (parabolic dish + round column) gradient under the shared raking key; cyan-only accent; local sweep is a visual-layer overlay.",
+      "model": "assets/3d/buildings/orbital_sensor_grid_faithful_s1_telemetry_station.glb",
+      "runtimeModel": "assets/3d/buildings/__sensor_grid_aero_probe.glb"
+    }
+  ]
+}

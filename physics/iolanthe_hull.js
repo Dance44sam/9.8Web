@@ -1,0 +1,1 @@
+window.IolantheHull={getHull:(o,l=256)=>window.IolantheCollider&&window.IolantheCollider.ready&&"function"==typeof window.IolantheCollider.ensurePoly?window.IolantheCollider.ensurePoly(o):window.IolantheBoundary&&window.IolantheBoundary.getPointsLocal?window.IolantheBoundary.getPointsLocal(o,l):(console.warn("[IolantheHull] No collider available; returning empty hull."),[])};

@@ -1,0 +1,69 @@
+{
+  "version": 2,
+  "note": "VISUAL-ONLY airport mockups matched to the 2D neon airport (buildings/airport.js) at premium-minimalism quality. Independent of any existing 3D airport asset.",
+  "scope": "stableOnlineAirportBody",
+  "physicalVolume": true,
+  "premiumMinimalism": true,
+  "lightingRig": "Baseline Rig V0.2 (shared visual3d-lighting-config.js)",
+  "axis": {
+    "surfaceOut": "+Y",
+    "foundation": "-Y",
+    "tangent": "X",
+    "depth": "Z"
+  },
+  "units": "blender",
+  "family": "airport",
+  "origin": "runwayBaseContactCenter",
+  "nominalRunwayLength": 208,
+  "nominalRunwayThickness": 2,
+  "nominalTowerHeight": 30,
+  "approvalView": "fixed in-game-style orthographic side-on (no tilt/orbit)",
+  "neonCounterpart": {
+    "renderer": "buildings/airport.js (AIRPORT_CATALOG.drawAirport) \u2014 2D neon counterpart",
+    "preservedTraits": [
+      "long low runway 208x2 (blue-slate deck)",
+      "near-end slim control tower; flaring trapezoid lit cab",
+      "amber edge lamps (~30), green threshold clusters",
+      "green beacon on a mast; warm-lit cab glass"
+    ]
+  },
+  "variants": [
+    {
+      "id": "a1_faithful",
+      "label": "A1 - Faithful Premium",
+      "description": "Clean 2D match: thin stalk + seam bands, flaring cab + warm inset glass, thin roof, green beacon, inset amber lamps.",
+      "model": "assets/3d/buildings/airport_faithful_a1_faithful.glb"
+    },
+    {
+      "id": "a2_collared",
+      "label": "A2 - Collared",
+      "description": "+ stalk base collar, cab brow/visor, small raised amber lamp housings.",
+      "model": "assets/3d/buildings/airport_faithful_a2_collared.glb"
+    },
+    {
+      "id": "a3_tactile",
+      "label": "A3 - Tactile",
+      "description": "Tapered stalk + beacon housing, kerb-inset amber lamps, recessed touchdown wear, green chevron thresholds.",
+      "model": "assets/3d/buildings/airport_faithful_a3_tactile.glb",
+      "runtimeModel": "assets/3d/buildings/__airport_aero_probe.glb"
+    }
+  ],
+  "phases": {
+    "phase_0": {
+      "model": "assets/3d/buildings/airport_faithful_phase_0.glb",
+      "runtimeModel": "assets/3d/buildings/__airport_phase_0_aero_probe.glb",
+      "fallback2d": true
+    },
+    "phase_1": {
+      "model": "assets/3d/buildings/airport_faithful_phase_1.glb",
+      "runtimeModel": "assets/3d/buildings/__airport_phase_1_aero_probe.glb",
+      "fallback2d": true
+    },
+    "phase_2": {
+      "model": "assets/3d/buildings/airport_faithful_phase_2.glb",
+      "runtimeModel": "assets/3d/buildings/__airport_phase_2_aero_probe.glb",
+      "fallback2d": true
+    }
+  },
+  "phaseNote": "Optional construction-state siblings derived from the accepted a3_tactile online body (exact runway length/thickness + tower placement; landing behavior untouched). Phase order mirrors buildings/airport.js: phase_0 surveyed/graded strip + tower footing + amber stub light, phase_1 deck poured + tower stub in scaffold (centerline half-painted, no lamps/thresholds), phase_2 tower complete with dark cab glass + unlit kerb lamp seats + unpainted chevrons (near-complete, no online glow). Green beacon, warm cab glass, and amber kerb lamps arrive only at online. Construction dressing is the shared colony-canonical kit. Runtime selects min(2, materialsDeposited); missing GLBs fall back to the 2D renderer."
+}

@@ -1,0 +1,47 @@
+{
+  "format": "factory-canonical-body-sidecar/v1",
+  "bodyKey": "kragos",
+  "generatedBy": "tools/publish_body.mjs",
+  "publicationSequence": 17,
+  "facePolicy": {
+    "version": "face-by-radius-2",
+    "faceSize": 512,
+    "policyFace": 512,
+    "policyRadiusWu": 1600,
+    "offPolicy": false
+  },
+  "terrain": {
+    "heightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "fragmentHeightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "heightAtlas": {
+      "url": "assets/planets/kragos/canonical-surface-v1/height.png",
+      "faceSize": 512,
+      "encodeMin": -0.21,
+      "encodeSpan": 0.34
+    },
+    "canonicalGeometry": {
+      "surfaceRevision": 2,
+      "manifestPath": "assets/planets/kragos/canonical-surface-v1/manifest.json",
+      "manifestSha256": "c91abfc670b64cb7d6d3273d9c51466c89f10f0f0949ddb6f47a4d138f11653d",
+      "heightSha256": "46274080fdf4a134c422ff4b84df5f264946029c5affa91d5bb315fa21a0555c"
+    },
+    "colliderSource": "json"
+  },
+  "publication": {
+    "bodyName": "Kragos",
+    "hudLabel": "KRAGOS",
+    "foundationMode": "canonical"
+  },
+  "contact": {
+    "bodyRadiusWu": 1600,
+    "halfCoverageRad": 0.0284,
+    "ring": {
+      "count": 185,
+      "anchorRad": -1.5707963267948966,
+      "forceAnchorChunk": false
+    },
+    "capture": null,
+    "maxAssetBytes": 2097152,
+    "colliderSmoothing": "none"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "format": "factory-canonical-body-sidecar/v1",
+  "bodyKey": "spindle",
+  "generatedBy": "tools/publish_body.mjs",
+  "publicationSequence": 22,
+  "facePolicy": {
+    "version": "face-by-radius-2",
+    "faceSize": 512,
+    "policyFace": 512,
+    "policyRadiusWu": 560,
+    "offPolicy": false
+  },
+  "terrain": {
+    "heightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "fragmentHeightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "heightAtlas": {
+      "url": "assets/planets/spindle/canonical-surface-v1/height.png",
+      "faceSize": 512,
+      "encodeMin": -0.32,
+      "encodeSpan": 0.84
+    },
+    "canonicalGeometry": {
+      "surfaceRevision": 1,
+      "manifestPath": "assets/planets/spindle/canonical-surface-v1/manifest.json",
+      "manifestSha256": "f2cda738dfbcd0cd1423c4ffc3c11a050f0bd7dca764b995c6d29ef51d8b5a21",
+      "heightSha256": "3080d9028541e33d090e2ed03fb7fcd829c85c56f9f3f30225de99a1d98469e9"
+    },
+    "colliderSource": "json",
+    "baseShapeGLSL": null,
+    "baseShapeFold": {
+      "valueSpace": "folded-base",
+      "relief": 0.5,
+      "baseShapeSha256": "20eba259e9ac59a551b12b68be94d876e69252c636776a7d38ec99dc4ef8302f"
+    }
+  },
+  "publication": {
+    "bodyName": "Spindle",
+    "hudLabel": "SPINDLE",
+    "foundationMode": "canonical"
+  },
+  "contact": {
+    "bodyRadiusWu": 448,
+    "coverageRadiusWu": 413,
+    "halfCoverageRad": 0.1038,
+    "ring": {
+      "count": 52,
+      "anchorRad": -1.5707963267948966,
+      "forceAnchorChunk": false
+    },
+    "capture": null,
+    "maxAssetBytes": 1048576,
+    "colliderSmoothing": "none"
+  }
+}

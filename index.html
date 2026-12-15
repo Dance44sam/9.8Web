@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>9.8</title>
+  <script src="web-compat.js"></script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='14' font-size='14'%3E%F0%9F%9A%80%3C/text%3E%3C/svg%3E">
+  <!-- Fonts are self-hosted (fonts/ + @font-face in rendering/ui-tokens.css); no network font loads. -->
+  <link rel="stylesheet" href="rendering/ui-tokens.css">
+  <link rel="stylesheet" href="rendering/onboarding-tooltips.css">
+  <link rel="stylesheet" href="rendering/revert-to-launch.css?v=oct23c">
+  <link rel="stylesheet" href="construction/construction-ui.css?v=2026-09-11-vab-dialogs-replaypaperdialog-uidomscale-l10n1026-apslots1102-e8ui-replaylib1126-legsdep1129-techstats1207-burntime1209-mainctl1209">
+  <!-- Replay editor surfaces (window.__REPLAY_EDITOR_UI). Geometry only: every
+       colour, face and radius is a var() into the paper token block above. -->
+  <link rel="stylesheet" href="rendering/replay-editor-ui.css?v=2026-09-10-replay-editor-bar-3-wipnote-v0624-replaystripfit-replaybarframe-replaypaperdialog-replaybarfit-replaylib1126-speedone1209-keyqol1209-tlzoom1209">
+  <link rel="stylesheet" href="flight-control/flight-control.css?v=5-pad-staffing-button-child-cursor-v0624-oct23c-l10n1026-apslots1102-bug199-lamplist1209-hlmulti1209">
+  <link rel="stylesheet" href="ui/ops-dock.css?v=v0624-oct24a-uidomscale-bug199-obsui1126-hudspace1209-hudtext1209">
+  <link rel="stylesheet" href="ui/tech-tree.css?v=v0624-demoeras-uidomscale-apslots1102">
+  <link rel="stylesheet" href="ui/playtest-surveys.css?v=1-menu-exit-reportdark">
+  <link rel="stylesheet" href="ui/cheat-menu.css?v=1-bug199-retro1209-rowfit1209">
+  <script>!function(){if("boolean"!=typeof window.__DEV_LOG){var _=String(window.location&&window.location.search||"");window.__DEV_LOG=/[?&]devLog=1(?:&|$)/.test(_)}var i="menu",w=null,e=new URLSearchParams;try{var o=(e=new URLSearchParams(window.location.search||"")).get("launch");"menu"!==o&&"base"!==o&&"game"!==o||(i=o);var n=String(e.get("saveSlot")||"");/^[1-5]$/.test(n)?w=Number(n):/^[a-z0-9]{12}$/.test(n)&&(w=n),void 0===window.__MP_GHOST_CONTACT&&(window.__MP_GHOST_CONTACT=!0),void 0===window.__MP_AUTHORITY_TRANSFER&&(window.__MP_AUTHORITY_TRANSFER=!0),void 0===window.__MP_SHARED_CONTROL&&(window.__MP_SHARED_CONTROL=!0),e.getAll("set").forEach(function(_){var i=String(_).indexOf("="),w=i<0?"":String(_).slice(0,i),e=i<0?"":String(_).slice(i+1);if(/^__[A-Z0-9_]{3,60}$/.test(w)&&/^(?:true|false|-?\d+(?:\.\d+)?|[A-Za-z0-9_.-]{1,40})$/.test(e)){var o="true"===e||"false"!==e&&(/^-?\d+(?:\.\d+)?$/.test(e)?Number(e):e);window[w]=o}}),"stale-bundle"===e.get("workerRefused")&&(window.__PHYSICS_WORKER=!1,window.__physicsWorkerFellBack={reason:"stale-bundle",tick:0,epoch:0}),!0===window.__PHYSICS_WORKER&&document.write('<script src="physics/worker/enabled.js?v=w1flag-1104"><\/script><script>window.PhysicsWorkerFlags && window.PhysicsWorkerFlags.applyImplied(window);<\/script>'),window.__ANGLE_BACKEND=String(e.get("angleBackend")||""),"d3d11"===window.__ANGLE_BACKEND&&(void 0===window.__SHADER_COMPILE_ASYNC&&(window.__SHADER_COMPILE_ASYNC=!0),void 0===window.__D3D11_ASYNC_LINK&&(window.__D3D11_ASYNC_LINK=!0));window.__VISUALS_MODE="3d",window.__VISUAL_3D_ENABLED=!0;var d=/^(1|2|3)$/.test(String(e.get("gpuSafe")||""))?Math.min(2,Number(e.get("gpuSafe"))):0,t=d>=1?"atlas":String(e.get("prebakedNormals")||"runtime").toLowerCase();"atlas"!==t&&"runtime"!==t&&(t="runtime"),window.__FACTORY_PREBAKED_NORMAL_MODE=t,window.__FACTORY_PREBAKED_RUNTIME_NORMALS="atlas"!==t,window.__FACTORY_LEAN_PREBAKED_SHADER="atlas"!==t,d>=2&&(window.__SAFE_BOOT_FLOOR=!0),window.__SAFE_BOOT=d>0,window.__SAFE_BOOT_LEVEL=d}catch(_){}window.__launchMode=i,window.__DEMO_SCOPE=!0,window.__STORE_PROMOS="0"!==e.get("storePromos"),window.__GPU_COMPATIBILITY_MODE="1"===e.get("gpuCompat"),window.__GPU_VERDICT_PROVISIONAL="0"!==e.get("gpuVerdictProvisional"),window.__GPU_VERDICT_ACTIVE="1"===e.get("gpuVerdict"),window.__launchSaveSlotOverride=w,window.cheatEnabled=!1,"base"===i&&(window.__baseSceneActive=!0),void 0===window.__skipBuildingCollisions&&(window.__skipBuildingCollisions=!0)}();</script>
+  <!-- Perf set 1123 after the --set loop above, so --set=__PERF_SET_1123_VISUAL=true or =false reaches it. -->
+  <script src="core/perf-set-1123.js?v=2026-11-26-perfset14"></script>
+  <script src="debug/zoom-transition-trace.js?v=2026-10-07-zoom-widest-day2"></script>
+  <script src="debug/mp-handover-trace.js?v=2026-10-09-mptrace1"></script>
+  <script src="debug/dev-log.js?v=2-console-cleanup-2"></script>
+  <script src="core/shader-link-async.js?v=2-d3dhold-d3dlazy1124"></script>
+  <script>!function(){var t=Date.now();function n(t){return(t=String(t)).length>220?t.slice(0,217)+"...":t}function e(t,i){if(null==t)return t;var o=typeof t;if("string"===o)return n(t);if("number"===o)return isFinite(t)?t:String(t);if("boolean"===o)return t;if("function"===o)return"[function]";if(i<=0)return Array.isArray(t)?"[array]":"[object]";if(Array.isArray(t)){for(var r=[],a=0;a<t.length&&a<16;a++)r.push(e(t[a],i-1));return t.length>16&&r.push("...+"+(t.length-16)),r}if("object"===o){for(var d={},l=Object.keys(t),s=0;s<l.length&&s<24;s++){var u=l[s];try{d[u]=e(t[u],i-1)}catch(t){d[u]="[unreadable]"}}return l.length>24&&(d.__truncatedKeys=l.length-24),d}return n(t)}function i(){try{if(!window.NativeDiagnosticsAPI||"function"!=typeof window.NativeDiagnosticsAPI.checkpoint)return;var t="visible"===document.visibilityState?"visibility:visible":"visibility:hidden";window.NativeDiagnosticsAPI.checkpoint(t,{visibilityState:String(document.visibilityState||"unknown")})}catch(t){}}window.__bootDebug={startedAt:new Date(t).toISOString(),startEpochMs:t,updatedAt:null,elapsedMs:0,stage:"html:boot-debug-installing",detail:null,trail:[]},window.__bootMark=function(n,i){try{var o=window.__bootDebug;if(!o||!Array.isArray(o.trail))return;var r={t:(new Date).toISOString(),ms:Math.max(0,Date.now()-t),stage:String(n||"unknown"),detail:e(i,3)};for(o.updatedAt=r.t,o.elapsedMs=r.ms,o.stage=r.stage,o.detail=r.detail,o.trail.push(r);o.trail.length>140;)o.trail.shift();window.devLog("[BOOT]",r.ms+"ms",r.stage,r.detail||"")}catch(t){}},window.addEventListener("DOMContentLoaded",function(){window.__bootMark("html:dom-content-loaded")}),window.addEventListener("load",function(){window.__bootMark("html:load")}),window.addEventListener("error",function(t){window.__bootMark("window:error",{message:t&&t.message,source:t&&t.filename,line:t&&t.lineno,col:t&&t.colno})}),window.addEventListener("unhandledrejection",function(t){var n=t&&t.reason;window.__bootMark("window:unhandledrejection",{message:n&&n.message?n.message:String(n)})}),window.__bootMark("html:boot-debug-installed",{launchMode:window.__launchMode||null,saveSlot:window.__launchSaveSlotOverride||null,visuals:window.__VISUALS_MODE||null,prebakedNormals:window.__FACTORY_PREBAKED_NORMAL_MODE||"runtime"}),document.addEventListener("visibilitychange",i),i()}();</script>
+  <script>window.enableDebugLogs=function(){return!0},window.suppressDebugLogs=function(){return console.warn("[Neon Rockets] Log suppression is disabled; renderer diagnostics remain active."),!1},window.devLog("[Neon Rockets] Renderer logging enabled.");</script>
+  <style>
+    html, body { height: 100%; margin: 0; background:transparent; overflow:hidden; }
+    * { box-sizing: border-box; }
+    canvas { display:block; width:100vw; height:100vh; transition:filter 140ms ease; }
+    /* fixres half one: absolute + overflow:hidden is prep for half two's
+       cropped present box (core/render-viewport.js present()/Fill). In half
+       one the box still fills the window exactly (logical = window CSS
+       size), so this is not a visible change yet. */
+    #game { position: absolute; top:0; left:0; z-index: 1; overflow:hidden; }
+    #game-hud { position: fixed; top:0; left:0; z-index: 4; pointer-events:none; display:none; }
+    body.sim-paused canvas {
+      filter: grayscale(1) brightness(.5) contrast(.92);
+    }
+    /* Replay playback holds SimPause so the world stays frozen, but the paused
+       treatment would gray out the replay image the player came to watch. The
+       chip above still says paused; only the filter is dropped. */
+    body.sim-paused.replay-playback canvas {
+      filter: none;
+    }
+    /* Pause status chip. The grayscale world above is the state signal; this is
+       only the label for it, so it stays toast-sized and out of the way. */
+    #sim-pause-overlay {
+      position:fixed;
+      top:12px;
+      left:0;
+      right:0;
+      z-index:900;
+      display:flex;
+      justify-content:center;
+      pointer-events:none;
+      opacity:0;
+      visibility:hidden;
+      transition:opacity 120ms ease, visibility 0s linear 120ms;
+    }
+    body.sim-paused #sim-pause-overlay {
+      opacity:1;
+      visibility:visible;
+      transition-delay:0s;
+    }
+    .sim-pause-chip {
+      display:flex;
+      align-items:center;
+      padding:5px 10px;
+      background:var(--ui-bg, rgba(21, 24, 32, .94));
+      border:1px solid var(--ui-border, rgba(206, 214, 226, .14));
+      border-radius:var(--ui-radius-lg, 2px);
+      font-family:var(--ui-font, system-ui, sans-serif);
+      font-size:12px;
+      line-height:1.25;
+      color:var(--ui-text-1, #e8eaed);
+    }
+    .sim-pause-reason:not(:empty) {
+      margin-left:8px;
+      padding-left:8px;
+      border-left:1px solid var(--ui-hairline, rgba(206, 214, 226, .08));
+      color:var(--ui-text-3, #a9b1bd);
+    }
+    #quickload-hold-overlay {
+      position:fixed;
+      left:0;
+      right:0;
+      bottom:max(24px, env(safe-area-inset-bottom));
+      z-index:2147483001;
+      display:flex;
+      justify-content:center;
+      pointer-events:none;
+      opacity:0;
+      visibility:hidden;
+      transform:translateY(4px);
+      transition:opacity 80ms linear, transform 80ms ease-out, visibility 0s linear 80ms;
+    }
+    #quickload-hold-overlay[data-active="true"] {
+      opacity:1;
+      visibility:visible;
+      transform:translateY(0);
+      transition-delay:0s;
+    }
+    .quickload-hold-panel {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      max-width:calc(100vw - 16px);
+      padding:6px 8px;
+      background:var(--ui-bg, rgba(21, 24, 32, .94));
+      border:1px solid var(--ui-border, rgba(206, 214, 226, .14));
+      border-radius:var(--ui-radius-lg, 2px);
+      line-height:1;
+    }
+    .quickload-hold-timer {
+      display:flex;
+      flex:0 0 auto;
+      align-items:baseline;
+      min-width:40px;
+      color:var(--ui-gold, #f2d56b);
+      font-family:var(--ui-font-mono, ui-monospace, monospace);
+      font-size:14px;
+      font-variant-numeric:tabular-nums;
+      line-height:1;
+    }
+    .quickload-hold-unit {
+      margin-left:2px;
+      color:var(--ui-text-3, #a9b1bd);
+      font-size:9px;
+    }
+    #quickload-hold-overlay[data-state="loading"] .quickload-hold-timer {
+      min-width:0;
+      color:var(--ui-text-1, #e8edf4);
+      font-family:var(--ui-font, system-ui, sans-serif);
+      font-variant-numeric:normal;
+    }
+    #quickload-hold-overlay[data-state="loading"] .quickload-hold-unit {
+      display:none;
+    }
+    /* Responsive HUD text that scales with viewport and never overflows */
+    .hud {
+      position: fixed;
+      left: clamp(8px, 1vw, 20px);
+      bottom: clamp(8px, 1vw, 20px);
+      color: #9be7ff;
+      font-family: system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      font-size: clamp(11px, 1.2vw, 16px);
+      line-height: 1.3;
+      opacity:.9;
+      max-width: min(46vw, 720px);
+      padding-right: 8px;
+      overflow-wrap: anywhere;
+    }
+    .hud kbd { background:#123; border:1px solid #235; border-radius:4px; padding:0 6px; font-size:clamp(10px, 0.9vw, 13px); box-shadow: inset 0 0 0 1px #0008; }
+  /* (Removed Rook stacked iframe overlay; now rendered via hidden iframe + blit) */
+  /* Tutorial overlay */
+  #tutorial-screen { position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,0.86); z-index:50; color:#dff6ff; font-family: system-ui,Segoe UI,Roboto,Arial; font-size: clamp(13px, 1.1vw, 16px); }
+  #tutorial-inner { max-width:min(900px, 92vw); width:92vw; padding: clamp(20px, 2.2vw, 36px); background:#021826; border:1px solid #1b4254; box-shadow:0 0 18px -4px #0af6, 0 0 2px 0 #0ff inset; border-radius:12px; }
+  #tutorial-inner h1 { margin:0 0 12px; font-size: clamp(18px, 1.6vw, 26px); font-weight:600; letter-spacing:.5px; color:#6fe3ff; }
+  #tutorial-image { display:block; max-width:100%; border:1px solid #15506a; background:#0a2733; margin:0 0 14px; }
+  #tutorial-text { width:100%; min-height:140px; background:#082535; border:1px solid #15506a; padding:10px 12px; line-height:1.4; color:#c9f2ff; border-radius:6px; outline:none; overflow-wrap:anywhere; }
+  #tutorial-text:focus { border-color:#3bd1ff; box-shadow:0 0 0 1px #3bd1ff; }
+  #tutorial-hint { margin-top:10px; font-size: clamp(11px, 1vw, 14px); color:#7bdcff; opacity:.8; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  #tutorial-start { cursor:pointer; background:#0b5d7a; color:#fff; border:1px solid #39c4ff; padding:6px 14px; font-size: clamp(12px, 1vw, 15px); border-radius:5px; font-weight:600; letter-spacing:.5px; }
+  #tutorial-start:hover { background:#0f6e91; }
+  @media (max-width:640px){ #tutorial-inner { padding:20px 20px 28px; } #tutorial-text{ min-height:110px; } }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./lib/three/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <canvas id="game-hud" aria-hidden="true"></canvas>
+  <div id="sim-pause-overlay" role="status" aria-live="polite" aria-hidden="true">
+    <div class="sim-pause-chip">
+      <span class="sim-pause-label">Simulation paused</span>
+      <span id="sim-pause-reason" class="sim-pause-reason"></span>
+    </div>
+  </div>
+  <div id="quickload-hold-overlay" role="status" aria-live="polite" aria-hidden="true" data-active="false" data-state="idle">
+    <div class="quickload-hold-panel" aria-label="Hold F9 to quick load">
+      <span id="quickload-hold-timer" class="quickload-hold-timer" role="timer" aria-label="3.0 seconds remaining">
+        <span id="quickload-hold-value">3.0</span><span class="quickload-hold-unit" aria-hidden="true">s</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Construction UI (Vehicle Integration Software) -->
+  <div id="construction-ui" style="display:none;">
+    <!-- Manifest Header -->
+    <div id="ctl-manifest-header">
+      <div id="ctl-vehicle-id">
+        <input id="ctl-vehicle-name" type="text" value="Untitled" spellcheck="false">
+        <span id="ctl-vehicle-rev"></span>
+      </div>
+      <div id="ctl-mode-switch">
+        <button id="ctl-mode-hangar" class="ctl-mode-btn active">Hangar</button>
+        <button id="ctl-mode-build" class="ctl-mode-btn">VAB</button>
+        <button id="ctl-mode-cargo" class="ctl-mode-btn">Manifest</button>
+      </div>
+      <div id="ctl-status-badge" class="nominal">
+        <span class="ctl-status-dot"></span>
+        <span id="ctl-status-text">NOMINAL</span>
+      </div>
+      <div id="ctl-stats"></div>
+      <div id="ctl-actions">
+        <div class="ctl-action-group">
+          <button id="ctl-btn-snap" class="ctl-btn ctl-btn-snap" title="Toggle snap-to-center">Snap</button>
+          <button id="ctl-btn-mirror" class="ctl-btn ctl-btn-snap ctl-btn-mirror" title="Mirror mode off" aria-label="Mirror mode off">Mirror Off</button>
+          <button id="ctl-btn-aero" class="ctl-btn ctl-btn-snap" title="Toggle aero design overlay">Aero</button>
+        </div>
+        <div class="ctl-action-group">
+          <button id="ctl-btn-undo" class="ctl-btn">Undo</button>
+          <button id="ctl-btn-redo" class="ctl-btn">Redo</button>
+        </div>
+        <div class="ctl-action-group">
+          <button id="ctl-btn-save" class="ctl-btn">Save</button>
+          <button id="ctl-btn-load" class="ctl-btn">Load</button>
+          <button id="ctl-btn-add" class="ctl-btn">Add</button>
+          <button id="ctl-btn-clear" class="ctl-btn ctl-btn-danger">Clear</button>
+        </div>
+        <div id="ctl-launch-control" class="ctl-launch-control">
+          <button id="ctl-btn-launch-menu" class="ctl-btn ctl-btn-launch-menu" title="Choose launch facility" aria-label="Selected launch facility"><span class="ctl-launch-selected-icon launchPad" aria-hidden="true"></span><span class="ctl-launch-caret" aria-hidden="true"></span></button>
+          <button id="ctl-btn-launch" class="ctl-btn ctl-btn-launch">Launch</button>
+          <div id="ctl-launch-facility-menu" class="ctl-launch-facility-menu"></div>
+        </div>
+        <button id="ctl-btn-close" class="ctl-btn ctl-btn-close">&times;</button>
+      </div>
+    </div>
+
+    <!-- Integration Report (right panel) -->
+    <div id="ctl-report">
+      <div id="ctl-components-section">
+        <div class="ctl-section-header">
+          <span class="ctl-section-title">Components</span>
+          <span id="ctl-comp-count" class="ctl-section-count"></span>
+        </div>
+        <div id="ctl-search-area">
+          <input id="ctl-search" type="text" placeholder="Search components..." spellcheck="false">
+          <kbd>/</kbd>
+        </div>
+        <div id="ctl-categories"></div>
+        <div id="ctl-comp-list"></div>
+      </div>
+
+      <div id="ctl-readiness-section">
+        <div class="ctl-section-header">
+          <span class="ctl-section-title">Readiness</span>
+        </div>
+        <div id="ctl-readiness-checks"></div>
+      </div>
+
+    </div>
+
+    <!-- Stage plan - Ops Dock app panel (summoned from the left rail; see construction-menu.js) -->
+    <div id="ctl-stageplan-section">
+      <div class="ctl-section-header">
+        <span class="ctl-section-title">Stage Plan</span>
+        <button type="button" id="ctl-stage-env-toggle" class="ctl-stage-env-toggle" title="ΔV/TWR reference: sea level vs vacuum">Sea level</button>
+      </div>
+      <div id="ctl-stage-list"></div>
+    </div>
+
+    <!-- Engineer - Ops Dock app panel: the on-demand home for all engineering stats
+         (vehicle performance, per-stage ΔV/TWR, selected-part spec sheet). Filled by
+         construction-menu.js updateEngineerPanel(). -->
+    <div id="ctl-engineer-panel"></div>
+
+    <!-- Info flyout (positioned dynamically) -->
+    <!-- Blueprint Save/Load Modal -->
+    <div id="ctl-blueprint-modal" style="display:none;">
+      <div id="ctl-bp-backdrop"></div>
+      <div id="ctl-bp-panel">
+        <div id="ctl-bp-header">
+          <span id="ctl-bp-title">Save Blueprint</span>
+          <button id="ctl-bp-close" class="ctl-btn ctl-btn-close">&times;</button>
+        </div>
+        <div id="ctl-bp-confirm" style="display:none;">
+          <div id="ctl-bp-confirm-msg"></div>
+          <div class="ctl-bp-confirm-actions">
+            <button id="ctl-bp-confirm-yes" class="ctl-btn ctl-btn-launch" style="flex:1;">Yes</button>
+            <button id="ctl-bp-confirm-no" class="ctl-btn" style="flex:1;">No</button>
+          </div>
+        </div>
+        <!-- The Save and Load screens (E8 to E10): the folder tree beside the designs of the selected folder. -->
+        <div id="ctl-bp-load-list" style="display:none;">
+          <div id="ctl-bp-browser">
+            <div id="ctl-bp-tree-col">
+              <div class="ctl-bp-col-head"><span id="ctl-bp-folders-label" class="ctl-bp-label">Folders</span></div>
+              <div id="ctl-bp-tree-tools">
+                <button id="ctl-bp-new-folder" class="ctl-btn ctl-btn-small">New folder</button>
+                <button id="ctl-bp-rename-folder" class="ctl-btn ctl-btn-small">Rename</button>
+                <button id="ctl-bp-delete-folder" class="ctl-btn ctl-btn-small">Delete</button>
+              </div>
+              <div id="ctl-bp-tree-note" class="ctl-bp-tree-reason" style="display:none;"></div>
+              <div id="ctl-bp-tree"></div>
+            </div>
+            <div id="ctl-bp-list-col">
+              <div class="ctl-bp-col-head"><span id="ctl-bp-list-head" class="ctl-bp-label"></span></div>
+              <div id="ctl-bp-design-list"></div>
+              <div id="ctl-bp-save-form" style="display:none;">
+                <label for="ctl-bp-name-input" class="ctl-bp-label">Design name</label>
+                <div id="ctl-bp-save-into"></div>
+                <input id="ctl-bp-name-input" type="text" value="" spellcheck="false" maxlength="30">
+                <button id="ctl-bp-save-btn" class="ctl-btn ctl-btn-launch" style="width:100%;">Save</button>
+              </div>
+              <div id="ctl-bp-load-actions" style="display:none;">
+                <div id="ctl-bp-load-hint"></div>
+                <div class="ctl-bp-btn-row">
+                  <button id="ctl-bp-load-btn" class="ctl-btn ctl-btn-launch">Load</button>
+                  <button id="ctl-bp-add-btn" class="ctl-btn">Add</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="ctl-flyout" style="display:none;">
+      <div class="ctl-flyout-accent"></div>
+      <div class="ctl-flyout-body">
+        <div class="ctl-flyout-tabs">
+          <span class="ctl-flyout-tab active" data-tab="stats">Stats</span>
+          <span class="ctl-flyout-tab" data-tab="technical">Technical</span>
+        </div>
+        <div id="ctl-flyout-title"></div>
+        <div id="ctl-flyout-subtitle"></div>
+        <div id="ctl-flyout-stats"></div>
+        <div class="ctl-flyout-divider" id="ctl-flyout-divider-stats"></div>
+        <div id="ctl-flyout-flavor"></div>
+        <div id="ctl-flyout-technical" style="display:none;"></div>
+      </div>
+      <div class="ctl-flyout-arrow"></div>
+    </div>
+  </div>
+
+  <!-- (Removed #rook-stack; Rook now drawn from hidden iframe via rook_iframe_min.js) -->
+  <!-- <div class="hud" id="hud-controls">Controls: <kbd>W</kbd> thrust · <kbd>A</kbd>/<kbd>D</kbd> rotate · <span id="adv-throttle" style="display:none"><kbd>Shift</kbd>/<kbd>Ctrl</kbd> throttle · <kbd>X</kbd> kill thrust · </span><kbd>R</kbd> shop/action · <kbd>M</kbd> missions/minimap · <kbd>Up</kbd>/<kbd>Down</kbd> or <kbd>Mousewheel</kbd> zoom · <kbd>K</kbd> Flight Termination System (Controller: Select)</div> -->
+  <div id="tutorial-screen" role="dialog" aria-labelledby="tutorial-title" aria-modal="true">
+    <div id="tutorial-inner">
+      <h1 id="tutorial-title">Quick Orientation</h1>
+      <img id="tutorial-image" src="assets/images/tutorial_hud.png" alt="HUD reference" />
+  <div id="tutorial-text">Welcome Pilot!<br><br>Quick orientation before we dive right in: <br>• Fuel is self explanatory, you need it to be able to thrust and change the velocity of your rocket. As fuel is depleted your rocket becomes lighter. <br>• The throttle bar is hidden at first but will be available once you acquire liquid fuel engines, this will allow you to fine tune your thrust needs. <br>• Heat rises when you're flying too fast inside of the atmosphere of planets and moons. <br>• Thrust to Weight Ratio is how you know if your rocket will fly. A TWR of above 1 and your rocket will liftoff, below and it will stay on the ground. <br> You add thrust by upgrading your engines or buying solid rocket boosters. Weight increases with fuel, by upgrading other parts, or carrying cargo.<br><br></div>
+      <div id="tutorial-hint">
+        <span>Press <kbd>Space</kbd> / <kbd>Enter</kbd> to begin.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- UI design tokens (JS mirror of rendering/ui-tokens.css for canvas-drawn UI) -->
+  <script src="rendering/ui-tokens.js?v=v0624-replaypaperdialog-reportdark-playerwire-mmclass1112-stagegrey-replaylib1126-mpcompound1128-onecontour1208-dotslices1208"></script>
+
+  <!-- Iolanthe collider params + SDF (debug removed - pending collider revamp) -->
+  
+  <script src="physics/iolanthe_egg_sdf.js"></script>
+  <script src="physics/iolanthe_hull.js"></script>
+  <script src="physics/iolanthe_poly_collide.js"></script>
+  <script>window.IOL_DBG=!1;</script>
+
+  <!-- Debug system (centralized flag management) -->
+  <script src="debug/debug.js"></script>
+  <!-- OOM crash diagnosis: tracks canvas allocations + heap, trail survives crash (see crash-log.txt) -->
+  <script src="debug/memory-spike-reporter.js?v=2-console-cleanup-2"></script>
+
+  <!-- GPU DEBUGGING: Set to true to disable all WebGL iframe loaders -->
+  <script>window.DISABLE_IFRAME_WEBGL=!1;</script>
+  <script>window.__DISABLE_AUTO_LOWEND_PROFILE=!1;</script>
+
+  <!-- Phase 4: Unified registries for colliders -->
+  <script src="collider_registry.js?v=2026-09-11-d3b-plume-footprint-ground-live-padelete-plumeframe-silcache-wscut-silwarm-prewarmon-cost-gascore-mpreplay-explo1021m-anywall1-spinhoist1111-padreach1123"></script>
+  <!-- Scene residency manager: visibility-driven GL context lifecycle -->
+  <script src="core/visibility-scanner.js"></script>
+  <script src="core/scene-residency.js"></script>
+  <!-- Shared WebGL context for all factory rendering (must load before factory-shader-cache and quadtree-engine) -->
+  <script src="core/factory-gl-context.js?v=2026-09-16-shared-gl-canvas-grow-only-telemcore-ctxrecover-fixres-relight-waterv2b"></script>
+  <!-- Module-scoped WebGL context pool + program cache (must load before quadtree-engine) -->
+  <script src="core/factory-shader-cache.js?v=2026-10-06-zoomcuts-asyncon-memoon-waterlook"></script>
+
+  <!-- Load JS files in order (globals first) -->
+  <!-- Localization runtime: no fetch (file:// has none), locale files
+       register with window.I18N via script tag. Must load before any UI
+       script that calls I18N.t() - locales/en.js right after it so the
+       English fallback dictionary is always present. -->
+  <script src="core/key-labels.js?v=azkeys1119"></script>
+  <script src="core/i18n.js?v=langfirst-enfirst-rjscuts-l10n1026-plr1115names-plr1115kinds-l10nb1115free-l10nb1115i3-l10nb1115i10-menulang1119-azkeys1119-hudtextvals1209"></script>
+  <script src="locales/en.js?v=safeboot-minbuild-betarows-l10nwire-langfirst-floorcopy-replayframes-vabchrome-pauseexit-partl10n-audioctl-publicdemo-mplobby-amdhint-zoomnudge-l10na-missionnudge-l10nc-l10nb-fsonly2-saveexchange-emptyhint-cinehint-padstocktoast-fix-mppads-padrename-prewarn-mpui-steamnet-worldpolicy-playerwire-ownpad-savebadge-oct24d-oct25a-oct23c-planetpedia-l10n1026-prf1026-dockharpoon1028-gapa1028-gapc1028-deflect0pay1028-ngmode-ngfx1028-ngcr1029-cheatmenu1030-lowtwr1030-lobbyver1030-bug207-apslots1102-dentpressed1104-zoompad1-bug229-betabar1110-e1110e-e7sel-folders-e8ui-p10revert1111-pol2-1111-rcsprox1111-rdvhud1111-apburn1111-satparts1112b-satpaper1113-satloop1113-satretire1113-debugmode1113-sbrkm1111-oldsave1112-satl10n1113-racel10n1114-plr1115names-plr1115pedia-plr1115bodies-plr1115menu-l10nb1115i3-l10nb1115i5-l10nb1115i7-l10nb1115i8-l10nb1115i11-l10nb1115menu-l10nb1115flight-l10nb1115toasts-l10nb1115mp-ptgate1116-cards1116-raceround1115-raceboot1115off-raceboot1115names-cargohz1116-noroad1116-dbgcopy1116-racedismiss1117-rejoin1117-mppres1117-l10nhz1117-observer1117-obsfu1117-joinpipe1117-delay1117-obsview1117-fold1118-joinprog1118-obspanel1118-fold2a1118-mixed1118-off1118-menulang1119-azkeys1119b-nodebris1119-activity1120-fuelcost1120-replaylib1126-mpwarp1126p-nolegacyharpoon1128-legsfold1128-bdesc1128-dbg1129-legsdep1129-cards1129-coastwarp1201b-b2b-1201d-rdv1118-rdvfast1118-floorstop1119-slowgate1119-ventaxis1119-nosafe1120-demodist1204-chip55-noincometoast1207-recgate1207-lossask1207-loadfail1208-burntime1209-docklang1209-mainctl1209-flightpan1209-panmd1209-agedbak1209-obsinfo1209-onejoin1209-parthl1209-speedone1209-startfail1209-mppause1209-lamps1209-display1209-hudspace1209-hudspace1209r-discnowarp1209-proxcrew1209-damaged1209-lamplist1209-groundwords1209-keyqol1209-tlzoom1209-revwait1209b-hlmulti1209-zthrottle1209"></script>
+  <script src="locales/pt.js?v=safeboot-langfirst-floorcopy-floorl10n-replayframes-vabchrome-pauseexit-drafts0929-partl10n-audioctl-publicdemo-mplobby-amdhint-zoomnudge-l10na-missionnudge-l10nc-l10nb-fsonly2-saveexchange-emptyhint-cinehint-padstocktoast-fix-mppads-padrename-prewarn-mpui-steamnet-worldpolicy-playerwire-ownpad-savebadge-oct24d-oct25a-oct23c-planetpedia-l10n1026-prf1026-dockharpoon1028-gapa1028-gapc1028-deflect0pay1028-ngmode-ngfx1028-ngcr1029-cheatmenu1030-lobbyver1030-bug207-apslots1102-dentpressed1104-bug229-betabar1110-whatsnew1110-e1110e-e7sel-folders-e8ui-p10revert1111-pol2-1111-rcsprox1111-rdv1111-rdvhud1111-apburn1111-satparts1112b-satloop1113-satretire1113-debugmode1113-sbrkm1111-oldsave1112-satl10n1113-racel10n1114-plr1115names-plr1115pedia-plr1115bodies-plr1115menu-l10nb1115i3-l10nb1115i5-l10nb1115i7-l10nb1115i8-l10nb1115i11-l10nb1115menu-l10nb1115flight-l10nb1115toasts-l10nb1115mp-ptgate1116-raceround1115-raceboot1115off-raceboot1115names-cargohz1116-dbgcopy1116-racedismiss1117-rejoin1117-mppres1117-l10nhz1117-observer1117-obsfu1117-joinpipe1117-delay1117-obsview1117-fold1118-joinprog1118-obspanel1118-fold2a1118-mixed1118-off1118-menulang1119-azkeys1119-nodebris1119-activity1120-fuelcost1120-replaylib1126-rlterms1126-mpwarp1126p-nolegacyharpoon1128-legsfold1128-bdesc1128-dbg1129-legsdep1129-coastwarp1201b-b2b-1201d-rdv1118-rdvfast1118-floorstop1119-slowgate1119-ventaxis1119-nosafe1120-demodist1204-chip55-recgate1207-lossask1207-loadfail1208-burntime1209-docklang1209-mainctl1209-ptctl1209-flightpan1209-panmd1209-agedbak1209-obsinfo1209-onejoin1209-parthl1209-speedone1209-startfail1209-mppause1209-lamps1209-display1209-hudspace1209-hudspace1209r-discnowarp1209-proxcrew1209-damaged1209-groundwords1209-keyqol1209-tlzoom1209-revwait1209b-hlmulti1209-zthrottle1209"></script>
+  <script src="locales/pt-content.js?v=2026-09-29-anvilmotor-partl10n-l10nb-padrename-l10n1026-ttredo1030-del49-apslots1102-dead3b-satl10n1113-plr1115names-plr1115pedia-plr1115kinds-girders1116-l10nhz1117"></script>
+  <script src="locales/pt-missions.js?v=2026-10-01-padrename-l10n1026-gapc1028-a4desc"></script>
+  <script src="locales/es.js?v=safeboot-langfirst-floorcopy-floorl10n-replayframes-vabchrome-pauseexit-drafts0929-partl10n-audioctl-publicdemo-mplobby-amdhint-zoomnudge-l10na-missionnudge-l10nc-l10nb-fsonly2-saveexchange-emptyhint-cinehint-padstocktoast-fix-mppads-padrename-prewarn-mpui-steamnet-worldpolicy-playerwire-ownpad-savebadge-oct24d-oct25a-oct23c-planetpedia-l10n1026-prf1026-dockharpoon1028-gapa1028-gapc1028-deflect0pay1028-ngmode-ngfx1028-ngcr1029-cheatmenu1030-lobbyver1030-bug207-apslots1102-dentpressed1104-bug229-betabar1110-whatsnew1110-e1110e-e7sel-folders-e8ui-p10revert1111-pol2-1111-rcsprox1111-rdv1111-rdvhud1111-apburn1111-satparts1112b-satloop1113-satretire1113-debugmode1113-sbrkm1111-oldsave1112-satl10n1113-racel10n1114-plr1115names-plr1115pedia-plr1115bodies-plr1115menu-l10nb1115i3-l10nb1115i5-l10nb1115i7-l10nb1115i8-l10nb1115i11-l10nb1115menu-l10nb1115flight-l10nb1115toasts-l10nb1115mp-ptgate1116-raceround1115-raceboot1115off-raceboot1115names-cargohz1116-dbgcopy1116-racedismiss1117-rejoin1117-mppres1117-l10nhz1117-observer1117-obsfu1117-joinpipe1117-delay1117-obsview1117-fold1118-joinprog1118-obspanel1118-fold2a1118-mixed1118-off1118-menulang1119-azkeys1119-nodebris1119-activity1120-fuelcost1120-replaylib1126-rlterms1126-mpwarp1126p-nolegacyharpoon1128-legsfold1128-bdesc1128-dbg1129-legsdep1129-cards1129-coastwarp1201b-b2b-1201d-rdv1118-rdvfast1118-floorstop1119-slowgate1119-ventaxis1119-nosafe1120-demodist1204-chip55-noincometoast1207-recgate1207-lossask1207-loadfail1208-burntime1209-docklang1209-mainctl1209-flightpan1209-panmd1209-agedbak1209-obsinfo1209-onejoin1209-parthl1209-speedone1209-startfail1209-mppause1209-lamps1209-display1209-hudspace1209-hudspace1209r-discnowarp1209-proxcrew1209-damaged1209-groundwords1209-keyqol1209-tlzoom1209-revwait1209b-hlmulti1209-zthrottle1209"></script>
+  <script src="locales/es-content.js?v=2026-09-29-anvilmotor-partl10n-l10nb-padrename-l10n1026-ttredo1030-del49-apslots1102-dead3b-satl10n1113-plr1115names-plr1115pedia-plr1115kinds-girders1116-l10nhz1117"></script>
+  <script src="locales/es-missions.js?v=2026-10-01-padrename-l10n1026-gapc1028-a4desc"></script>
+  <script src="locales/fr.js?v=safeboot-langfirst-floorcopy-floorl10n-replayframes-vabchrome-pauseexit-drafts0929-staffed-partl10n-audioctl-publicdemo-mplobby-amdhint-zoomnudge-l10na-missionnudge-l10nc-l10nb-fsonly2-saveexchange-emptyhint-cinehint-padstocktoast-fix-mppads-padrename-prewarn-mpui-steamnet-worldpolicy-playerwire-ownpad-savebadge-oct24d-oct25a-oct23c-planetpedia-l10n1026-prf1026-dockharpoon1028-gapa1028-gapc1028-deflect0pay1028-ngmode-ngfx1028-ngcr1029-cheatmenu1030-lobbyver1030-bug207-apslots1102-dentpressed1104-bug229-betabar1110-whatsnew1110-e1110e-e7sel-folders-e8ui-p10revert1111-pol2-1111-rcsprox1111-rdv1111-rdvhud1111-apburn1111-satparts1112b-satloop1113-satretire1113-debugmode1113-sbrkm1111-oldsave1112-satl10n1113-racel10n1114-plr1115names-plr1115pedia-plr1115bodies-plr1115menu-l10nb1115i3-l10nb1115i5-l10nb1115i7-l10nb1115i8-l10nb1115i11-l10nb1115menu-l10nb1115flight-l10nb1115toasts-l10nb1115mp-ptgate1116-raceround1115-raceboot1115off-raceboot1115names-cargohz1116-dbgcopy1116-racedismiss1117-rejoin1117-mppres1117-l10nhz1117-observer1117-obsfu1117-joinpipe1117-delay1117-obsview1117-fold1118-joinprog1118-obspanel1118-fold2a1118-mixed1118-off1118-menulang1119-azkeys1119-nodebris1119-activity1120-fuelcost1120-replaylib1126-rlterms1126-mpwarp1126p-nolegacyharpoon1128-legsfold1128-bdesc1128-dbg1129-legsdep1129-cards1129-coastwarp1201b-b2b-1201d-rdv1118-rdvfast1118-floorstop1119-slowgate1119-ventaxis1119-nosafe1120-demodist1204-chip55-noincometoast1207-recgate1207-lossask1207-loadfail1208-burntime1209-docklang1209-mainctl1209-flightpan1209-panmd1209-agedbak1209-obsinfo1209-onejoin1209-parthl1209-speedone1209-startfail1209-mppause1209-lamps1209-display1209-hudspace1209-hudspace1209r-discnowarp1209-proxcrew1209-damaged1209-groundwords1209-keyqol1209-tlzoom1209-revwait1209b-hlmulti1209-zthrottle1209"></script>
+  <script src="locales/fr-content.js?v=2026-09-29-anvilmotor-partl10n-l10nb-padrename-l10n1026-ttredo1030-del49-apslots1102-dead3b-satl10n1113-plr1115names-plr1115pedia-plr1115kinds-girders1116-l10nhz1117"></script>
+  <script src="locales/fr-missions.js?v=2026-10-01-padrename-l10n1026-gapc1028-a4desc"></script>
+  <script src="locales/de.js?v=safeboot-langfirst-floorcopy-floorl10n-replayframes-vabchrome-pauseexit-drafts0929-staffed-partl10n-audioctl-publicdemo-mplobby-amdhint-zoomnudge-l10na-missionnudge-l10nc-l10nb-fsonly2-saveexchange-emptyhint-cinehint-padstocktoast-fix-mppads-padrename-prewarn-mpui-steamnet-worldpolicy-playerwire-ownpad-savebadge-oct24d-oct23c-planetpedia-l10n1026-prf1026-dockharpoon1028-gapa1028-gapc1028-deflect0pay1028-ngmode-ngfx1028-ngcr1029-cheatmenu1030-lobbyver1030-bug207-apslots1102-dentpressed1104-bug229-betabar1110-whatsnew1110-e1110e-e7sel-folders-e8ui-p10revert1111-pol2-1111-rcsprox1111-rdvhud1111-apburn1111-satparts1112b-satloop1113-satretire1113-debugmode1113-sbrkm1111-oldsave1112-satl10n1113-racel10n1114-plr1115names-plr1115pedia-plr1115bodies-plr1115menu-l10nb1115i3-l10nb1115i5-l10nb1115i7-l10nb1115i8-l10nb1115i11-l10nb1115menu-l10nb1115flight-l10nb1115toasts-l10nb1115mp-ptgate1116-raceround1115-raceboot1115off-raceboot1115names-cargohz1116-dbgcopy1116-racedismiss1117-rejoin1117-mppres1117-l10nhz1117-observer1117-obsfu1117-joinpipe1117-delay1117-obsview1117-fold1118-joinprog1118-obspanel1118-fold2a1118-mixed1118-off1118-menulang1119-azkeys1119b-nodebris1119-activity1120-fuelcost1120-replaylib1126-rlterms1126-mpwarp1126p-nolegacyharpoon1128-legsfold1128-bdesc1128-dbg1129-legsdep1129-cards1129-coastwarp1201b-b2b-1201d-rdv1118-rdvfast1118-floorstop1119-slowgate1119-ventaxis1119-nosafe1120-demodist1204-chip55-noincometoast1207-recgate1207-lossask1207-loadfail1208-burntime1209-docklang1209-mainctl1209-flightpan1209-panmd1209-agedbak1209-obsinfo1209-onejoin1209-parthl1209-speedone1209-startfail1209-mppause1209-lamps1209-display1209-hudspace1209-hudspace1209r-discnowarp1209-proxcrew1209-damaged1209-groundwords1209-keyqol1209-tlzoom1209-revwait1209b-hlmulti1209-zthrottle1209"></script>
+  <script src="locales/de-content.js?v=2026-09-29-anvilmotor-partl10n-l10nb-padrename-l10n1026-ttredo1030-del49-apslots1102-dead3b-satl10n1113-plr1115names-plr1115pedia-plr1115kinds-girders1116-l10nhz1117"></script>
+  <script src="locales/de-missions.js?v=2026-10-01-padrename-l10n1026-gapc1028-a4desc"></script>
+  <script src="locales/zh.js?v=safeboot-langfirst-floorcopy-floorl10n-replayframes-vabchrome-pauseexit-drafts0929-partl10n-audioctl-publicdemo-mplobby-amdhint-zoomnudge-l10na-missionnudge-l10nc-l10nb-fsonly2-saveexchange-emptyhint-cinehint-padstocktoast-fix-mppads-padrename-prewarn-mpui-steamnet-worldpolicy-playerwire-ownpad-savebadge-oct24d-oct23c-planetpedia-l10n1026-prf1026-dockharpoon1028-gapa1028-gapc1028-deflect0pay1028-ngmode-ngfx1028-ngcr1029-cheatmenu1030-lobbyver1030-bug207-apslots1102-dentpressed1104-bug229-betabar1110-whatsnew1110-e1110e-e7sel-folders-e8ui-p10revert1111-pol2-1111-rcsprox1111-rdvhud1111-apburn1111-satparts1112b-satloop1113-satretire1113-debugmode1113-sbrkm1111-oldsave1112-satl10n1113-racel10n1114-plr1115names-plr1115pedia-plr1115bodies-plr1115isaac-plr1115menu-l10nb1115i3-l10nb1115i5-l10nb1115zhsp-l10nb1115i7-l10nb1115i8-l10nb1115i9-l10nb1115i11-l10nb1115menu-l10nb1115flight-l10nb1115toasts-l10nb1115mp-ptgate1116-raceround1115-raceboot1115off-raceboot1115names-cargohz1116-dbgcopy1116-racedismiss1117-rejoin1117-mppres1117-l10nhz1117-observer1117-obsfu1117-joinpipe1117-delay1117-obsview1117-fold1118-joinprog1118-obspanel1118-fold2a1118-mixed1118-off1118-menulang1119-azkeys1119-nodebris1119-activity1120-fuelcost1120-replaylib1126-mpwarp1126p-nolegacyharpoon1128-legsfold1128-bdesc1128-dbg1129-legsdep1129-cards1129-coastwarp1201b-b2b-1201d-rdv1118-rdvfast1118-floorstop1119-slowgate1119-ventaxis1119-nosafe1120-demodist1204-chip55-noincometoast1207-recgate1207-lossask1207-loadfail1208-burntime1209-docklang1209-mainctl1209-flightpan1209-panmd1209-agedbak1209-obsinfo1209-onejoin1209-parthl1209-speedone1209-startfail1209-mppause1209-lamps1209-display1209-hudspace1209-hudspace1209r-discnowarp1209-proxcrew1209-damaged1209-groundwords1209-keyqol1209-tlzoom1209-revwait1209b-hlmulti1209-zthrottle1209"></script>
+  <script src="locales/zh-content.js?v=2026-09-29-anvilmotor-partl10n-l10nb-padrename-l10n1026-ttredo1030-del49-apslots1102-dead3b-satl10n1113-plr1115names-plr1115pedia-plr1115isaac-plr1115kinds-l10nb1115i3-l10nb1115i9-l10nb1115i10-girders1116-l10nhz1117"></script>
+  <script src="locales/zh-missions.js?v=2026-10-01-padrename-l10n1026-gapc1028-a4desc-plr1115names-l10nb1115i9"></script>
+  <script src="locales/ru.js?v=safeboot-langfirst-floorcopy-floorl10n-replayframes-vabchrome-pauseexit-drafts0929-staffed-partl10n-audioctl-publicdemo-mplobby-amdhint-zoomnudge-l10na-missionnudge-l10nc-l10nb-fsonly2-saveexchange-emptyhint-cinehint-padstocktoast-fix-mppads-padrename-prewarn-mpui-steamnet-worldpolicy-playerwire-ownpad-savebadge-oct24d-oct23c-planetpedia-l10n1026-prf1026-dockharpoon1028-gapa1028-gapc1028-deflect0pay1028-ngmode-ngfx1028-ngcr1029-cheatmenu1030-lobbyver1030-bug207-apslots1102-dentpressed1104-bug229-betabar1110-whatsnew1110-e1110e-e7sel-folders-e8ui-p10revert1111-pol2-1111-rcsprox1111-rdvhud1111-apburn1111-satparts1112b-satloop1113-satretire1113-debugmode1113-sbrkm1111-oldsave1112-satl10n1113-racel10n1114-plr1115names-plr1115pedia-plr1115bodies-plr1115isaac-plr1115menu-l10nb1115i3-l10nb1115i5-l10nb1115i7-l10nb1115i8-l10nb1115i9-l10nb1115i11-l10nb1115menu-l10nb1115flight-l10nb1115toasts-l10nb1115mp-ptgate1116-raceround1115-raceboot1115off-raceboot1115names-cargohz1116-dbgcopy1116-racedismiss1117-rejoin1117-mppres1117-l10nhz1117-observer1117-obsfu1117-joinpipe1117-delay1117-obsview1117-fold1118-joinprog1118-obspanel1118-fold2a1118-mixed1118-off1118-menulang1119-azkeys1119-nodebris1119-activity1120-fuelcost1120-replaylib1126-mpwarp1126p-nolegacyharpoon1128-legsfold1128-bdesc1128-dbg1129-legsdep1129-cards1129-coastwarp1201b-b2b-1201d-rdv1118-rdvfast1118-floorstop1119-slowgate1119-ventaxis1119-nosafe1120-demodist1204-chip55-noincometoast1207-recgate1207-lossask1207-loadfail1208-burntime1209-docklang1209-mainctl1209-flightpan1209-panmd1209-runotes1209-agedbak1209-obsinfo1209-onejoin1209-parthl1209-speedone1209-startfail1209-mppause1209-lamps1209-display1209-hudspace1209-hudspace1209r-discnowarp1209-proxcrew1209-damaged1209-groundwords1209-keyqol1209-tlzoom1209-revwait1209b-hlmulti1209-zthrottle1209"></script>
+  <!-- What this player is doing, for Discord and the players card (Nov 20 2026). -->
+  <script src="core/player-activity.js?v=activity1120"></script>
+  <script src="locales/ru-content.js?v=2026-09-29-anvilmotor-partl10n-l10nb-padrename-l10n1026-ttredo1030-del49-apslots1102-dead3b-satl10n1113-plr1115names-plr1115pedia-plr1115isaac-plr1115kinds-l10nb1115i3-l10nb1115i9-l10nb1115i10-girders1116-l10nhz1117-ruhz1118-runotes1209"></script>
+  <script src="locales/ru-missions.js?v=2026-10-01-padrename-l10n1026-gapc1028-a4desc-plr1115names-plr1115bodies-l10nb1115i9-runotes1209"></script>
+  <script src="save-system.js?v=2026-09-11-d5-load-selector-picked-slot-expiry-dbopenbound-minbuild-padelete-revertsturdy-lossgate-telemcore-hitch-blastcoalesce-saveoffframe-saveslices2-sleeplazy-l10nb-restamp-mphostsave-ws56fix1-padrename-wsflip-wsflip7b-wsflip8b-prewarn-restartfix3-durability-gencompact-savebadge-ngsv1029-saves1102a-listkeysguard-worker2-worker4a-worker3y-worker5a-betabar1110-bug239-wsaveledger-wsave2pads-sbrkm1111-floor0635-moonfix2-moonfix4-loadfail1208-revref1207-agedbak1209"></script>
+  <script src="core/save-exchange.js?v=2026-10-02-exchange-padrename-reversion-ngsv1029-saves1102a-sbrkm1111-oldsave1112"></script>
+  <!-- Multiplayer session model: the agency codec (design.md Addendum E). Pure data module, loaded in every build, inert offline. -->
+  <script src="core/session-agency.js?v=mpsession1-worldsync-wscut-ws56fix1-padrename-wsflip-wsflip6d-wsflip8e-followups-explo1021m-fairunify1025-ngfx1028-cheatmenu1030-enginearm1030b-saves1102a-anywallpolicy1107-race4save-ttvariant1111-apslotsws1113-satclass1113-sbxmode1119-nodebris1119-mainctl1209-joinready1209-dockschema1209-lamps1209"></script>
+  <!-- Multiplayer session model: a guest never writes a save of its own (audit B7). Installed by main.js; inert offline. -->
+  <script src="core/world-recovery-journal.js?v=worldsyncs6fix1-wsflip8b-hostsave"></script>
+  <script src="core/world-recovery-storage.js?v=worldsyncs6fix1-wsflip8b-durability-gencompact"></script>
+  <script src="core/world-boundary.js?v=worldsyncs6fix1"></script>
+  <script src="core/world-paid-durability.js?v=worldsyncs6fix1-wsflip5-wsflip7-wsflip8-restartfix3-hostowner-durability-gencompact-mptelemetry-bug207-heldrec1126"></script>
+  <script src="core/mp-save-gate.js?v=mpsession1-ws56fix1-wsflip-wsflip5-wsflip7b-durability-heldrec1126"></script>
+  <script src="core/balance.js?v=2026-09-11-c0-reentryorder-fallknobs-impactprop-dragmult-heatmult-heatcand-atmoa-dentmap-ckpt0917-dentnudge-v0624-tidescale-tideon-stepcap-stepcaprev-skinchar-skinheat025-satladder-explo1021u-explo1022on-explo1022b-explo1022c-satshrap1023-fairphys1023-heatshrap1023-fairtier1023-fairon1023-ownblast1024-fairparts1025-shards3d1026-fairon1026-fairunify1025-noctyronheat1028-eaaero1028-engsetb1030-enginearm1030-ttvariant1030-armA1031-ispa1101-ttp21102-cargok3-roundside1111-ship05-sfp1111p-sbrkm1111-blastbody1111-blastbody1113-inset1114-fuelcost1120-restposespeed1128-legsfold1128-nosesides1128-spanon1128-stalecopy1128-satmint1128-satmint1128b-legsdep1129-padshrap1129-hpbefore1129-certrel1129-ladder1129-slice1129-bodyframe1129-low3dmerge1129-pairgrid1129-pairbroad1130-pairreach1130-gridsort1130-partkeys1130-low3dlights1129-ringchurn1130-low3dproc1130-inst1130-instOn1130-shinebody1130-1201c-moonfix1130-moonfix2b-merge3-moonfix3-moonfix3b-merge4-moonfix4-coastwarp1201d-1201d-pairnear1130-padoccl1130-astquick1130-1201e-coast2050-wreckbound1208-wreckoff1208-trajtable1208-hudtext1209-hudtexton1209-budget1209-rocksupport1209-clickcuts1209-earlyjob1209-proxcrew1209-stable1209-closureskip1209-solidvacisp1209b"></script>
+  <!-- Gravity mode A/B session descriptor (openspec unify-dynamic-gravity-domains). Zero dependencies; must load before any physics script that could consume a resolved mode. -->
+  <script src="core/gravity-mode.js"></script>
+  <!-- Treatment gravity-domain stack (unify-dynamic-gravity-domains), dependency order. Pure modules; control mode never calls them (VD1 tripwires + purity battery enforce). -->
+  <script src="physics/gravity-domain-primitives.js"></script>
+  <script src="physics/physical-environment-radius.js"></script>
+  <script src="physics/gravity-domain-snapshot.js?v=tidetraj-lite1122b"></script>
+  <script src="physics/gravity-domain-cadence.js?v=2026-10-13-perfbatch"></script>
+  <script src="physics/gravity-local-field.js?v=2026-09-15-fallknobs-allocoff"></script>
+  <script src="physics/gravity-stellar-territory.js"></script>
+  <script src="physics/gravity-domain-evaluator.js?v=tidescale-tidesnap-perfpass1-evalscratch-allocoff-certrel1129-rxonly1209"></script>
+<script src="physics/trajectory-gravity-lean.js?v=2026-12-01-lean1201-ceil1209"></script>
+  <!-- Live per-fixed-step orchestrator + VD1 legacy tripwires (unify-dynamic-gravity-domains stage 4). Consumes the stack above; control mode never calls it. -->
+  <script src="physics/gravity-domain-runtime.js?v=2026-11-22-lazycopy-dbg1129-evalopts1120"></script>
+  <!-- Player-facing gravity field overlay (openspec/changes/add-player-gravity-overlay). Reads GravityDomainRuntime/GravityMode only; disabled by default, zero cost while off. Must load after the gravity-domain stack above and before ui.js (rendering/ui-utilities.js, rendering/ui-hud.js, ui.js all call into it at draw time, not at load time). -->
+  <!-- Overlay instrumentation. Must load BEFORE the two files below: both resolve it at module init to publish per-surface phase timings, result ages and the frozen-frame counter through window.__gravityOverlayStats. Zero cost while the overlay toggle is off. -->
+  <script src="rendering/gravity-overlay-stats.js"></script>
+  <script src="rendering/gravity-overlay.js?v=2-celestials-only"></script>
+  <script src="rendering/gravity-overlay-kernel.js"></script>
+  <script src="rendering/gravity-overlay-gpu.js?v=d3dasynclink"></script> <!-- WebGL2 heat-fill acceleration for the gravity overlay. The CPU renderer is the default; renderer selection is explicit, there is no automatic fallback. -->
+  <!-- Pure side-by-side control/treatment comparison primitive (task 1.5). Zero game-state dependency (see its own header); loaded here, previously Node-battery-only, so debug/gravity-shadow-sampler.js below can reuse it live. -->
+  <script src="debug/gravity-mode-shadow-runner.js"></script>
+  <!-- Rate-limited live control-vs-treatment shadow sampler (unify-dynamic-gravity-domains stage 7.2). Off by default; see the file's own header for the enablement gate. -->
+  <script src="debug/gravity-shadow-sampler.js"></script>
+  <!-- Columnar pack/unpack for asteroid save records (must load before main.js) -->
+  <script src="core/asteroid-save-codec.js?v=0.1.0-bodyorbit-saveoffframe-saveslices2-sleeplazy-cohort"></script>
+  <script src="core/game-state.js?v=1-console-cleanup"></script>
+  <script src="core/engine-performance.js?v=ckpt0917-eaaero1028-engsetb1030-enginearm1030b-ispa1101-sbrk1111e"></script>
+  <!-- Phase 6: Entity Registry for unified rigidbody system -->
+  <script src="core/entity-registry.js?v=2026-09-10-alloc-churn-saveslices2-mpremote-wscut-fairunify1025-satretire1113-sbrk1111e"></script>
+  <!-- v0.6: Part Catalog + renderers + rocket parts (self-registering) -->
+  <script src="core/part-catalog.js?v=2026-09-11-d3a-mirrordrive-rotoutline-explo1021s-explo1022on-engsetb1030-enginearm1030-ispa1101-apslots1102-cargok3b-sfp1111g-rcsprox1111-lawson1111-apburn1111-satparts1112-satparts1112b"></script>
+  <script src="core/part-gating.js?v=2026-10-30-ttredo-g1-tankdiv1104-satparts1112-satparts1112b-satcrew1113-plr1115bodies-revcore1208"></script>
+  <script src="core/version-label.js?v=p35-1111"></script>
+  <script src="core/demo-scope.js?v=2026-09-11-d3c-hangarhide-demotransl-noterral-v0624-noheavy-nocircuit-kite2x-mppads-padrename-a4coredescent-satprereq1113-girders1116-demofeat1204-livetree1204-coast2050"></script>
+  <script src="core/ui-progression.js?v=1-completion-leavecraft-fcearly-returngate-tipungate-guestunlock-oct23c"></script>
+  <script src="core/science.js?v=1"></script>
+  <script src="core/tech-tree.js?v=2026-11-03-costcurve-stationlane-c-apslots1102-dead3b-tankdiv1104-apburn1111-girders1116-reprice1116-nodsn1116-democut1204"></script>
+<script src="core/autopilot-slots.js?v=2026-11-02-apslots1102-apburn1111"></script>
+<script src="core/new-game-effects.js?v=ngfx1028-ttvariant1030-nodebris1119-shraponly1120"></script>
+  <script src="core/heat-shielding.js?v=2-exact-shadow-source-atop-ckpt0917"></script>
+  <script src="core/engine-exhaust-profiles.js"></script>
+  <script src="rendering/part-hull-materials.js?v=5-studio-off-default-satsteel-lighter-smalltankmerge-staticmerge-matlaw1104-matlaw1105"></script>
+  <script src="rendering/part-frost.js?v=1-cryo-frost-r6"></script>
+  <script src="rendering/part-layer-material-merge.js?v=1-merge-a-1123"></script>
+  <script src="rendering/part-renderers.js?v=3-console-cleanup"></script>
+  <script src="rendering/part-sprite-cache.js?v=7-model-reflections-tierswitch-livelow-satpaper1113"></script>
+  <script src="parts/globals.js"></script>
+  <script src="parts/nose-basic.js?v=1-nosecone-roundside1111-nosesides1128"></script>
+  <script src="parts/nose-slim.js?v=1-nosecone-roundside1111-nosesides1128"></script>
+  <script src="parts/nose-wedge-left.js?v=1-nosecone-nosesides1128"></script>
+  <script src="parts/nose-wedge-right.js?v=1-nosecone-nosesides1128"></script>
+  <script src="parts/nose-wedge-slim-left.js?v=1-nosecone-nosesides1128"></script>
+  <script src="parts/nose-wedge-slim-right.js?v=1-nosecone-nosesides1128"></script>
+  <script src="parts/nose-spike.js?v=1-nosecone-roundside1111-nosesides1128"></script>
+  <script src="parts/nose-ogive.js?v=1-nosecone-roundside1111-nosesides1128"></script>
+  <script src="parts/nose-dome.js?v=1-nosecone-roundside1111-nosesides1128"></script>
+  <script src="parts/nose-wedge-mini-left.js?v=1-nosecone-nosesides1128"></script>
+  <script src="parts/nose-wedge-mini-right.js?v=1-nosecone-nosesides1128"></script>
+  
+  <script src="parts/fin-basic.js"></script>
+  <script src="parts/fin-large.js"></script>
+  
+  <script src="parts/tank-small.js?v=2026-11-05-tankdiv-price-roundside1111"></script>
+  <script src="parts/tank-large.js?v=2026-11-05-tankdiv-price-roundside1111"></script>
+  <script src="parts/tank-mini.js?v=2026-11-05-tankdiv-price-roundside1111"></script>
+  <script src="parts/tank-slim.js?v=2026-11-05-tankdiv-price-roundside1111"></script>
+  
+  
+  <script src="parts/tank-sphere-mini.js?v=2026-11-05-tankdiv-price-roundside1111"></script>
+  <script src="parts/tank-sphere-small.js?v=2026-11-05-tankdiv-price-roundside1111"></script>
+  <script src="parts/tank-sphere-large.js?v=2026-11-05-tankdiv-price-roundside1111"></script>
+  <script src="parts/girder-mini.js"></script>
+  <script src="parts/girder-small.js"></script>
+  <script src="parts/girder-slim.js"></script>
+  <script src="parts/girder-large.js"></script>
+  
+  
+  <script src="parts/girder-nugget.js"></script>
+  <script src="parts/girder-flint.js"></script>
+  <script src="parts/adapter-4-8.js?v=roundside1111"></script>
+  
+  
+  
+  
+  <script src="parts/mapping-sensor-small.js"></script>
+  <script src="parts/mapping-sensor-medium.js"></script>
+  
+  <script src="parts/tracking-core-small.js?v=1-satparts1112"></script>
+  
+  <script src="parts/sat-core-radiometer.js?v=1-satparts1112"></script>
+  <script src="parts/sat-core-biosphere.js?v=1-satparts1112"></script>
+  <script src="parts/sat-core-skimmer.js?v=1-satparts1112"></script>
+  <script src="parts/sat-core-rack.js?v=1-satparts1112"></script>
+  <script src="parts/sat-core-magnetometer.js?v=1-satparts1112"></script>
+
+  
+  
+  
+  
+  <script src="parts/cockpit-rover.js?v=apslots1102"></script>
+  
+  
+  <script src="parts/cargo-bay-mini.js?v=cargok3-1106"></script>
+  
+  
+  <script src="parts/engine-basic.js?v=isp270-roundside1111"></script>
+  <script src="parts/engine-lift-mk2.js?v=roundside1111"></script>
+  
+  <script src="parts/engine-aether.js?v=roundside1111"></script>
+  <script src="parts/engine-anvil.js?v=2026-09-29-anvilmotor-roundside1111"></script>
+  
+  
+  
+  <script src="parts/engine-compact-liquid.js?v=2026-10-30-sprat-c-sprat400-spratisp220-roundside1111"></script>
+  <script src="parts/engine-compact-solid.js?v=2026-10-30-pebble-a-roundside1111"></script>
+  
+  <script src="parts/engine-mid-liquid.js?v=2026-10-30-brace-c-roundside1111"></script>
+  
+  
+  <script src="parts/capsule-gemini.js?v=apslots1102-roundside1111"></script>
+  <script src="parts/capsule-cradle.js?v=apslots1102-roundside1111"></script>
+  <script src="parts/probe-voyager.js?v=apslots1102-roundside1111"></script>
+  <script src="parts/probe-phantom.js?v=apslots1102-roundside1111"></script>
+  <script src="parts/rcs-vent.js?v=vents1250-375"></script>
+  <script src="parts/rcs-tri-vent.js?v=vents1250-375"></script>
+  <script src="parts/light-nav.js?v=2026-09-10-lights-intensity-crank"></script>
+  <script src="parts/light-spot.js?v=2026-09-10-lights-intensity-crank"></script>
+  
+  
+  
+  
+  <script src="parts/decoupler-basic.js?v=1-siderule-roundside1111"></script>
+  <script src="parts/decoupler-4.js?v=1-siderule-roundside1111"></script>
+  
+  <script src="parts/decoupler-radial-4.js?v=1-siderule"></script>
+  <script src="parts/decoupler-radial-8.js?v=1-siderule"></script>
+  <script src="parts/decoupler-radial-16.js?v=1-siderule"></script>
+  <script src="parts/landing-leg-geometry.js?v=legsfold1128-legsdep1129"></script>
+  <script src="parts/landing-leg.js"></script>
+  <script src="parts/landing-leg-mk2-geometry.js"></script>
+  
+  <script src="parts/wheel-mono.js"></script>
+  
+  <script src="parts/tank-track-geometry.js"></script>
+  
+  <script src="parts/walker-gait.js"></script>
+  
+  
+  
+  
+  
+  
+  <script src="parts/parachute.js"></script>
+  <script src="parts/parachute-drogue.js"></script>
+  <script src="parts/fts-charge.js"></script>
+  <script src="parts/heat-shield.js"></script>
+  <!-- v0.6: Custom part renderers (after catalog, before construction) -->
+  <script src="rendering/parts/engine-mk1.js"></script>
+  <script src="rendering/parts/engine-lift-mk2.js"></script>
+  <script src="rendering/parts/engine-mk2.js"></script>
+  <script src="rendering/parts/engine-aether.js?v=1-exact-shadow-capture"></script>
+  <script src="rendering/parts/engine-anvil.js?v=1-exact-shadow-capture"></script>
+  <script src="rendering/parts/engine-turbofan.js?v=1-exact-shadow-capture"></script>
+  <script src="rendering/parts/engine-ion.js"></script>
+  <script src="rendering/parts/engine-nuclear.js"></script>
+  <script src="rendering/parts/engine-compact-liquid.js?v=2026-10-30-sprat-c"></script>
+  <script src="rendering/parts/engine-compact-solid.js?v=2026-10-30-pebble-a"></script>
+  <script src="rendering/parts/engine-radial-solid.js?v=2026-10-30-barnacle-c"></script>
+  <script src="rendering/parts/engine-mid-liquid.js?v=2026-10-30-brace-c"></script>
+  <script src="rendering/parts/engine-vacuum-mid.js?v=2026-10-30-perch-b"></script>
+  <script src="rendering/parts/engine-large-liquid.js?v=2026-10-30-draft-a"></script>
+  <script src="rendering/parts/tank-small.js"></script>
+  <script src="rendering/parts/tank-large.js"></script>
+  <script src="rendering/parts/tank-mini.js"></script>
+  <script src="rendering/parts/tank-slim.js"></script>
+  <script src="rendering/parts/tank-heavy.js"></script>
+  <script src="rendering/parts/tank-giant.js"></script>
+  <script src="rendering/parts/tank-sphere.js"></script>
+  <script src="rendering/parts/structural-girder.js"></script>
+  <script src="rendering/parts/tank-adapter.js"></script>
+  <script src="rendering/parts/solar-array.js"></script>
+  <script src="rendering/parts/mapping-sensor.js"></script>
+  <script src="rendering/parts/satellite-core-paper.js?v=1-satpaper1113"></script>
+
+  <script src="rendering/parts/wing-tank-small.js?v=1-exact-shadow-capture"></script>
+  <script src="rendering/parts/tail-assembly.js?v=1-exact-shadow-capture"></script>
+  <script src="rendering/parts/cockpit-vanguard.js?v=1-exact-shadow-capture"></script>
+  <script src="rendering/parts/cockpit-inline.js?v=1-exact-shadow-capture"></script>
+  <script src="rendering/parts/cockpit-rover.js?v=1-exact-shadow-capture"></script>
+  <script src="rendering/parts/sky-crane.js"></script>
+  <script src="rendering/parts/cargo-bay.js?v=1-exact-shadow-capture"></script>
+  <script src="rendering/parts/cargo-bay-mini.js?v=1-exact-shadow-capture"></script>
+  <script src="rendering/parts/crew-cabin.js?v=1-exact-shadow-capture"></script>
+  <script src="rendering/parts/crew-cabin-mini.js?v=1-exact-shadow-capture"></script>
+  <script src="rendering/parts/capsule-gemini.js"></script>
+  <script src="rendering/parts/capsule-cradle.js?v=1-exact-shadow-capture"></script>
+  <script src="rendering/parts/probe-voyager.js"></script>
+  <script src="rendering/parts/probe-phantom.js?v=1-exact-shadow-capture"></script>
+  <script src="rendering/parts/rcs-vent.js?v=1-exact-shadow-capture"></script>
+  <script src="rendering/parts/rcs-tri-vent.js?v=1-exact-shadow-capture"></script>
+  <script src="rendering/parts3d/rcs-jet-overlay.js?v=6-rcs-sfx-shadow-capture"></script>
+  <script src="rendering/parts/craft-lights.js?v=2026-09-09-lights-v2-fix-10"></script>
+  <script src="rendering/parts/docking-port.js?v=2-mirror-render"></script>
+  <script src="rendering/parts/docking-port-large.js?v=2-mirror-render"></script>
+  <script src="rendering/parts/docking-port-inline.js?v=1-exact-shadow-capture"></script>
+  <script src="rendering/parts/decoupler-basic.js?v=1-exact-shadow-capture"></script>
+  <script src="rendering/parts/decoupler-radial.js?v=1-exact-shadow-capture"></script>
+  <script src="rendering/parts/landing-leg.js?v=3-half-mount-redo"></script>
+  <script src="rendering/parts/landing-leg-mk2.js?v=3-half-mount-redo"></script>
+  <script src="rendering/parts/wheel-mono.js?v=4-visible-damper-shadow-capture"></script>
+  <script src="rendering/parts/wheel-mammoth.js?v=4-visible-damper-shadow-capture"></script>
+  <script src="rendering/parts/tank-track.js"></script>
+  <script src="rendering/parts/walker-drive.js"></script>
+  <script src="rendering/parts/wheel-airplane.js?v=1-exact-shadow-capture"></script>
+  <script src="rendering/props/survey-flag.js"></script>
+  <script src="core/planted-flags.js?v=2026-10-01-wscut-ws4-ws56fix1-wsflip-wsflip8-flags1209"></script>
+  <script src="rendering/parts/station-core-polaris.js?v=1-exact-shadow-capture"></script>
+  <script src="rendering/parts/mining-smelter.js?v=1-exact-shadow-capture"></script>
+  <script src="rendering/parts/fuel-refinery.js?v=1-exact-shadow-capture"></script>
+  <script src="rendering/parts/asteroid-compactor.js?v=1-exact-shadow-capture"></script>
+  <script src="rendering/parts/parachute.js?v=1-exact-shadow-capture"></script>
+  <script src="rendering/parts/parachute-drogue.js?v=1-exact-shadow-capture"></script>
+  <script src="rendering/parts/fts-charge.js?v=1-exact-shadow-capture"></script>
+  <script src="rendering/parts/heat-shield.js?v=4-exact-shadow-alpha-bounds"></script>
+  <script src="rendering/parts/nose-basic.js?v=1-exact-shadow-capture"></script>
+  <script src="rendering/parts/nose-slim.js?v=1-exact-shadow-capture"></script>
+  <script src="rendering/parts/nose-4x4.js?v=1-exact-shadow-capture"></script>
+  <script src="rendering/parts/harpoon-launcher.js?v=1-exact-shadow-capture-tipsource1029"></script>
+  <script src="rendering/parts/fin-basic.js?v=1-exact-shadow-capture"></script>
+  <!-- v0.6: Vehicle system (after parts, before migration) -->
+  <script src="core/sim-clock.js?v=2026-10-01-mpclock-perfbatch"></script>
+  <script src="core/sim-rng.js?v=2026-10-13-perfbatch"></script>
+  <script src="core/sim-step-clocks.js?v=2026-10-13-perfbatch"></script>
+  <script src="core/sim-time-gates.js?v=2026-10-13-perfbatch"></script>
+  <script src="core/sim-input-queue.js?v=2026-10-14-perfbatch2-worker2"></script>
+  <script src="core/sim-collider-adopt.js?v=2026-10-14-perfbatch2-worker3l"></script>
+  <script src="core/sim-step-sources.js?v=2026-10-14-perfbatch2"></script>
+  <script src="core/presentation-rng.js?v=2026-10-13-perfbatch"></script>
+  <script src="core/sim-pause.js?v=2026-10-01-mpclock-mpreplay-l10n1026"></script>
+  <script src="ui/tooltip-media.js?v=1-tips-v2-clip1-allclips"></script>
+  <script src="core/onboarding-tooltips.js?v=2026-09-11-c0-tips-v2-cards-copy-tech-opens-ns-twr-expand-lowtwr-guidehl-tipungate-replayoverlay-cardroute-rcscard-l10na-stocktip2-oct24d-l10n1026-satparts1112-satretire1113-l10nhz1117-obsview1117-azkeys1119-cards1129-mpoff1209-hudspace1209"></script>
+  <script src="core/onboarding-tooltip-cards.js?v=1-rendezvous-replay-copy-pass-title-tech-opens-twr-vab-copy-home-expand-opt-clip1-allclips-leavecraft-fix-ignition-debris-fcearly-guidehl-l10nwire-cardroute-rcscard-bmcard-bmcopy-reachspaceclip-returncard-padrename-stocktip2-oct24d-oct25a-l10n1026-rdv1111-satparts1112-satloop1113-horizons1116-cargohz1116-azkeys1119b-cards1129"></script>
+  <script src="core/revert-to-launch.js?v=3-loss-heading-expiry-revertsturdy-lossgate-padrevert-warmupwait-warmcancel-losswatch-replayovercard-losscards-replaycheckpoint-mpclaim-l10nb-revertgaps-restamp-mphostsave-mpreplay-oct23c-l10n1026-oct28recut-ngfx1028-saves1102a-worker2-p10revert1111-revref1207-revwait1209c"></script>
+  <script src="core/coast-warp-gate.js?v=1201-demofeat1204-coast2050-lossask1207-discnowarp1209"></script>
+  <script src="core/rotation.js"></script>
+  <script src="core/part-placement.js?v=1-siderule-dockalign1126-legsfold1128-nosesides1128-endssides1209b"></script>
+  <script src="core/vab-mirror-placement.js"></script>
+  <script src="core/vab-edit-history.js"></script>
+  <script src="core/stage-plan-reconcile.js?v=v0624-devtoast-fairwithcraft1209"></script>
+  <script src="core/death-cause.js?v=oct23c"></script>
+  <script src="core/vehicle.js?v=2026-09-11-d6j-ignition-fcpanel-killrotation-ignitionhud-mirrorpairs-reentryorder-impactprop-dentmap-ckpt0917-dentpoint-v0624-plasmastable-replaysilhouette-hitch-fairingchar-blastcoalesce-recomputedirty-comfreepolys-masspassonce-mpowner-mp2dead-siderule-mpauthA-custodyb-fix2-fix4-codecexact-mptrace-hostauth-h2b-cost-guestview2-explo1021m-fairphys1023-heatshrap1023-fairtier1023-oct23c-fairparts1025-fairsplit1025-fairwall1025-fairhangar1026-fairunify1025-dockharpoon1028-worker2-worker6a-pt0633-enginearm1030b-fairdup1030-fairaero1030-fairslim1030b-sharedctl1030-apslots1102-sfp1111c-sfon1111-apburn1111-wheeldebris1112-satparts1112-satparts1112b-satmass1113-satloop1113-satname1113-satretire1113-drysfx1113-sbrkm1111-fuelload1113-dentcap1113-holdprov1116-explperf1117-wheels1119-rcscale1118-decphys1119-stlatch1119-explvis1122-splitlean1120-legsfold1128-nosesides1128-pairreach1130-fuelseglean1203-burnmass1209-mainctl1209b-rockrep1209-onejoin1209-joinready1209-endssides1209-lamps1209-hlmulti1209b"></script>
+  <script src="core/vehicle-connections.js?v=loaded-harpoondetach1209-onejoin1209-joinready1209"></script>
+    <script src="core/vehicle-manager.js?v=2026-09-11-d6j-expiry-stageplan-revertsplit-revertsturdy-v0624-splitinherit-losswatch-spinrepair-hitch-deathcontact-blastcoalesce-mpremote-mp2split-l10nb-splitquiet-mpownstamp-mpsleepauth-custodyb-mptrace-hostauth-h2a-h2b-perfbatch-ownerauth-despawnstamp-deadghost-explo1021m-oct23c-fairsplit1025-nograce1026-dockharpoon1028-gapa1028-rsstate1110-bug242rigidsplit-sbrkm1111-apsplitrule1115-holdprov1116-staleliquid1116-explperf1117-oneowner1118-seat1119-release1119-decphys1119-splitlean1120-pairgrid1129-fairwithcraft1209-ctrlpiece1209-onejoin1209-joinready1209-parthl1209-facesep1209-splitfuel1209-cooltogether1209"></script>
+    <script src="core/demo-barrier.js?v=2026-09-11-d6l-mpowner-boundscopy-l10nb"></script>
+    <script src="core/replay-belt.js?v=2026-09-06-belt-beltsave-explo1021u"></script>
+    <script src="core/replay-format.js?v=2026-09-06-aerostat-dentmap-dentpoint-replaytank-replayboom-replaysplash-replayplasma-steprows-fairunify1025-drillspark1030-harpoonhold1030-orionstroke1105-replaydestr1110-parts1209-flags1209-livecom1209c"></script>
+  <script src="core/replay-recorder.js?v=2026-09-06-aerostat-dentmap-dentpoint-replaytank-replayboom-replaysplash-replayplasma-replaywaterfx-steprows-recordscreens-replaycheckpoint-mpreplay-replaysave-beltsave-explo1021v-beltclock1024-replayrest1025-fairparts1025-fairunify1025-drillspark1030-harpoonhold1030-worker2-sensordeploy1104-orionstroke1105-replaydestr1110-replaydestrfix1110-parts1209-flags1209-livecom1209b"></script>
+  <!-- The recorded camera take rides inside the manifest, so its codec has to
+       be defined before the manifest module reads it. -->
+  <script src="core/replay-camera-take.js?v=2026-09-06-belt"></script>
+  <script src="core/replay-camera-keyframes.js?v=2026-09-11-c0-replaykeyrel-speedone1209-speedold1209"></script>
+  <script src="core/replay-manifest.js?v=2026-09-09-keyframes-absolute-replaytank-replayboom-steprows-replaysave-clockclamp"></script>
+  <script src="core/replay-library.js?v=2026-09-09-keyframes-absolute-replaytank-replayboom-replayretention-replaysimrail-replaynolimit-steprows-replaysave-clockclamp-beltclock1024-replaylib1126"></script>
+  <script src="core/replay-sampler.js?v=2026-09-06-belt"></script>
+  <script src="core/replay-playback.js?v=2026-09-09-keyframe-jitter-probe-replaywater-replayoverlay-replaykeyrel-replaytrimexport-replayspeedclamp-replaywallpace-replaypostroll-replaysimpace-replaytakeretire-replaysimrail-losswatch-replaybootpresent-replaystall-replaystallvis-steprows-mpclock-zoomcuts-asyncon-mpreplay-replaylib1126-speedone1209b-keyqol1209-keyspeedrestore1209-keyqol1209-keyspeedrestore1209-speedold1209"></script>
+  <script src="core/replay-building-presentation.js?v=2026-09-06-belt"></script>
+  <script src="core/replay-presentation.js?v=2026-09-11-c0-replayboom-replaysplash-explo1021u-fairreplay1023-fairunify1025-ringreach1107-replaydestr1110-flags1209-rwclock1209"></script>
+  <script src="core/replay-vehicle-presentation.js?v=2026-09-06-aerostat-dentmap-dentpoint-replaytank-replayplasma-replaysilhouette-fairreplay1023-replayrest1025-fairsplit1025-fairunify1025-drillspark1030-harpoonhold1030-orionstroke1105-bug241layoutblend1112-parts1209-livecom1209b"></script>
+  <script src="core/replay-exhaust-points.js?v=2026-09-11-c0"></script>
+  <!-- Playback-owned plume particles, re-simulated from the exhaust points
+       above. Loads after them and before nothing in particular: every live
+       dependency (RocketExhaustModule, drawParticles) is looked up lazily. -->
+  <script src="core/replay-exhaust-particles.js?v=2026-09-06-belt-replaylight-replayidle-replayboom-replaysteam-replaysmoke-replaysplash-replaytapedt-replaypostroll-replaypostrolltail-replaylighthold-replaysubrow-replaygrassbend-replayplumeripple-perfbatch-impactsparks-drillspark1030-parts1209-satsparks1209-rockembers1209-padcontact1209"></script>
+  <script src="core/replay-mp4-muxer.js"></script>
+  <script src="core/replay-webm-muxer.js?v=2026-09-06-belt"></script>
+  <script src="core/replay-export.js?v=2026-11-06-outputsize-c0-replaytrimexport-replaysimpace-replayexportfit-replayexportest-replayretention-replayh264cap-replayframes-replaybarframe-replayrangetoggle-steprows-replaytel"></script>
+  <script src="core/vehicle-docking.js?v=2026-09-11-c0-revertsturdy-hitch-mpskip-dockharpoon1028-stagemerge1028-gapa1028-heldgate1030-sharedctl1030-mpharpoon1107-owner1115-mptel1119-dockrec1122-onejoin1209-cooltogether1209"></script>
+  <script src="core/vehicle-thrust.js?v=18-inactive-gimbal-runaway-n1step-ignition-stepcuts-mpexhaust-sharedctl1030-wheels1119-fuelown1119-stlatch1119-nofuel1126-burnmass1209-stpreset1209"></script>
+  <script src="core/vehicle-rcs.js?v=2026-09-11-d6h-ignition-rotframe-splitinherit-custodyb-gascore-cheapcraft-gapc1028-apslots1102-rsstate1110-rcsprox1111-lawson1111-rdvhud1111-apburn1111-owner1115-apsplitrule1115-landedhold1115-lrv1115-holdprov1116-holdfall1116-rdv1118-rdvgood1118-floorstop1119-ventaxis1119-cardguard1120-nbody1120-burnmass1209b-althold1209-turncouple1209"></script>
+  <script src="core/rendezvous-two-burn.js?v=rdv2burn5-1115-rdv2burn6-1116-rdvmerge7-1116-rdvyield8-1116-rdvcost9-1116-rdvs9d-1116-rdvs12-1117-rdvs13b-1117-rdvsafedone1118-slowgate1119-floorwork1119-safereal1119"></script>
+  <script src="core/rendezvous-planner-client.js?v=rdvworker1-1116-rdvs9d-1116-rdvs12-1117-rdvs13b-1117-slowgate1119-floorwork1119-safereal1119"></script>
+  <script src="core/rendezvous-nbody-predictor.js?v=nbody1120"></script>
+  <script src="core/rendezvous-guide-v2.js?v=rdvguide2-2-1116-rdvs9d-1116-rdvs12-1117-rdvs13b-1117-rdvgood1118-reds1118-rdvfast1118-rdvend1118-rdvsafedone1118-floorstop1119-slowgate1119-floorpath1119-floorwork1119-matchlost1119-burncap1119-safereal1119-holdfar1120-nosafe1120-cardguard1120-nbody1120"></script>
+  <script src="core/part-owner-control.js?v=oneowner1119seatb-wheels1119-release1119"></script>
+  <script src="core/craft-lights.js?v=2026-09-10-lights-intensity-crank-lampmouth-mptrace-lamps1209"></script>
+  <script src="core/vehicle-performance.js?v=1-staged-performance-ignition-padtwr-padtwrmemo-v0624-vabuid-padsolid-engsetb1030-enginearm1030-hudstamp1030-sbrk1111e-satmass1113-padtwrpartkey-padtwrfast-padtwrdriven-decphys1119-twrmemoskip1203-burntime1209-undockrow1209"></script>
+  <script src="core/altitude-format.js?v=2026-10-23-oct23c-alt25a-dist25-latchv2"></script>
+  <script src="core/body-figures.js?v=2026-11-27-bodyfig1127"></script>
+  <script src="core/fairing-geometry.js?v=2026-09-29-fairingchar-fairphys1023-fairparts1025-fairwall1025-fairparity1025-nograce1026-fairunify1025-oct28recut-fairslim1030-fairface1031"></script>
+  <script src="parts/fairing-shell.js?v=fairparts1025-fairunify1025"></script>
+  <script src="core/fairing-parts.js?v=fairparts1025-fairsplit1025-fairwall1025-fairparity1025-nograce1026-fairunify1025-fairdup1030-fairaero1030-fairslim1030b-fairface1031-sbrk1111-sbrk1111e-fairsep1116-fairclear1117-fairwithcraft1209"></script>
+  <script src="core/vehicle-validation.js?v=2026-09-29-vabchrome-partl10n-e1110a-sbrk1111"></script>
+  <!-- Who may complete a mission objective or a Space Race milestone (Nov 19 2026): one rule, read lazily. -->
+  <script src="missions/mission-craft-rule.js?v=1-ctlpart1119"></script>
+  <script src="core/vehicle-economy.js?v=14-pad-staffing-mpowner-hysteresis-mppadstock-mppads-ws56fix1-hostauth-padrename-wsflip-ownpad-contractpad-mptelemetry-recoverworld-fairparts1025-worker5a-worker6a-staleliquid1116-ctlpart1119-hudcache1120-fuelcost1120-splitlean1120-heldrec1126-recgate1207-revref1207"></script>
+  <script src="core/collection-center.js?v=1-pad-staffing-explo1021m-fairphys1023-fairunify1025-ngcr1029-worker6a"></script>
+  <script src="core/resource-registry.js?v=1-resource-registry-cargok3"></script>
+  <script src="core/resource-container.js?v=1-resource-container"></script>
+  <script src="core/resource-converter.js?v=1-resource-converter"></script>
+  <script src="core/vehicle-cargo.js?v=9-cargo-prune-satladder-mppadstock-ws56fix1-wsflip-infrabase-ngfx1028-worker6a-cargok3-wsave2cargo-satloop1113-satname1113-satretire1113-l10nb1115i9-comkeep1119-splitlean1120"></script>
+  <script src="core/vehicle-crew.js?v=1-tourism-graph-blastcoalesce-mpcrewids-mpcrewloc-padcrew-plr1115isaac-plr1115kinds"></script>
+  <script src="core/vehicle-transfer.js?v=1-transfer-events-worker6a-comkeep1119-proxcrew1209b"></script>
+  <script src="core/vehicle-smelter.js?v=ngcr1029-income1106"></script>
+  <script src="core/vehicle-refinery.js?v=2026-10-26-worker6b"></script>
+  <script src="core/vehicle-compactor.js?v=2026-10-26-worker6b-cargok3"></script>
+  <script src="core/blueprint.js?v=2026-10-15-stockbp"></script>
+  <script src="core/blueprint-folders.js?v=2026-11-10-folders"></script>
+  <script src="core/migration-pipeline.js?v=satmass1113"></script>
+  <script src="core/building-skirt-system.js?v=2026-09-11-c0-silcache-extractbbox-mppads-ignitionbake-worker2-worker3g"></script>
+  <!-- Groundworks leveling core (median cut+fill; ported from v0.8 GW1). Must
+       load BEFORE building-plateau-system.js, which uses it when
+       GameBalance.structures.leveling.buildingFoundations === 'leveling'. -->
+  <script src="factory/factory-leveling.js"></script>
+  <!-- The one record-to-plateau-zone conversion. Both consumers load after it:
+       the building plateau system below (covered live buildings) and the
+       published surface runtime further down (prepared ground). -->
+  <script src="core/canonical-foundation-plateau-zone.js?v=2026-11-08-cutdepth-slabinslab1109"></script>
+  <script src="core/building-plateau-system.js?v=2026-10-01-wscut"></script>
+  <script src="core/pad-adjacent-layout.js"></script>
+  <!-- Shadow System V2 Feature Flags (must load before shadow-system.js) -->
+  <script src="core/shadow-feature-flags.js"></script>
+  <!-- shadow-shapes.js REMOVED - shadows now use object's actual collision polygon -->
+  <script src="core/shadow-system.js?v=bug072N-graphics-menu"></script>
+  <!-- Shadow Debug Tools (must load after shadow-system.js) -->
+  <script src="debug/shadow-debug-overlay.js"></script>
+  <script src="debug/shadow-verification-tests.js"></script>
+  <script src="core/nightmask-profile.js"></script>
+  <script src="core/star-illumination.js?v=2-qelnara-reference"></script>
+  <script src="gamepad.js?v=1-padoff"></script>
+  <script src="input.js?v=0.1-map-mode-edgelatch-padoff-azkeys1119-coastwarp1201-1201d-zthrottle1209"></script>
+  <script src="gamepad-hud.js"></script>
+  <!-- Audio system modules (Phase 7.3) -->
+  <script src="audio/audio-data.js?v=7-sfx-master-pass-maintheme-audioctl-ingametrack-thump"></script>
+  <script src="audio/audio-sfx.js?v=7-sfx-master-pass-loophold-thump-hysteresis-perfbatch"></script>
+  <script src="audio.js?v=10-console-cleanup-2-telemsmall-maintheme-themefull-loophold-audioctl-ingametrack-thump-sessionmute"></script>
+  <script src="audio/gameplay-track.js?v=1-ingametrack"></script>
+  <script src="physics/polygon_spatial_partition.js?v=2026-09-11-alloc-churn-collide-wake-2-perfpass1"></script>
+  <script src="physics/iolanthe_collider_api.js?v=scratch1119-scratchon1120"></script>
+  <!-- GPU timer utility and overlay (optional) -->
+  <script src="render/webgl_gpu_timer.js"></script>
+  <!-- GPU safeguard system - observes WebGL faults and downgrades graphics -->
+  <script src="core/gpu-safeguard.js?v=4-cap-at-medium-safeboot-lowfirst-no2d"></script>
+  <!-- cut-2d-tier-ladder: the safe-boot floor screen (level 3, no world boot).
+       Loaded before main.js's loop(), which gates on window.__SAFE_BOOT_FLOOR. -->
+  <script src="core/gpu-floor-screen.js?v=1-no2d-floorcopy-amdhint"></script>
+  <!-- Surface frame budget controller - explicit adaptive Qel'Nara render scale -->
+  <script src="core/surface-budget-controller.js?v=0.1.9-console-cleanup"></script>
+  <!-- WebGL diagnostics - for debugging GPU exhaustion (BUG-015, BUG-016) -->
+  <script src="core/webgl-diagnostics.js"></script>
+  <!-- Entities modules (Phase 7.4) -->
+  <script src="core/dev-hotkeys.js?v=devkeys-testertools"></script>
+  <script src="entities/input.js?v=2026-09-10-rec-retired-ignitionhud-ignitionhud-devkeys-testertools-fixres-replaytrimexport-replaytakeretire-replaysimrail-replayframes-replaywaits-replaybarframe-replayrangetoggle-replaykeysmenus-worldui-savefaillog-fsroute-replaytel-hudfulldpr-l10nb-fsonly2-startguard-replaysave-beltsave-mptelemetry-cheath1021b-cheatmenu1030-revealhold1101-saves1102b-raceround1115-raceboot1115wheel-racepickbase1116-observer1117-obsview1117-oneowner1118-seat1119-relay1119-heldrelay1126-replaylib1126-coastwarp1201-mprefuse-1201d-coast2050-replayhud1207-speedone1209-keyqol1209-speedold1209-zthrottle1209-zguest1210-zkey1210-zseat1210"></script>
+  <script src="entities/moon-relief.js"></script>
+  <script src="entities/stations-satellites.js?v=mmclass1112"></script>
+  <script src="entities/toast-system.js?v=5-toast-flicker-probe-vabguides-toastfix-safeboot-v0624-frameclock-l10na-dockexclusive-devtoast-race4e-hudspace1209-hudtext1209"></script>
+  <script src="entities/celestial-data.js?v=3-padelete-wsflip6b-moonfix1130-1201d"></script>
+  <script src="entities/celestial-relationships.js?v=2026-10-01-wscut"></script>
+  <script src="entities/rockets.js?v=1-pad-staffing-mppadghost-mpowner-l10nb-mplandoccupant-mppads-h2a-padowner-l10n1026-ngcr1029-worker5a-padshrap1129"></script>
+  <script src="entities/asteroids.js?v=bodyorbit"></script>
+  <script src="entities/teapot-collider.js"></script>
+  <script src="entities/teapot.js"></script>
+  <script src="entities/orbits.js"></script>
+  <!-- Multiplayer client (M0+M1). Shipped in every build since Oct 28 2026
+       (tools/build-desktop-release.mjs: these tags are not in
+       DEV_ONLY_INDEX_SCRIPTS and the demo stage keeps them), so the Join
+       field takes a join code in standalone, Steam and Playtest packages
+       alike. Inert offline; window.__MP_ENABLED = false refuses any connect. Order:
+       protocol, identity, session, driver, replication, join code (the
+       lobby decodes it), ui. -->
+  <script src="net/protocol.js?v=mp1-hostworld-mp2split-mp2dead-mp2rail-mp2vis-mplobby-mpjoin-mppark-mprejoin-mpauth-mppadstock-mpparkafter-mpsleepauth-mpexhaust-mppads-mpauthA-worldsync-ghostframe-wscut-ws4-ws56fix1-custodyb-fix2-fix5-fix7-hostauth-restartfix-staff-mpui-padcrew-rejoinid-padowner-claimping-ghostcontact-enginearm1030-armA1031-sharedctl1030-blastrelay1101-mpharpoon1107-mpharpoon1107s5-bug225-sfon1111-vents1111-rsrest1111-rsnettime1111-spacerace1112-race23-race4f-race4g-race4t-race4det-race4cd-race4save-sbrkm1111-race4sat-pland1114-racel10n1114-raceround1115-raceboot1115names-observer1117-relay1119-wheels1119-release1119-mpwarp1126-demodist1204-demorace1204-obsinfo1209-mppause1209"></script>
+  <script src="net/client/net-identity.js?v=mp1-mpauth"></script>
+  <script src="net/client/session-warp.js?v=mpwarp1126-demofeat1204-mppause1209b"></script>
+  <script src="ui/screen-space.js?v=panels1206"></script>
+  <script src="net/client/warp-vote-ui.js?v=mpwarp1126p3-panels1206-demofeat1204-mppause1209"></script>
+  <script src="net/client/net-session.js?v=mp1-hostworld-mplobby-mpsessionint-mpauth-mphostkeep-mprole-mppads-mpauthA-wscut-custodyb-fix2-fix3b-facadefix-fix4-fix5-codecexact-fix7-mptrace-fix10-fix11-hostauth-wsflip-slowguest-mpui-rejoinid-hostleft-guestinput-ownerauth-transport-padowner-refsilent-outbox-mptelemetry-ghostcontact-joinreason-heldgate1030-sharedctl1030-mpharpoon1107-mpharpoon1107s6-s6save-bug225-bug228-betabar1110-rsstate1110-rsnettime1111-rsphase1111-rsstep1111-clk2-clk3-clk4-clk6-restore1111-clkheal1114-rejoin1117b-observer1117-joinleft1118-off1118-netbytype1118-diagv2-1119-creepgrace1119-activity1120-dockreach1122-rcsseat1126-heldrelay1126-mpwarp1126-demofeat1204-demodist1204-mppause1209"></script>
+  <script src="net/client/remote-vehicle-driver.js?v=mp1-mp2split-mp2rail-mp2vis-mpsleepauth-mpexhaust-mpsmooth-ghostframe-fix7-predict2-h2b-h2c-h2cflick-slowguest-ghostthrust-guestchute-stagejump-jitter2-ghosthold-restrow-ghostcontact-landedcarry-ghostmass-releasecarry1030-mpharpoon1107s5-bug225-rsstate1110-rsdraw1110-rsdraw1110b-rsdraw1110c-rsfix1111f-clk1-clk2-clk6-clk7-clk8-burncarry1113b-settleb1115-settlecarry1115-rdraw1117-replaytrough1117-handover1117-holdblend1119-approachpresent1119-approachdefault1119-ghostkick1120"></script>
+  <script src="net/client/mp-freeze-diag.js?v=freeze1208"></script>
+  <script src="net/client/mp-presentation-probe.js?v=mppres1117-l10nhz1117-joinpipe1117-diagv2-1119-mptel1119-stallf1119-scrub1119-dockrec1122-heldrec1126-freeze1126-heldrelay1126"></script>
+  <script src="net/client/replication.js?v=mp1-mpnocraft-hostworld-mp2split-mp2dead-mp2rail-mp2vis-mplobby-mpjoin-mpsavegate-mppark-mpcrewids-mprejoin-mpsessionint-mpauth-mphostkeep-mpcrewloc-mpwireworld-mpownstamp-mphostpark-mppadstock-mpparkafter-mpsleepauth-mpexhaust-mppads-mpauthA-worldsync-ghostframe-wscut-ws4-ws56fix1-custodyb-fix2-fix3b-fix4-fix5-fix7-predict2-mptrace-fix10-fix11-hostauth-h2a-h2b-h2c-landedid-wsflip-wsflip6-wsflip6c-wsflip6e-wsflip7b-wsflip8d-ws7h-wsflip10-restartfix-followups-slowguest-ghostthrust-worldpolicy-guestchute-guesthitch-stagejump-guestfix3-jitter2-guestjoinload-playerwire-playerfix1-guestinput-throttlerow-freshhold-guestview2-ownerauth-run3fix-transport-debrisrate-ghostanchor-despawnstamp-padowner-fpdiag-refsilent-msglog-activerow-restrow-claimping-fpgrace-nettimers-mptelemetry-deadghost-devtoast-seathull-explo1021m-fairphys1023-ownblast1024-fairsplit1025-fairunify1025-enginearm1030-armA1031-touchdown1031b-sharedctl1030-releasecarry1030-blastrelay1101-mpharpoon1107-mpharpoon1107s5-bug225-sfon1111-rsrest1111-rsnettime1111-rsphase1111-sleeprow1112-spacerace1112-spincarry1113-sbrkm1111-settleb1115-rowground1115-joinprog1118-netbytype1118-diagv2-1119-sbxmode1119-repairloop1119-repairlog1119-stallf1119-scrub1119-creepgrace1119-stlatch1119-refusedquiet1126-heldrec1126-freeze1126-mpcompound1128-1201d-onecontour1208-fzx1208-zguest1210-zkey1210"></script>
+  <script src="net/host/join-code.js?v=mp1-mplobby-steamnet"></script>
+  <script src="net/client/net-ui.js?v=mp1-mplobby-mppadstock-playtest-mpui-steamnet-worldpolicy-rejoinid-playerwire-hostleft-transport-chatui-hostnewgame-mptelemetry-joinreason-stalejoin-lobbyver1030-bug199-racepanel-race4a-enterchat1116-rejoin1117-l10nhz1117-observer1117-obsfu1117-joinpipe1117-delay1117-obsview1117-fold1118-joinprog1118-mixed1118-off1118-modeline1119-chatfull1119-nodebris1119-activity1120-shraponly1120-panels1206-demodist1204-mppause1209"></script>
+  <!-- Space Race (Nov 12 2026): a ruleset on a live session, inert without a race record from the referee. -->
+  <script src="net/client/space-race.js?v=spacerace1112-race23-panel4a-race4a-race4b-race4c-race4d-race4e-race4f-race4g-race4r-race4det-race4cd-race4save-race4tel-race4sat-recov1114-pland1114-layers1114-racelook1114-racel10n1114-racepad1114-raceround1115-raceround1115save-raceround1115tel-raceboot1115wheel-raceboot1115cd-raceboot1115off-raceboot1115names-outsidehangar1116-racepickbase1116-racedismiss1117-observer1117-obsfu1117-ctlpart1119-modeline1119-winhold1126-holdtimer1126-demorace1204"></script>
+  <!-- Observer view (Nov 17 2026): the observer predicate, craft cycle and camera. Inert unless this client sits as an observer. -->
+  <script src="net/client/mp-observer-view.js?v=obsview1117-obspanel1118-obsscreen1118-zoomfit1118-obsui1126b-panrule1209-obsinfo1209"></script>
+  <!-- Flight view pan (Dec 9 2026): middle drag and Home move the flight view along the craft, with the observer's pan rule. -->
+  <script src="core/flight-view-pan.js?v=flightpan1209b-panmd1209"></script>
+  <script src="net/client/mp-observer-panel.js?v=obspanel1118-obsscreen1118-obsui1126"></script>
+  
+  <script src="core/pad-airport-layout.js?v=2026-10-01-mppads--mptower"></script>
+  <script src="core/player-pads.js?v=2026-10-01-mppads-padrename-sbrk1111e"></script>
+    <script src="core/canonical-sha256.js?v=2026-10-06-pubasync"></script>
+    <script src="core/canonical-structure-identity.js?v=2026-10-01-padrename"></script>
+    <script src="core/canonical-foundation-world-sources.js"></script>
+    <script src="core/canonical-prepared-ground-runtime.js?v=2026-10-01-wscut-ws4-wsflip"></script>
+    <script src="core/canonical-foundation-intent-planner.js?v=2026-10-01-mppads"></script>
+    <script src="core/plateau-foundation-rest-cache.js?v=2026-09-16-plateau-foundation-rest-cache"></script>
+    <script src="core/canonical-foundation-level-record.js?v=2026-09-16-plateau-foundation-rest-cache-stable1209"></script>
+    <script src="core/canonical-foundation-ledger.js?v=stable1209"></script>
+  <script src="entities.js?v=2026-09-16-ship-local-bind-zoomnudge-mppads-wscut-ws56fix1-padrename-wsflip-plr1115bodies-l10nb1115free-zoomfit1118-zoominput1118-wheelcarry1118-wheelgap1120-heldrec1126-dbg1129"></script>
+  <script src="core/world-transaction.js?v=worldsyncs5fix1-wsflip-wsflip7-wsflip8-wsflip8c-wsflip8d-ws7h-staff-followups-restartfix3-hostowner-transport-devtoast-ngfx1028-bug207-wsave1117-obsguard1117-heldrec1126"></script>
+  <script src="core/world-held-recorder.js?v=heldrec1126"></script>
+  <script src="core/world-command.js?v=worldsyncs5fix1-wsflip-wsflip8-ws7h-staff-earlyjob1209"></script>
+  <script src="core/world-pad-owner.js?v=ws7h-income1106"></script>
+  <script src="entities/ship-stats.js"></script>
+  <script src="entities/ship-lifecycle.js?v=1-expiry-orbitreset-losswatch-mppadstock-mppads-padrename-oct23c-worker2-worker6a-satloop1113"></script>
+  
+  <!-- Heliophon Core iframe loader (BUG-038 fix: managed WebGL context for gas giant core) -->
+  <!-- LEGACY DISABLED 2026-04-26:  -->
+  <!-- Live low-poly asteroid mesh: seeded field + CPU silhouette producer.
+       Must load before physics/asteroid_collider.js (window.__ASTEROID_LIVE_MESH). -->
+  <script src="physics/asteroid-field.js"></script>
+  <script src="physics/asteroid-mesh.js?v=2026-10-21-explo1021e"></script>
+  <script src="physics/asteroid_collider.js?v=2026-10-21-explo1021m-shrbuild1120"></script>
+  <script src="physics/station_collider.js"></script>
+  <script src="physics/satellite_collider.js?v=2026-09-29-satcoherence"></script>
+  <script src="physics/gravity-step.js"></script>
+  <script src="effects.js?v=5-low3d-reduced-tier&t=1726574000-explo1021u"></script>
+  <script src="effects/explosion-palettes.js"></script>
+  <script src="effects/explosion-screen.js"></script>
+  <script src="effects/explosion-pipeline.js?v=2026-09-25-replayboom-hitch-explo1021t-explo1022c-sfp1111"></script>
+  <script src="rocket_exhaust_module.js?v=2026-09-15-low3d-reduced-tier-replaylight-nullfinite-plumeframe-cost-perfbatch-perfbatch2"></script>
+  <script src="effects/atmospheric-fx.js?v=4-low3d-reduced-tier-reentryorder-replayboom-replaysmoke-explo1021t-explo1022b-explo1022c"></script>
+  <script src="effects/exhaust-plume-gl.js?v=2-fx-noise-vulkan-safe-ground-look-round2-ground-live-look-today"></script>
+  <script src="effects/plasma-gl.js?v=8-low3d-reduced-tier-reentryorder-plasmastable-replayplasma-replaysilhouette-replaypausedbake-objlight-fastbake-explo1021u-craftwind1023-trainguard1024-sdfcache1024-replayrest1025-bakewarm1122b"></script>
+  <script src="effects/plasma-residency-adapter.js"></script>
+  <!-- Mission system modules (Phase 7.1) -->
+  <script src="missions/mission-data.js?v=2-tracking-desc-ws7h-assignedpad"></script>
+  <script src="missions/mission-steps.js?v=1-graph-pad-markers-padrename-assignedpad-dist25-satparts1112-satparts1112b-satloop1113-ctlpart1119"></script>
+  <script src="missions/orbit-closure-simulator.js?v=certrel1129-surf1129-field1129-bodyframe1129"></script>
+  <script src="missions/satellite-orbit-rails.js?v=2026-09-29-satladder-a4well-a4dom-a4gg-a4moongap-a4edge-a4gapedge-ladder1129-slice1129-mem1129-ladderend1129-bodyframe1129"></script>
+  <script src="missions/mission-logic.js?v=13-deflection-resolver-gate-tips-v2-rendezvous-replay-copy-launch-pad-home-fc2-ignition-sci-satladder-bmcard-l10na-mppads-bug185-padrename-ws7h-assignedpad-contractpad-homepadonly-oct23c-dist25-l10n1026-gapb1028-deflect0pay1028-ngcr1029-cargok3-a4fold-a4well-satparts1112-satparts1112b-satpaper1113-satloop1113-satretire1113-shardnothreat1113-satprereq1113-nofold1114-plr1115bodies-plr1115kinds-l10nb1115free-azkeys1119-satmint1128b-cards1129-slice1129-reval1129-ladderend1129-homemoonsci1209"></script>
+  <script src="missions/mission-ui.js?v=0.10-part-unlock-text-ignition-sci-v0624-mcaccept2-mtwostep-emptyhint-assignedpad-oct23c-l10n1026-gapc1028-deflect0pay1028-ngcr1029-a4coredescent-a4desc-plr1115bodies-l10nb1115free-enterchat1116-mouseselect1117"></script>
+  <!-- Mission part gates: must load BEFORE mission-graph.js (its unlock pass reads them). -->
+  <script src="missions/mission-part-gates.js?v=1-mission-part-gating-satparts1112"></script>
+  <script src="missions/mission-graph.js?v=2026-09-11-d3a-reach-space-step-origin-pad-rearm-noterral-deathcontact-satladder-mpowner-mpworldmissions-l10nb-h2a-padrename-ws7h-assignedpad-infrabase-contractpad-homepadonly-gapa1028-gapb1028-worker5a-cargok3-a4core-a4splash-a4coredescent-a4desc-a4tourflyby-a4atmos-a4station-a4tourstd-a4orbitband-a4stationgate-pol2-1111-satparts1112-satparts1112b-satpaper1113-satchain1113-satloop1113-satname1113-satretire1113-satroll1113-satprereq1113-capkey1113-privperbody1116-ctlpart1119-satmint1128b-mcheck1128-slice1129-reval1129-ladderend1129-homemoonsci1209"></script>
+  <script src="missions.js?v=3-graph-noship-guard-l10na-h2a-padrename-worker5a-plr1115bodies-plr1115kinds-l10nb1115free-reval1129"></script>
+  <script src="core/mission-progress-cadence.js?v=1"></script>
+  <!-- TEMPORARY: precision-landing mission vanish debug. Remove once diagnosed. -->
+  <script src="debug/landpad-mission-watch.js?v=2"></script>
+  <!-- Mission step flight recorder (BUG-116): Ctrl+Shift+F9 exports mission-audit JSON -->
+  <script src="debug/mission-audit.js?v=2-devkeys"></script>
+  <!-- Iolanthe WebGL renderer must load before any scripts that sample its rim mask -->
+  <script src="render/iolanthe_proc_webgl.js"></script>
+  <script src="physics/iolanthe_hull_from_render.js"></script>
+  <script src="physics/iolanthe_rim_sampler.js"></script>
+  <!-- Iolanthe iframe loader (min) for 3D mesh-based oval boulder rendering -->
+  <!-- LEGACY DISABLED 2026-04-26:  -->
+  <!-- Iolanthe collider: baked silhouette that matches the rendered oval rim -->
+  <script>void 0===window.IOLANTHE_GLOBAL_SCALE&&(window.IOLANTHE_GLOBAL_SCALE=1),void 0===window.IOLANTHE_COLLIDER_SCALE&&(window.IOLANTHE_COLLIDER_SCALE=.998),void 0===window.IOLANTHE_COLLIDER_INSET&&(window.IOLANTHE_COLLIDER_INSET=.3);</script>
+  
+  <!-- Nacre iframe loader (min) must come before ui.js -->
+  <!-- LEGACY DISABLED 2026-04-26:  -->
+  <!-- Planet LOD system for tile-based high-resolution rendering -->
+  <script src="planet-lod.js?v=1-console-cleanup"></script>
+  <!-- Progressive LOD system (hierarchical, no frame drops) -->
+  <script src="planet-lod-progressive.js"></script>
+  <!-- Rook iframe loader (min) must come before ui.js -->
+  <!-- LEGACY DISABLED 2026-04-26:  -->
+  <!-- Kite iframe loader (min) for 3D mesh-based crater rendering -->
+  <!-- LEGACY DISABLED 2026-04-26: <script src="planets/kite/kite_iframe_min.js"></script> -->
+  <!-- Ares iframe loader (replaced by factory engine) -->
+  <!--  -->
+  <!-- Factory Engine (quadtree surface renderer) -->
+  <script src="factory/noise-library.glsl.js"></script>
+  <script src="factory/factory-unified-surface.js?v=v0624"></script>
+  <script src="factory/water-one-law.js?v=2026-09-09-preview-water-one-law"></script>
+  <script src="factory/terrain-relight.js?v=2026-10-06-relight"></script>
+  <script src="factory/ocean-looks.js?v=8-tinderhusk-hotgraze1116"></script>
+  <!-- Any-wall flag policy: before the engine, so registerBody can ask it (any-wall unfolded overlay). -->
+  <script src="physics/canonical-any-wall-policy.js?v=default-on1107"></script>
+  <script src="factory/quadtree-engine.js?v=2026-09-11-gl-upload-on-change-bodyshine-unified-lightkey-quantised-lod-classify-reuse-shared-gl-canvas-grow-only-render-rect-waterband-derivshade-telemcore-ctxrecover-v0624-scache-grasslightsv2-grassnightv2-medonchange-leaves-inertwrap-relight-zoomcuts-tierpolicy-plateaucull-plateauon-asyncon-wscut-tierreach-bakekeep-d3d3406-d3d9cb6-derivext-waterv2b-waterlook-waternoshow-varattach-lookcost-bestinpass-cullmemo-waterslots-oceanlook-slotson-lodmemo-laneA-basefold-m1-minors-atlasrevert1021-atlasready1025-awunfolded1102-astspin1104-limbprio1104-reliefbf1106-reusecull1107-shapec1107c-qdetail1108a-apronskin1108g-ground1108c-frontclear1108-sightline1109-skinsun1109-straightdeck1109-apronlevel1109-footprint1109-footdepth1109-lowdeck1109-fillcap1109-behind1109-flankapron1109-grasscut1110-landedmesh1110-inertfence1110-edgecov1111b-sharpen1112-settle1112f-settleprof1112-bandaxis1112-stampserial1112-waterband1112b-waterbandv2b1112-atlasmips1114-settlepin1117-leafband1117-cvhold1117-sharplow1117-carenaglow1115-tinderglow1116-tinderramp1116-tinderincand1116-tinderstyle1116-tindergraze1116-merge1118-bakeepoch1120-bestbase1122-plab1122-basefold1123-deadatlas1123-d3dlazy1124-stalecopy1128-edgeseal1209-edgesites1209-sealoff1210"></script>
+  <script src="factory/foundation-2d-surface-pass.js?v=2026-10-06-zoomcuts-asyncon"></script>
+  <script src="factory/factory-presenter.js?v=0.1.2-low3d-hard-cap"></script>
+  <script src="factory/wave-projection-constants.js"></script>
+  <script src="factory/factory-collider.js?v=2026-12-09-plateau-table-generation"></script>
+  <!-- GPU-local collider cache: persists runtime bakes per (config, GPU) so each
+       machine bakes once. Shipped JSON bakes can't match all GPUs (shader hash
+       divergence) - see factory/factory-collider-cache.js header. -->
+  <script src="factory/factory-collider-cache.js?v=2026-09-11-d3b-schema11"></script>
+  <script src="factory/factory-cloud-renderer.js?v=2026-09-16-shared-gl-canvas-grow-only-ctxrecover-zoomcuts-asyncon-allocoff"></script>
+  <script src="factory/factory-plume-renderer.js?v=2026-09-16-shared-gl-canvas-grow-only-ctxrecover-zoomcuts-asyncon"></script>
+  <script src="factory/factory-local-lights.js"></script>
+  <script src="rendering/local-lights-receiver.js?v=2026-09-11-lights-world-registry-dentclean"></script>
+  <script src="factory/factory-explosion-surface-effects.js?v=2026-09-11-lights-world-registry-plume-footprint-ground-live-bendfix-replaylight-replaylighthold-replaygrassbend-objlight-cloudsprites-plumeframe-thrustp3-cost-gascore-explo1022b-spinhoist1111-plumeout1123"></script>
+  <script src="factory/factory-atmosphere.js?v=6-rwclock1209"></script>
+  <!-- Body-scoped demo scatterers. Global v0.6 profile activation remains
+       disabled; only Qel'Nara and Kite opt into the bounded 3D runtime. -->
+  <script src="factory/factory-scatterer.js?v=9-scatterers-off-gate"></script>
+  <script src="factory/scatterers/scatterer-registry.js"></script>
+  <script src="factory/scatterers/rocks/wind-worn-rock.js"></script>
+  <script src="factory/scatterers/rocks/desert-pebble.js"></script>
+  <script src="factory/scatterers/vegetation/desert-scrub.js"></script>
+  <script src="factory/scatterers/geological/salt-deposit.js"></script>
+  <script src="factory/scatterers/geological/yardang.js"></script>
+  <script src="factory/scatterers/vegetation/qelnara-oak.js"></script>
+  <script src="factory/scatterers/vegetation/qelnara-padpine.js?v=treeB-crisp"></script>
+  <script src="factory/scatterers/vegetation/qelnara-cypress.js?v=treeB-crisp"></script>
+  <script src="factory/scatterers/vegetation/qelnara-elm.js"></script>
+  <script src="factory/scatterers/vegetation/qelnara-acacia.js"></script>
+  <script src="factory/scatterers/vegetation/qelnara-willow.js"></script>
+  <script src="factory/scatterers/vegetation/qelnara-shrub.js?v=treeB-crisp"></script>
+  <script src="factory/scatterers/rocks/tinderhusk-basalt.js"></script>
+  <script src="factory/scatterers/rocks/tinderhusk-obsidian.js"></script>
+  <script src="factory/scatterers/rocks/tinderhusk-ash-cone.js"></script>
+  <script src="factory/scatterers/geological/tinderhusk-lava-crack.js"></script>
+  <script src="factory/scatterers/rocks/mouraxis-xeno-boulder.js"></script>
+  <script src="factory/scatterers/vegetation/mouraxis-alien-fern.js"></script>
+  <script src="factory/scatterers/vegetation/mouraxis-tendril-pod.js"></script>
+  <script src="factory/scatterers/vegetation/mouraxis-spore-stalk.js"></script>
+  <script src="factory/scatterers/geological/mouraxis-sulfur-vent.js"></script>
+  <script src="factory/scatterers/rocks/heliophon-scorched-rock.js"></script>
+  <script src="factory/scatterers/rocks/heliophon-glass-spire.js"></script>
+  <script src="factory/scatterers/geological/heliophon-heat-crack.js"></script>
+  <script src="factory/scatterers/rocks/ice-boulder.js"></script>
+  <script src="factory/scatterers/rocks/ice-spire.js"></script>
+  <script src="factory/scatterers/geological/frost-crust.js"></script>
+  <script src="factory/scatterers/vegetation/snow-tuft.js"></script>
+  <script src="factory/scatterers/rocks/snow-mound.js"></script>
+  <script src="factory/scatterers/vegetation/qelnara-kelp.js"></script>
+  <script src="factory/scatterers/rocks/qelnara-reef-head.js"></script>
+  <script src="factory/scatterers/vegetation/qelnara-sea-grass-bed.js"></script>
+  <script src="factory/scatterers/geological/qelnara-plankton-shoal.js"></script>
+  <script src="factory/scatterers/vegetation/qelnara-grass.js?v=12-full-depth-protected-exhaust-cullfix"></script>
+  <script src="factory/scatterers/vegetation/qelnara-grass-clumps.js"></script>
+  <!-- Multi-body grass expansion (2026-08-20). Loading a species only
+       REGISTERS it; nothing grows until rendering/grass-field-wiring.js grafts
+       it onto a body behind the opt-in flag, which is why these tags must stay
+       above that file.
+       grass-field-base.js is the GENERIC species: a body switches grass on by
+       naming it with a handful of field3d override keys, instead of getting a
+       species file of its own. -->
+  <script src="factory/scatterers/vegetation/grass-field-base.js"></script>
+  <script src="factory/scatterers/vegetation/keel-grass.js"></script>
+  <script src="factory/scatterers/rocks/kite-teal-boulder.js"></script>
+  <script src="factory/scatterers/rocks/kite-regolith-pebble.js"></script>
+  <script src="factory/scatterers/geological/kite-impact-shard.js"></script>
+  <script src="factory/scatterers/rocks/prickle-spine-rock.js"></script>
+  <script src="factory/scatterers/rocks/prickle-purple-crystal.js"></script>
+  <script src="factory/scatterers/geological/prickle-glow-vein.js"></script>
+  <script src="factory/scatterers/rocks/amber-copper-chunk.js"></script>
+  <script src="factory/scatterers/rocks/amber-brass-shard.js"></script>
+  <script src="factory/scatterers/geological/amber-oxide-crust.js"></script>
+  <!-- Breu (Bojador cohort) species not loaded at boot (Nov 10 2026): only
+       Breu, Fuligem and Rumo C use them and none is in the catalog. To
+       re-enable, restore here, in this order:
+       <script src="factory/scatterers/rocks/breu-carbon-clast.js"></script>
+       <script src="factory/scatterers/rocks/breu-carbide-breccia.js"></script>
+       <script src="factory/scatterers/geological/breu-metal-spall.js"></script> -->
+  <script src="factory/scatterers/rocks/coal-chunk.js"></script>
+  <script src="factory/scatterers/geological/coal-soot-mound.js"></script>
+  <script src="factory/scatterers/geological/coal-ember-crack.js"></script>
+  <script src="factory/scatterers/rocks/gleam-chalk-rock.js"></script>
+  <script src="factory/scatterers/rocks/gleam-quartz-facet.js"></script>
+  <script src="factory/scatterers/geological/gleam-dust-crust.js"></script>
+  <script src="factory/scatterers/rocks/nacre-pearl-stone.js"></script>
+  <script src="factory/scatterers/rocks/nacre-shell-facet.js"></script>
+  <script src="factory/scatterers/geological/nacre-shell-shard.js"></script>
+  <script src="factory/scatterers/rocks/scorch-cinder.js"></script>
+  <script src="factory/scatterers/rocks/scorch-ash-pebble.js"></script>
+  <script src="factory/scatterers/geological/scorch-glow-vent.js"></script>
+  <script src="factory/scatterers/rocks/rook-boulder.js"></script>
+  <script src="factory/scatterers/rocks/vesper-dusk-stone.js"></script>
+  <script src="factory/scatterers/vegetation/vesper-silk-tuft.js"></script>
+  <script src="factory/scatterers/geological/vesper-silk-drape.js"></script>
+  <script src="factory/scatterers/rocks/iolanthe-metallic-chunk.js"></script>
+  <script src="factory/scatterers/rocks/iolanthe-ice-facet.js"></script>
+  <script src="factory/scatterers/geological/iolanthe-rubble-patch.js"></script>
+  <script src="factory/scatterers/rocks/tholara-plum-boulder.js"></script>
+  <script src="factory/scatterers/rocks/tholara-ghost-butte.js"></script>
+  <script src="factory/scatterers/geological/tholara-ash-crust.js"></script>
+  <script src="factory/factory-horizon-relief.js"></script>
+  <script src="factory/factory-mountains.js"></script>
+  <script src="factory/factory-rings-gl.js?v=0.1.2-2026-09-16-shared-gl-canvas-grow-only-ctxrecover-zoomcuts-asyncon"></script>
+  <script src="factory/factory-rings.js?v=0.1.7-ringexport1107-ringhint1107-churnfix1130"></script>
+  <script src="core/graphics-gpu-profiles.js?v=1-fleet-profile-table-appletier"></script>
+  <script src="core/render-viewport.js?v=1-fixres-retinacap-exactbacking-retinaon-plr1115menu"></script>
+  <script src="core/graphics-tier.js?v=9-low3d-reduced-tier-verdictretry-safeboot-nod3d-lowfirst-safereset-betarows-v0624-fixres-no2d-lowrealtime-d3dreset-waterlook-waterflipoff-waterflipon-mediumlook-aeroaon-l10n1026-dentpressed1104-plr1115menu"></script>
+  <script src="core/particle-quality.js?v=2-low3d-reduced-tier"></script>
+  <script src="factory/factory-profiles.js?v=41-coverage-floor-lod-140-waterband-lowtrio1114-sharprest1117-stilldeb1117b-bandbudget1117-leafband1117-medage1116c-sharpmerge1117-stillpx1117-sharplow1117-zerowait1120"></script>
+  <script src="factory/factory-material-policy.js?v=2026-10-06-tierpolicy-tierflip"></script>
+  <script src="factory/factory-shadow-projection.js?v=2026-12-09-plateau-table-generation"></script>
+  <script src="factory/factory-shadow-receiver.js?v=2026-09-11-c0"></script>
+  <!-- Sub-rect compositing math. Must load before every consumer of a
+       cross-context canvas copy (terrain reflection, factory body renderer,
+       the 3D layer compositor); each one falls back to its full-canvas path
+       when window.ScreenRectComposite is absent, so ordering is a performance
+       requirement, not a correctness one. -->
+  <script src="rendering/screen-rect-composite.js?v=1-vulkan-subrect"></script>
+  <script src="factory/factory-reflection-projection.js?v=2026-09-11-c0-replaycam-replaycasters-shellprewarm-glonly"></script>
+  <script src="factory/factory-terrain-reflection.js?v=2026-09-11-c0-watercrop-shellprewarm-glonly-srcstamp-zoomcuts-asyncon"></script>
+  <script src="factory/factory-vesper-veil.js"></script>
+  <script src="factory/factory-body-renderer.js?v=2026-09-17-shadow-rest-key-fix-ckpt0917-derivshade-telemcore-ctxrecover-watercrop-replaycloudclock-perfpass1-shellprewarm-padfloor-spinkey-glonly-contentcoalesce-vegdecouple-vegon-mppads-medonchange-maxage-watercap-leaves-onchangeon-maxage2000-watercap15on-leaves1000on-lightmin-lightmin200on-lowcaps-zoomcuts-tierpolicy-asyncon-lowcapson-wscut-ws4-lowcapsoptin-ws56fix1-waterv2b-waterlook-varattach-wsflip-laneA-perfbatch-perfbatch2-atlasrevert1021-atlasready1025-awunfolded1102-worker3d-apronskin1107-faceclear1109-worker3h-landedmesh1110-lowclouds1112-lowtrio1114-medage1116c-wsave1117-refreshhold1111-edgekey1111-zoomage1112-resolvekey1112-settle1112f-nohold1112-fadeout1112-holdzoom1112-resttake1112b-waterbandon1112-sharprest1117-stilldeb1117b-bandbudget1117-leafband1117-frtag1117-sharpmerge1117-stillpx1117-sharplow1117-fold1118-bug223-zerowait1120-sharpatonce1120-bestdefault-lighthold1120-wheelgap1120-wheelslack1120-onefr1120-lone1120-bestbase1122-plab1122-basesize1123-exact1123-motionstride1123-exactstats1123-poselog1123-errbound1123-d3dlazy1124-outlinecut1208-stalecopy1128-earlyjob1209-edgesites1209-sealoff1210"></script>
+  <!-- Menu-idle shader prewarm (Phase A): starts Qel'Nara's terrain link from
+       MenuController.init through a private, bridge-free engine so the 17-20 s
+       driver compile overlaps menu dwell time. Must load after quadtree-engine.js
+       (QuadtreeEngine.create) and before main.js drives the menu controller.
+       Kill switch: window.__FACTORY_MENU_PREWARM = false. -->
+  <script src="factory/factory-menu-prewarm.js?v=1-menu-idle-shader-prewarm-zoomcuts-asyncon-allocoff"></script>
+  <script src="factory/factory-body-fallback.js"></script>
+  <!-- Runtime loader for pre-baked body data (collider + fallback polygons).
+       Must load AFTER factory-collider.js, factory-body-fallback.js, and the
+       ColliderRegistry, and BEFORE the body terrain files so it's ready when
+       preloadAll() is called from boot. -->
+  <script src="factory/factory-bake-loader.js?v=2026-09-11-d3b-mppads--qelrev3-wscut-qelrev4-v3rebake-cbias1105-inset1109-signedinset1114-awcontact1115"></script>
+  <!-- Front door for "build this body's REAL surface now", so save-load can get
+       factory terrain without waiting for the body to be rendered (BUG-125).
+       After the bake loader (it calls loadOne/registerCollider) and before the
+       body renderers (they publish their collider recipe into it). -->
+  <script src="factory/factory-collider-ensure.js?v=1-bug125-readymemo1120-readymemoon1120"></script>
+  <!-- Hi-fi local contact field (SCF Stage 1): builds a per-rocket terrain-only
+       contact contour/SDF from a captured terrain frame. -->
+  <script src="factory/factory-local-contact-field.js"></script>
+  <!-- Canonical body sidecars (tools/publish_body.mjs, generated): the terrain
+       overlay QuadtreeEngine.BodyRegistry.register applies to every canonical
+       body, its publication declaration, the catalog records and the published
+       roster. BEFORE the terrain files; the ?v= key is the content hash and the
+       driver rewrites it with the file. -->
+  <script src="factory/generated/canonical-bodies.generated.js?v=6257d4619502"></script>
+  <script src="factory/generated/any-wall-bodies.generated.js?v=aw1103asterion-tilereg1110-horn1115-inset070"></script>
+  <script src="factory/material-family-detail.js"></script>
+  <script src="factory/close-detail-layer.js?v=1108a-ground1108a"></script>
+  
+  <script src="factory/pa-body.js?v=2026-09-11-d3b"></script>
+  <script src="factory/bodies/kite-terrain.js?v=1-laneA"></script>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <script src="factory/bodies/qelnara-terrain.js?v=4-qn-underwater-treeB-replaceall-mppads--qelrev4-ap34-laneA"></script>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <!-- Bojador cohort not loaded at boot (Nov 10 2026, Andre: the Bojador system
+       is not going to Early Access). Its bodies have no entity in
+       entities/celestial-data.js, so a registration here only logged
+       "[BodyRegistry] Could not find entity for Prumo". Every cohort file, asset,
+       tool and battery stays in the repo; factory/preview.html still loads them.
+       To re-enable a cohort body once it is placed in the catalog, restore its
+       tags (Prumo: here, after tholara-terrain.js and before material-bakes.js,
+       ;
+       Breu: its three species tags at the Breu note above; Prumo's renderer
+       bridge at the note after tholara-factory.js), remove the slug from
+       RELEASE_EXCLUDED_BODY_SLUGS in tools/build-desktop-release.mjs, and flip
+       the index.html checks in tests/prumo_factory_contract_battery.js,
+       tests/breu_factory_contract_battery.js and the script list in
+       tests/__world_sync_production_inventory.json. -->
+  <script src="assets/planets/material-bakes.js?v=36-geology-response"></script>
+  <script src="factory/perf-diagnostic.js"></script>
+  <!-- Tack iframe loader (commented out - placeholder moon) -->
+  <!--  -->
+  <!-- Qel'Nara legacy iframe loader kept only for explicit debug/collider tooling -->
+  <!-- LEGACY DISABLED 2026-04-26: <script src="planets/qelnara/qelnara_iframe_min.js"></script> -->
+  <!-- Qel'Nara collider: baked silhouette that matches the rendered rim -->
+  <script src="planets/qelnara/qelnara_collider_min.js"></script>
+  <!-- Qel'Nara debug: wireframe overlay & collider test battery (toggle: toggleQelNaraDebug()) -->
+  <script src="planets/qelnara/qelnara_debug.js"></script>
+  <!-- Kite collider: baked silhouette that matches the rendered rim -->
+  <script>void 0===window.KITE_GLOBAL_SCALE&&(window.KITE_GLOBAL_SCALE=1),void 0===window.KITE_COLLIDER_SCALE&&(window.KITE_COLLIDER_SCALE=.996),void 0===window.KITE_COLLIDER_INSET&&(window.KITE_COLLIDER_INSET=.6);</script>
+  <script src="planets/kite/kite_collider_min.js"></script>
+  <!-- Gleam iframe loader (min) for 3D mesh-based faceted mirror rendering -->
+  <!-- LEGACY DISABLED 2026-04-26:  -->
+  <!-- Gleam collider: baked silhouette that matches the rendered rim -->
+  <script>void 0===window.GLEAM_GLOBAL_SCALE&&(window.GLEAM_GLOBAL_SCALE=1),void 0===window.GLEAM_COLLIDER_SCALE&&(window.GLEAM_COLLIDER_SCALE=.996),void 0===window.GLEAM_COLLIDER_INSET&&(window.GLEAM_COLLIDER_INSET=.6);</script>
+  
+  <!-- Amber iframe loader (min) for 3D mesh-based continental basin rendering -->
+  <!-- LEGACY DISABLED 2026-04-26:  -->
+  <!-- Amber collider: baked silhouette that matches the rendered rim -->
+  <script>void 0===window.AMBER_GLOBAL_SCALE&&(window.AMBER_GLOBAL_SCALE=1),void 0===window.AMBER_COLLIDER_SCALE&&(window.AMBER_COLLIDER_SCALE=.998),void 0===window.AMBER_COLLIDER_INSET&&(window.AMBER_COLLIDER_INSET=.2);</script>
+  
+  <!-- Mouraxis iframe loader (min) for 3D mesh-based earth-like terrain rendering -->
+  <!-- LEGACY DISABLED 2026-04-26:  -->
+  <!-- Mouraxis collider: baked silhouette that matches the rendered rim -->
+  <script>void 0===window.MOURAXIS_GLOBAL_SCALE&&(window.MOURAXIS_GLOBAL_SCALE=1),void 0===window.MOURAXIS_COLLIDER_SCALE&&(window.MOURAXIS_COLLIDER_SCALE=.998),void 0===window.MOURAXIS_COLLIDER_INSET&&(window.MOURAXIS_COLLIDER_INSET=.2),window.DEBUG_MOURAXIS_NO_OVERLAY=!1,window.SKIP_REFLECTIONS=!0;</script>
+  
+  <!-- Liquid system debug utilities -->
+  <script src="debug/debug_liquid_system.js"></script>
+  <!-- Particle collision performance profiler -->
+  <script src="debug/debug_particle_perf.js"></script>
+  <!-- Shared liquid impact helpers -->
+  <script src="core/liquid-system.js?v=2026-09-11-c0-replaywater-replaysplash-replayplumeripple-mpreplay"></script>
+  <!-- Prickle iframe loader (min) for 3D mesh-based crumpled terrain rendering -->
+  <!-- LEGACY DISABLED 2026-04-26:  -->
+  <!-- Prickle collider: baked silhouette that matches the rendered rim -->
+  <script>void 0===window.PRICKLE_GLOBAL_SCALE&&(window.PRICKLE_GLOBAL_SCALE=1),void 0===window.PRICKLE_COLLIDER_SCALE&&(window.PRICKLE_COLLIDER_SCALE=.996),void 0===window.PRICKLE_COLLIDER_INSET&&(window.PRICKLE_COLLIDER_INSET=.6);</script>
+  
+  <!-- Midge iframe loader (min) for 3D mesh-based snowball terrain rendering -->
+  <!-- LEGACY DISABLED 2026-04-26:  -->
+  <!-- Midge collider: baked silhouette that matches the rendered rim -->
+  <script>void 0===window.MIDGE_GLOBAL_SCALE&&(window.MIDGE_GLOBAL_SCALE=1),void 0===window.MIDGE_COLLIDER_SCALE&&(window.MIDGE_COLLIDER_SCALE=.996),void 0===window.MIDGE_COLLIDER_INSET&&(window.MIDGE_COLLIDER_INSET=.4);</script>
+  
+  <!-- Tinderhusk iframe loader (min) for 3D mesh-based volcanic terrain rendering -->
+  <!-- LEGACY DISABLED 2026-04-26:  -->
+  <!-- Tinderhusk collider remains runtime/contact-driven; silhouette JSON is not authoritative gameplay contact. -->
+  <script>void 0===window.TINDERHUSK_GLOBAL_SCALE&&(window.TINDERHUSK_GLOBAL_SCALE=1),void 0===window.TINDERHUSK_COLLIDER_SCALE&&(window.TINDERHUSK_COLLIDER_SCALE=.997),void 0===window.TINDERHUSK_COLLIDER_INSET&&(window.TINDERHUSK_COLLIDER_INSET=.3),void 0===window.TINDERHUSK_COLLIDER_PHASE_DEG&&(window.TINDERHUSK_COLLIDER_PHASE_DEG=0),void 0===window.TINDERHUSK_SCALE_COMPENSATION&&(window.TINDERHUSK_SCALE_COMPENSATION=1);</script>
+  
+  <!-- Vesper legacy iframe loader retained only for the silk veil path -->
+  
+  <!-- Vesper factory collider tuning globals -->
+  <script>void 0===window.VESPER_GLOBAL_SCALE&&(window.VESPER_GLOBAL_SCALE=1),void 0===window.VESPER_COLLIDER_SCALE&&(window.VESPER_COLLIDER_SCALE=.998),void 0===window.VESPER_COLLIDER_INSET&&(window.VESPER_COLLIDER_INSET=.3);</script>
+  <!-- Vesper collider debug tools (for console debugging) -->
+  <script src="debug/debug_vesper_collider.js"></script>
+  <!-- General collider wireframe overlay: window.DEBUG_COLLIDER_WIREFRAME = true -->
+  <script src="debug/debug-collider-wireframe.js?v=5-anywall-tiles"></script>
+  <!-- Vesper Debug Console Commands -->
+  <script>!function(){function e(){const e=document.querySelectorAll("iframe");for(let n=0;n<e.length;n++){const s=e[n];try{if(s.src&&s.src.includes("Vesper.html"))return s.contentWindow}catch(e){}}return null}window.__vesperDebugScale=null,window.__vesperDebugCanvasMult=null,window.setVesperScale=function(n){const s=parseFloat(n);if(isNaN(s)||s<.2||s>1.5)return void console.error("[Vesper] Invalid scale. Use values between 0.2 and 1.5");window.__vesperDebugScale=s;const t=e();if(!t||!t.VesperAPI)return console.log("[Vesper] Override stored. Will apply when iframe loads."),s;{const e=t.VesperAPI;if(e.setSceneScale){e.setSceneScale(s),console.log("[Vesper] Scene scale set to:",s,"- fly away and back to see changes");const n=document.getElementById("vesper-scene-scale"),t=document.getElementById("vesper-scene-value");return n&&(n.value=s),t&&(t.textContent=s.toFixed(2)),s}console.warn("[Vesper] setSceneScale not available.")}},window.setVesperCanvasMultiplier=function(n){const s=parseFloat(n);if(isNaN(s)||s<1||s>4)return void console.error("[Vesper] Invalid multiplier. Use values between 1.0 and 4.0");window.__vesperDebugCanvasMult=s;const t=e();if(t){t.__canvasMultiplier=s,console.log("[Vesper] Canvas multiplier set to:",s),console.log("[Vesper] Fly away from Vesper and back to apply changes");const e=document.getElementById("vesper-canvas-mult"),n=document.getElementById("vesper-canvas-value");return e&&(e.value=s),n&&(n.textContent=s.toFixed(2)),s}return console.log("[Vesper] Override stored ("+s+"). Will apply when iframe loads."),s},window.getVesperSettings=function(){const n=e();if(n&&n.VesperAPI){n.VesperAPI;const e=n.__canvasMultiplier;return console.log("[Vesper] Current settings:",{sceneScale:n.__sceneScale||.85,canvasMultiplier:e||1.45,debugOverrides:{scale:window.__vesperDebugScale,canvasMult:window.__vesperDebugCanvasMult}}),{sceneScale:n.__sceneScale||.85,canvasMultiplier:e||1.45}}console.warn("[Vesper] IFrame not loaded yet.")},console.log("[Vesper Debug] Console commands available:"),console.log("  setVesperScale(0.2-1.5) - Adjust Vesper render size"),console.log("  setVesperCanvasMultiplier(1.0-4.0) - Adjust canvas size"),console.log("  getVesperSettings() - Show current values"),console.log("  NOTE: Fly away from Vesper and back to see changes!");const n=document.getElementById("vesper-scene-scale"),s=document.getElementById("vesper-canvas-mult");n&&n.addEventListener("input",function(e){window.setVesperScale(parseFloat(e.target.value))}),s&&s.addEventListener("input",function(e){window.setVesperCanvasMultiplier(parseFloat(e.target.value))})}();</script>
+  <!-- Glacielle iframe loader (min) provides the polygonal plains render -->
+  <!-- LEGACY DISABLED 2026-04-26:  -->
+  <!-- Frost iframe loader (min) provides the tidal scarp WebGL render from Frost.html -->
+  <!-- LEGACY DISABLED 2026-04-26:  -->
+  <!-- Frost collider: manual loader + runtime silhouette sampler -->
+  
+  
+  <!-- Disable early iframe warm-up by default to avoid background rAF on start menu -->
+  <script>void 0===window.ENABLE_EARLY_IFRAME_INIT&&(window.ENABLE_EARLY_IFRAME_INIT=!1);</script>
+  <!-- Frost early-init iframe warm-up removed (legacy iframe loaders deleted) -->
+  <!-- Frost globals: keep render and collider perfectly aligned -->
+  <!-- BUG-040 FIX: FROST_GLOBAL_SCALE was 1.9, making render ~2x too big vs body.r -->
+  <!-- The WebGL moon fills VIEWPORT_SCALE (~92.3%) of canvas, so to match body.r: -->
+  <!-- visual_edge = body.r * FROST_GLOBAL_SCALE * VIEWPORT_SCALE = body.r -->
+  <!-- Therefore: FROST_GLOBAL_SCALE = 1 / VIEWPORT_SCALE = 1 / 0.923 ≈ 1.083 -->
+  <script>void 0===window.FROST_GLOBAL_SCALE&&(window.FROST_GLOBAL_SCALE=1.083),void 0===window.FROST_COLLIDER_SCALE&&(window.FROST_COLLIDER_SCALE=1),void 0===window.FROST_ENABLE_CLIP&&(window.FROST_ENABLE_CLIP=!0),void 0===window.FROST_CLIP_EPS&&(window.FROST_CLIP_EPS=.6);</script>
+  <!-- Rook globals: keep render and collider in sync -->
+  <script>window.ROOK_GLOBAL_SCALE=1.375,window.ROOK_COLLIDER_SCALE=1,void 0===window.ROOK_EXHAUST_SCALE&&(window.ROOK_EXHAUST_SCALE=1),void 0===window.ROOK_EXHAUST_INSET&&(window.ROOK_EXHAUST_INSET=1);</script>
+  <script src="buildings/aws_buildings.js"></script>
+  <script src="buildings/collection_center_building.js"></script>
+  <script src="buildings/city_building_catalog.js?v=2026-09-07-aero-catalog"></script>
+  <script src="core/canonical-foundation-world-runtime.js?v=2026-09-11-tracking-owner-per-body-worldsync-wscut-ws4-padrename-wsflip-sbrk1111e"></script>
+  <script src="buildings/recruitment-center.js"></script>
+  <script src="buildings/airport.js?v=2026-10-01-mppads"></script>
+  <script src="buildings/building_colliders.js"></script>
+  <!-- WebGL Background System (Starfield Revamp) -->
+  <!-- NOTE: StarField.js removed - stars are now procedural in BackgroundRenderer fragment shader -->
+  <script src="rendering/background/DustMotes.js"></script>
+  <script src="rendering/background/GodRays.js"></script>
+  <script src="rendering/background/DynamicEvents.js?v=1-console-cleanup"></script>
+  <script src="rendering/background/MinimalStarfield.js?v=4-overlay-stars"></script>
+  <script src="rendering/background/BackgroundRenderer.js?v=29-console-cleanup-d3dasynclink"></script>
+  <script src="rendering/background/ConstellationOverlayRenderer.js?v=4-menu-shared-overlay-ingame-rarity"></script>
+  <!-- UI utilities (extracted from ui.js - Phase 4 Part C Step 17) -->
+  <script src="rendering/ui-utilities.js?v=2026-09-11-bodyshine-unified-uidomscale-hudtext1209"></script>
+  <!-- UI effects - particles (extracted from ui.js - Phase 4 Part C Step 18) -->
+  <script src="rendering/ui-effects.js?v=2026-11-19-particle-glow-once"></script>
+  <!-- UI shadows (extracted from ui.js - Phase 4 Part C Step 19) -->
+  <script src="rendering/ui-shadows.js"></script>
+  <!-- UI infrastructure - stations, platforms, buildings (extracted from ui.js - Phase 4 Part C Step 20) -->
+  <script src="rendering/ui-infrastructure.js?v=2026-09-10-orbit-flush-noneonload-worldui-mppads--mptower-ws56fix1-padrename-wsflip-playerwire-gridplateau-pol2-1111-l10nb1115i9-riseclip1207-rwclock1209"></script>
+  <!-- Trees v3 -->
+  <script src="rendering/trees/archetypes.js"></script>
+  <script src="rendering/trees/branches.js"></script>
+  <script src="rendering/trees/rendering.js"></script>
+  <script src="rendering/trees/foliage.js?v=rwclock1209"></script>
+  <script src="rendering/trees.js?v=1-console-cleanup"></script>
+  <script src="rendering/ground-foliage.js"></script>
+  <script src="rendering/fairing-low-renderer.js?v=3-exact-shadow-capture-fairphys1023-fairparts1025-fairwall1025-fairparity1025-fairface1031"></script>
+  <!-- CPU mirror of the factory water-pass wave displacement: floating sprites ride the GL waves (render-only) -->
+  <script src="rendering/liquid-wave-mirror.js"></script>
+  <!-- UI objects - ships, rockets, boosters, fairings (extracted from ui.js - Phase 4 Part C Step 21) -->
+  <script src="rendering/ui-objects.js?v=2026-09-25-replaywaterfx-explo1021u-fairphys1023-fairreplay1023-shardshade1025-fairwall1025-shards3d1026-fairunify1025-nolegacyharpoon1128-noparts1208"></script>
+  <!-- Telescope satellite renderer (custom visuals for tracking sats) -->
+  <script src="rendering/telescope-sat-renderer.js?v=2026-09-29-satcoherence-conemouth"></script>
+  <!-- Shared atmosphere geometry for drag, heating, prediction, and diagnostics -->
+  <script src="physics/atmosphere-profile.js"></script>
+  <!-- UI HUD - toasts, minimap, mission tracker, income tracker, crash analysis (extracted from ui.js - Phase 4 Part C Step 22) -->
+  <!-- Replay editor DOM surfaces. Read by rendering/ui-hud.js
+       drawReplayTransportStrip every playback frame; inert on 'today'. -->
+  <script src="rendering/replay-editor-ui.js?v=2026-09-10-replay-editor-bar-3-wipnote-replaystripfit-replaysimpace-replaytakeretire-replaysimrail-replaybarframe-replaypaperdialog-replaydialoghints-replayrangetoggle-replaybarfit-replaylib1126-trimplayhead1207-speedone1209b-keyqol1209-keyspeedrestore1209-keyqol1209-keyspeedrestore1209-speedold1209-tlzoom1209-tlzoom1209b"></script>
+  <script src="rendering/altitude-band.js?v=2026-12-07-flyby58"></script>
+  <script src="rendering/ui-hud.js?v=2026-09-11-d6b-icons-r3-b-returngate-padgrey-toastfix-noterral-l10nwire-v0624-recoverchip3-replayoverlay-replaytrimexport-replaysimpace-replayexportfit-replaysimrail-replayframes-replayhintdim-replaybarframe-replaypaperdialog-replayrangetoggle-ignitionprompt-waterchip-padlive-clockhook-zoomnudge-nudgefirst-chipsstart-missionnudge-hysteresis-chipnudges-screengate-nudgelook-rjscuts-liftoffw-padrename-liftoffw2-liftoffw3-nudgecrank-playerwire-minimapmp-activerow-l10n1026-ngcr1029-income1106-apsisfit1111-rdv1111-apburn1111-mmclass1112-stagegrey-race4e-satpaper1113-satname1113-satretire1113-plr1115pedia-l10nb1115free-l10nb1115i9-l10nb1115i11-l10nb1115ret-nocraftdot1116-enterchat1116-staleliquid1116-obsview1117-zoomfit1118-mmbasin1118b-mmdblswitch1120-mmbase1119-mmbaseon1120-recoverpad1120-replaylib1126-mpwarp1126p2-mpwarp1126p3-mpcompound1128-dbg1129-coastwarp1201-delivered-1201d-chip55-warpreached1207-coast2050-recgate1207-twfit1209-hudspace1209-hudspace1209c-hudspace1209t-hudtext1209-keyqol1209"></script>
+  <!-- Training boundaries - safe zone mask and collision for training mode (Phase 3) -->
+  <script src="rendering/training-boundaries.js"></script>
+  <!-- UI trajectory - predicted orbit path visualization (extracted from ui.js - Phase 4 Part C Step 23) -->
+  <script src="rendering/ui-trajectory.js?v=2026-09-11-c0-tidetraj-worldui-trajsharp-space-trajprimary-trajdraw-trajphys-zoomcuts-asyncon-anywall1-rsstate1110-keptpath1111-rcsprox1111-lawson1111-rdvhud1111-satname1113-tgtsurf1120-decim1123-orbitsenior1207-trajtable1208-obstraj1209"></script>
+  <!-- Ap and Pe of the own predicted path: fit, primary at the apsis time, degenerate orbits hidden (Nov 11 2026, docs/analysis/2026-11-11-prediction-stability.md). Presentation only. -->
+  <script src="rendering/trajectory-apsides.js?v=2026-11-11-apsisfit1111-kept1111"></script>
+  <!-- The own craft's coasting path, solved once at the simulation's step and kept (Nov 11 2026, same study). Presentation only. -->
+  <script src="rendering/trajectory-kept-path.js?v=2026-11-19-liveexactB-off-orbitsenior1207-trajtable1208"></script>
+  <script src="rendering/rendezvous-guidance-hud.js?v=rdvhud1111-apburn1111-rdv1118-rdvfast1118-floorstop1119-slowgate1119-ventaxis1119-nosafe1120-demofeat1204-tagsteady1209b"></script>
+  <!-- Aero debug overlay - visual drag/lift/exposure indicators (toggle: DEBUG_AERO_VISUAL = true) -->
+  <script src="rendering/aero-debug.js"></script>
+  <!-- Eclipse geometry - proper umbra/penumbra cone calculations (Eclipse System Rewrite Phase 1) -->
+  <script src="rendering/eclipse-geometry.js?v=2026-09-11-bodyshine-unified"></script>
+  <!-- Eclipse renderer - canvas eclipse shadow rendering (Eclipse System Rewrite Phase 3) -->
+  <script src="rendering/eclipse-renderer.js?v=2026-10-22-worker3n"></script>
+  <script src="rendering/eclipse-shadow-glsl.js?v=1-eclipse"></script>
+  <!-- Halo GL scaffold (disabled by default; use window.HALO_RENDER_MODE='gl' to test) -->
+  <script src="rendering/halo-renderer-gl.js?v=2026-11-12-halo-precision"></script>
+  <!-- UI celestial - shared celestial body rendering infrastructure (Phase 5 Step 1) -->
+  <script src="rendering/ui-celestial.js?v=2026-09-11-alloc-churn-collide-wake-2-bodyshine-unified-wake-rest-skip-perfbatch-halotone1022-replaydestr1110"></script>
+  <!-- Celestial body renderers (Phase 5 Step 7) -->
+  <script src="rendering/planets/glacielle.js?v=rwclock1209"></script>
+  <script src="rendering/planets/tinderhusk.js"></script>
+  <script src="rendering/planets/atmosphere-effects.js?v=2026-09-25-replaycam-rwclock1209"></script>
+  <script src="rendering/planets/legacy-surfaces.js"></script>
+  <!-- Menu renderer (start menu scenes, camera, solar system view) -->
+  <script src="ui/arrow-row.js?v=2026-10-02-arrowrows-rowpitch"></script>
+  <script src="rendering/menu-renderer.js?v=2026-09-11-d5-verdictretry-minbuild-nod3d-noterral-betarows-langfirst-fixres-pausewishlist-langcard-darksweep-audioctl-padoff-mplobby-enfirst-arrowrows-fsonly-saveexchange-padrename-prewarn-steamnet-hostnewgame-savebadge-exitcard-storepromos-ngmode-nextcol-ngsv1029-saves1102b-saves1102c-dentpressed1104-p62oldsave1111-pol2-1111-race4a-race4b-sbrkm1111-racelook1114-plr1115menu-l10nb1115free-l10nb1115i9-l10nb1115ret-noroad1116-delay1117-notesexempt1118-nodebris1119-shraponly1120-loadfail1208"></script>
+  <!-- Loading screen (warm-up hold detail, drawn by renderWarmupOverlay) -->
+  <script src="rendering/loading-screen.js?v=2026-09-11-c0-d3dnote-skiawarm"></script>
+  <script src="rendering/hud-text-prewarm.js?v=hudtext1209-locale1209-budget1209"></script>
+  <!-- Phase 5c: Body renderer registry and individual body renderers -->
+  <script src="rendering/body-renderers.js?v=2026-09-11-d3b"></script>
+  <!-- Moon renderers -->
+  <script src="rendering/bodies/kite-factory.js?v=laneA"></script>
+  <script src="rendering/bodies/prickle-factory.js?v=laneA"></script>
+  <script src="rendering/bodies/gleam-factory.js"></script>
+  <script src="rendering/bodies/midge-factory.js?v=2-first-frame-bootstrap-demoguard"></script>
+  <script src="rendering/bodies/amber-factory.js?v=demoguard"></script>
+  <script src="rendering/bodies/coal-factory.js?v=demoguard"></script>
+  <script src="rendering/bodies/vesper-factory.js?v=demoguard"></script>
+  <script src="rendering/bodies/rook-factory.js"></script>
+  <script src="rendering/bodies/nacre-factory.js"></script>
+  <script src="rendering/bodies/scorch-factory.js"></script>
+  <script src="rendering/bodies/frost-factory.js"></script>
+  <script src="rendering/bodies/iolanthe-factory.js?v=demoguard"></script>
+  <!-- Planet renderers -->
+  <script src="rendering/bodies/qelnara-factory.js?v=4-collider-lifecycle-laneA"></script>
+  <script src="rendering/bodies/glacielle-factory.js?v=demoguard"></script>
+  <script src="rendering/bodies/mouraxis-factory.js?v=1"></script>
+  <script src="rendering/bodies/tinderhusk-factory.js?v=2-json-collider-contract-demoguard-laneA"></script>
+  <script src="rendering/bodies/ares.js?v=demoguard"></script>
+  <script src="rendering/bodies/heliophon-factory.js?v=demoguard"></script>
+  <script src="rendering/bodies/noctyron-factory.js"></script>
+  <script src="rendering/bodies/kragos-factory.js"></script>
+  <script src="rendering/bodies/spindle-factory.js"></script>
+  <script src="rendering/bodies/tack-factory.js"></script>
+  <script src="rendering/bodies/fife-factory.js"></script>
+  <script src="rendering/bodies/azuralis-factory.js"></script>
+  <script src="rendering/bodies/bloom-factory.js"></script>
+  <script src="rendering/bodies/keel-factory.js"></script>
+  <script src="rendering/bodies/skein-factory.js"></script>
+  <script src="rendering/bodies/asterion-factory.js"></script>
+  <script src="rendering/bodies/nyxspring-factory.js"></script>
+  <script src="rendering/bodies/umbrael-factory.js"></script>
+  <script src="rendering/bodies/peregrine-factory.js"></script>
+  <script src="rendering/bodies/tholara-factory.js"></script>
+  <!-- Bojador cohort renderer bridge not loaded at boot (Nov 10 2026): see the
+       Bojador note beside the terrain tags. To re-enable Prumo restore here:
+       <script src="rendering/bodies/prumo-factory.js"></script> -->
+  <script src="rendering/visual3d-compositor.js?v=0.2-delta-transform-riseclip1207"></script>
+  <script src="rendering/visual3d-render-on-change.js?v=2026-09-11-c0-lowzoom-screenzoom-plkb-zoomcuts-asyncfix-zoomwidest-asyncon-renderlag-lowanchzoom1110-keypaths1120"></script>
+  <script src="rendering/bodyshine.js?v=2026-09-11-unified-strength-knob-authored-tint-replaylight-padfloor-spinkey-sunhoist1110-1201c"></script>
+  <script src="rendering/visual3d-lighting-config.js?v=16-buildings-planetshine-live-knobs-both-families-bodyshine-unified-planetlightrebuild"></script>
+  <!-- Planetshine and planet shadow (docs/handoffs/2026-09-08-planetshine-pass2.report.md).
+       planetshine.js is the one resolution site for both terms; planetshine-ring.js
+       holds the per-body 64-sector ALBEDO ring reduced from the body's own terrain
+       shader (baked once at load by factory/factory-body-renderer.js); and
+       planetshine-env.js turns the resolved shine into image-based lighting on the
+       fleet hull materials, so metal reflects the planet broadly instead of taking a
+       diffuse-only fill. All three read the shared rig above and the building-layer
+       glass tint lazily at call time, so load order below them does not matter.
+       Both terms DEFAULT ON (Andre, Sep 8); setting window.__PLANETSHINE or
+       window.__PLANET_SHADOW to exactly false before load restores the previous
+       behaviour byte for byte - no light, no uniform, no env swap, no key field. -->
+  <script src="rendering/planetshine-ring.js?v=2-albedo-ring-bodyshine-unified-cap-colour"></script>
+  <script src="rendering/planetshine.js?v=15-buildings-planetshine-live-bodyshine-unified-twosource-only-replaylight-shinebody1130"></script>
+  <script src="rendering/planetshine-env.js?v=18-planetshine-as-sun-bodyshine-unified"></script>
+  <script src="rendering/heat-shield-visuals.js?v=1-covering-visuals"></script>
+  <script src="rendering/part-low3d-instancing.js?v=2026-11-30-inst1130-charwarm1208-charprog1208"></script>
+  <script src="rendering/parts3d/procedural-shape-share.js?v=2026-12-01-batch1201"></script>
+  <script src="rendering/part-catalog-3d-layer.js?v=2026-09-11-merged-static-knobs-both-families-night-state-bodyshine-unified-craft-lights-d-emitter-anchors-parts3d-2d-fallback-visual3d-follow-render-scale-dents-tierswitch-dentmap-dentdraw-dentpoint-dentrot-dentgate-canopysplit-canopyguard-fixres-replaylight-dentclean-fairingkey-planetlightrebuild-lampmouth-fairingchar-recomputedirty-plkb-mpghost3d-smalltankmerge-zoomcuts-staticmerge-asyncfix-mergeon-asyncon-mergetier-fix7-mptrace-mergebest-renderlag-partstest-debrisonscreen-fairparts1025-fairsplit1025-fairwall1025-shards3d1026-fairunify1025-gimbal1030-fairface1031-no2dreveal1102-dentu1102-dentv1102-dentin1102-dentband1102-dentnolip1102-dentmap2-1102-dentdepth2-1102-dentvar1102-dentsil1102-dentalloc1103-dentproc1103-dentquiet1103-dentsort1103-dentlook1104-dentpressed1104-dentknobs1104-dentnormal1104-matlaw1104-matlaw1104b-matlaw1105-bug219volov1104-angscale1104-lowplans1110-lowracap1111-rsdraw1110-satpaper1113-dentcap1113-allocreuse1116-viewcull1115-cullrot1116-plkbpin1116-rekey1117-overlays1118-reuse1118b-reliable1120-reliableon1120-shardhead1120-combined1120-marginreuse1122-freezefix1127-mh1gimbal1128b-hpbefore1129-low3dmerge1129-low3dlights1129-low3dproc1130-inst1130-shinebody1130-farpincull1203-farlightcull1203-charwarm1208-charprog1208-startfail1209b-lamps1209"></script>
+  <script src="debug/lighting-inspector.js?v=2026-09-11-buildings-planetshine-live-knobs-both-families"></script>
+  <script src="rendering/vehicle-shadow-system.js?v=2026-09-16-caster-policy-hoist"></script>
+  <script src="factory/scatterers/scatterer-globe.js?v=2026-11-19-drawngate"></script>
+  <script src="physics/body-attached-compound-collider.js?v=1-exact-placement"></script>
+  <script src="factory/scatterers/authored-mesh-runtime.js?v=2-atomic-glb"></script>
+  <script src="factory/scatterers/archetypes-3d.js?v=2-qn-underwater-treeB-replaceall-shrubcore-crisp"></script>
+  <script src="rendering/grass-field-3d.js?v=4-stable-fade-eclipse"></script>
+  <script src="rendering/grass-field-clipmap.js?v=1-merge-round2-eclipse"></script>
+  <script src="rendering/grass-sphere-pass.js?v=26-grass-context-recovery-eclipse-scache-cullfix-softnative-keystable-slopenormal-lightsv2-limbgrade-nightv2-zoomheight-medonchange-apronskin1108b-groundcut1110"></script>
+  <script src="rendering/grass-field-layer.js?v=2026-09-11-c0-visual3d-follow-render-scale-eclipse-eclipsekey-scache-fixres-replaycam-cullfix-fineon-apronskin1108-rwclock1209"></script>
+  <!-- The one per-body grass table. Data only, no side effects; the wiring
+       file below reads it, and factory/preview.html loads the same file to
+       graft the same rows for review. Must stay above the wiring file. -->
+  <script src="rendering/grass-body-wiring-table.js?v=1-shared-per-body-table"></script>
+  <script src="rendering/grass-field-wiring.js?v=2-shared-table"></script>
+  <script src="rendering/scatterer-3d-layer.js?v=2026-11-19-sizetune-q-rwclock1209"></script>
+  <!-- Live low-poly asteroid meshes (slice 2 of
+       docs/handoffs/2026-09-07-asteroid-live-mesh-design.md). The style module
+       is pure and needs AsteroidField (loaded far above); the layer needs the
+       style module and the shared lighting rig, so both sit here, after
+       visual3d-lighting-config.js and before ui.js. -->
+  <script src="rendering/asteroid-mesh-style.js?v=2026-11-11-det-positive"></script>
+  <script src="rendering/asteroid-mesh-layer.js?v=2026-09-11-gl-upload-on-change-bodyshine-unified-bandmerge-zoomcuts-asyncon-explo1021m-detpos1111"></script>
+  <!-- Viewport-proximity draw feed for SLEEPING asteroids (2026-09-07). Reads
+       AsteroidSleep rails, writes nothing back; ui.js appends its proxies to
+       the awake list so both take the same passes. -->
+  <script src="rendering/asteroid-sleeper-draw.js?v=1"></script>
+  <!-- One submission pass + one per-rock lighting record for the three
+       asteroid ordering slots (slice 1 of the rendering unification,
+       docs/handoffs/2026-09-08-astra-asteroid-render.answer.md). Reads
+       getSunDirection / segmentOcclusionFactor / EclipseRenderer / Planetshine
+       / Visual3DLighting at DRAW time only, so load order against those is
+       free; it must sit before ui.js, which calls it. -->
+  <script src="rendering/asteroid-submission.js?v=1-slice1"></script>
+  <script src="rendering/rocket-3d-layer.js?v=2026-09-11-planetshine-as-sun-bodyshine-unified-visual3d-follow-render-scale-fixres"></script>
+  <script src="rendering/building-sprite-cache.js?v=3-model-reflections-noneonload-ignitionbake-ignitionon-silwarm-prewarmon-loadhold-pendingbake-exactplace-riseclip1207"></script>
+  <script src="rendering/building-3d-layer.js?v=2026-09-11-buildings-planetshine-live-knobs-both-families-night-state-bodyshine-unified-frame-lighting-materials-hull-range-twosource-only-noneonload-v0624-fixres-planetlightrebuild-satsteel-satlight-mppads-zoomcuts-asyncfix-asyncon-cityon-ignitionbake-ignitionon-padrename-perfbatch-playerwire-pendingbake-shinebody1130-1201c-familyready1205-flags1209"></script>
+  <!-- Planetpedia modules (v0.5 feature) -->
+  <script src="planetpedia/planetpedia-data.js?v=noterral"></script>
+  <script src="planetpedia/planetpedia-progress.js"></script>
+  <script src="planetpedia/planetpedia-ui.js?v=v0624-plr1115pedia-l10nb1115free"></script>
+  <script src="base-scene.js?v=2026-09-11-d6j-uiprog-debris-padcam-homecrews-expiry-guidehl-l10nwire-v0624-losswatch-losscards-mpsavegate-mpowner-mpparkafter-mppads-ws56fix1-padrename-wsflip-ws7h-staff-guestunlock-infrabase-padcrew-guestfix3-ownpad-manifestown-durability-oct23c-planetpedia-l10n1026-gapc1028-ngfx1028-ngcr1029-crew4x1113-l10nb1115toasts-enterchat1116-racepickbase1116-racedismiss1117-observer1117-wsave1117-obsview1117-fold1118-zoominput1118-bdesc1128-earlyjob1209b-earlylist1209-earlywarm1209-hudspace1209-hudtext1209-groundwords1209"></script>
+  <script src="rendering/mission-objectives.js?v=oct24c-oct25b"></script>
+  <script src="rendering/minimap-autozoom.js?v=dec09-panpause1209"></script>
+  <script src="ui.js?v=2026-09-11-d6b-ground-live-revertflight-ignition-vabguides-ignitionhud-auto-stage-pref-per-save-padtwr-ignitionhud-vabguides-reentryorder-ckpt0917-toastfix-noterral-betarows-v0624-recoverchip2-replaycam-replaywater-replayplasma-replaystall-replaywaterfx-pauseexit-constellations-satcoherence-wishcursor-audioctl-publicdemo-padfloor-mphook-ignitionprompt-zoomnudge-enfirst-l10nb-pausearrows-fsonly2-revertgaps-saveexchange-cinehint-rowpitch-rendercoverage-mpexhaust-thrustp3-liftoffw-padrename-recovernudge-mpui-playerscard-rejoinid-playerwire-shrap1021-oct24d-stagectr-oct25a-alt25a-dist25-ngcr1029-ngsv1029-cheatmenu1030-harpoonhold1030-worker2-worker3f-no2dreveal1102-dentpressed1104-fpslen1110-replaydestr1110-p35label1111-rsonepose1111-spacerace1112-race4d-satloop1113-satretire1113-plr1115pedia-plr1115bodies-plr1115menu-l10nb1115free-l10nb1115i7-l10nb1115ret-raceround1115-racepickbase1116-staleliquid1116-racedismiss1117-obsview1117-joinleft1118-obsscreen1118-fold2a1118-zoominput1118-modeline1119-menulang1119-mmbase1119-activity1120-mmbaseon1120-mpwarp1126p-fpscount1128-dbg1129-hpbefore1129-rdv1118-chip55-replayhud1207-satready1209-parthl1209-mppause1209-noshop1209-restartpanel1209-display1209-hudspace1209c-hudspace1209d-hudtext1209-rwclock1209-revwait1209c"></script>
+  <!-- Building data, the AWS locator and the restart panel (the shop is gone, Dec 9 2026) -->
+  <script src="core/building-desc.js?v=noshop1209"></script>
+  <script src="base/aws-locator.js?v=noshop1209"></script>
+  <script src="ui/universe-restart-panel.js?v=noshop1209"></script>
+  <!-- v0.6: Rocket construction system -->
+  <script src="construction/custom-vehicle-renderer.js?v=2026-09-11-c0-ground-live-tierswitch-mpexhaust-fix7-mptrace-guestview2-fairparts1025-fairunify1025-replayrcsjet1030-rsdraw1110-satparts1112-satparts1112b-viewcull1115-cullrot1116-noparts1208-parthl1209-startfail1209-lamps1209-proxcrew1209"></script>
+  <script src="rendering/parachute-renderer.js?v=3-torn-remnants-replaycam"></script>
+  <script src="rendering/vehicle-shadow-2d-caster-provider.js?v=9-ladder-ph-stable"></script>
+  <!-- Shared stage-action iconography (used by the VAB + in-flight stage planners) -->
+  <script src="rendering/stage-action-icons.js?v=apslots1102-apburn1111"></script>
+  <script src="core/stage-order.js"></script>
+  <!-- Live VAB part schematics: the pose/style table shared with the sprite bake,
+       the grid-cell to device-pixel mapping shared with the 2D chrome, then the
+       GL ink layer itself. -->
+  <script src="rendering/part-schematic-poses.js?v=2-legs-schematic-state-ckpt0917-fairing-satpaper1113"></script>
+  <script src="rendering/vab-schematic-transform.js?v=1-live-schematics"></script>
+  <script src="rendering/vab-schematic-lines.js?v=4-live-schematics-opt-in"></script>
+  <script src="construction/construction-menu.js?v=2026-09-11-d3c-icons-r3-twr-opt-uiprog-ignition-hangarhide-auto-stage-pref-per-save-expiry-fcearly-lowtwr-ignitionhud-mirrorpairs-mirrorgrab-lastdraft-padmemory-devkeys-ckpt0917-charkeep-testertools-vabdraft-l10nwire-v0624-vabchrome-flyoutname-partl10n-satladder-mpclock-mpclaim-mplobby-mpowner-mppark-rcscard-gridcrisp-l10nb-mppadstock-padstocktoast-mpparkafter-mppads-ws56fix1-padrename-wsflip-infrabase-padcrew-stockbp-padowner-ownpad-chatui-recoverworld-oct24e-uidomscale-canvasframe-fairhangar1026-l10n1026-gapa1028-gapb1028-oct28recut-ngfx1028-ngcr1029-cheatmenu1030-worker5a-worker6a-fairdup1030-apslots1102-tankdiv1104-cargok3-bug229b-e1110f-e7sel-e8ui-satparts1112b-satmass1113-satcrew1113-satchain1113-satloop1113-satretire1113-satretire1113b-debugmode1113-statfmt1113-crew4x1113-fold10-sbrk1111-sbrk1111e-fuelload1113-recov1114-l10nb1115i3-l10nb1115i10-l10nb1115toasts-observer1117-stgmatch1118-vabresearch1119-vabpolish1119-wasdstep1119-fuelcost1120-heldrec1126-dockalign1126-mpwarp1126p2-legsfold1128-nosesides1128-bdesc1128-savename1128-legsdep1129-padshrap1129-cards1129-techstats1207-revref1207-revcore1208-tilemenu1209-tilemenu1209-burntime1209-docklang1209-mainctl1209b-revvab1209-heldfair1209-chutes1209"></script>
+  <script src="construction/stock-designs.js?v=2026-10-19-stock-b-explorer4-1021-oct23c-tankdiv1104-horizons1116-l10nhz1117"></script>
+  <script src="flight-control/flight-control.js?v=2026-09-11-d6j-button-child-cursor-press-defers-render-uiprog-ignitionhud-padtwr-ignitionhud-demotransl-recoverchip2-ws56fix1-h2a-wsflip-wsflip8-ws7h-wsflip10-followups-guestchute-oct23c-alt25a-dist25-l10n1026-gapc1028-ngcr1029-apslots1102-worker5a-worker6a-bootc1-bug199-drag-rcsprox1111-apburn1111-satparts1112-satchain1113-satloop1113-satretire1113-fuelcost1120-demofeat1204-recgate1207-harpoondetach1209-mainctl1209-onejoin1209-parthl1209-noshop1209-lamps1209-proxcrew1209-fcwheel1209-hlmulti1209"></script>
+  <script src="core/tourist-control-chaos.js?v=2026-09-29-capsule-only-noprobe-gapc1028"></script>
+  <script src="flight-control/stage-plan.js?v=4-stage-paint-and-overlap-arms-on-load-menu-exit-demotransl-v0624-nullfinite-rclickhint-apslots1102-bug199-apburn1111-satloop1113-demofeat1204-docklang1209-onejoin1209"></script>
+  <script src="flight-control/alarm-clock.js?v=1-menu-exit-v0624-bug199-alarmfit1129-coastwarp1201-1201d-docklang1209"></script>
+  <script src="assets/ui/part-schematics/manifest.js?v=2026-09-29-fairing-saticons1113-ioncentre1128"></script>
+  <script src="ui/menu-exit.js?v=1"></script>
+  <script src="ui/ops-dock.js?v=2026-09-11-d3b-menu-exit-uiprog-vabguides-v0624-replaydead-replayclickclose-dockexclusive-oct24d-obsview1117-dockcalc1209-docklang1209-hudspace1209-hudtext1209"></script>
+  <script src="ui/ops-dock-apps.js?v=2026-09-11-rail-exclusive-replayclickclose-ngcr1029-docklang1209"></script>
+  <script src="ui/ops-dock-techtree.js?v=2026-09-11-d3a-menu-exit-demoeras-oct24b-l10n1026-apslots1102-vabresearch1119-techstats1207-docklang1209"></script>
+  <script src="ui/ops-dock-missions.js?v=missionsavail-emptyhint-assignedpad-l10n1026-ngcr1029-docklang1209"></script>
+  <!-- Nacre collider polygon builder (must be before physics.js) -->
+  
+  <!-- Optional: manual override points for Nacre collider (generated from editor) -->
+  
+  <!-- Rook collider polygon builder (must be before physics.js) -->
+  
+  <!-- Optional: manual override points for Rook collider (generated from editor) -->
+  
+  <!-- Heliophon core collider (procedural polygon) -->
+  
+  
+  <!-- Debug wireframe for Rook collider (toggle with window.DEBUG_ROOK_COLLIDER = true in console) -->
+  <script></script>
+  <!-- DEBUG SCRIPTS DISABLED FOR PERF TESTING
+  <script src="debug/debug_performance.js"></script>
+  <script src="debug/debug_physics_profiler.js"></script>
+  <script src="debug/performance-diagnostics.js"></script>
+  <script src="debug/performance-monitor.js?v=devkeys"></script>
+  <script src="debug/deflection-debug-panel.js?v=devkeys-rockdeadwake1209"></script>
+  <script src="debug/lod-debug-panel.js?v=devkeys"></script>
+  <script src="debug/performance-baseline.js"></script>
+  <script src="debug/perf-diagnostics-qelnara.js"></script>
+  -->
+  <!-- Keep bottleneck battery available even when full debug pack is disabled -->
+  
+  <script src="debug/factory-phase-probe.js?v=0.2.0"></script>
+  <script src="debug/frame-profile-sampler.js?v=0.18.46-orpartition-nettimers-worker2"></script>
+  
+  <script src="debug/planet-render-profiler.js?v=0.1.0"></script>
+  <script src="debug/gpu-timing-probe.js?v=2026-09-11-c0-relight-plateaucull-copybracket1110"></script>
+  
+  
+  
+  
+  
+  
+  
+  <script src="debug/physics-spike-trap.js?v=0.1.13-console-cleanup-wrapper-identity"></script>
+  
+  
+  <script src="debug/plateau-debug.js?v=0.1.3"></script>
+  <script src="debug/load-death-trace.js?v=0.2.0-auto-vehicle-telemetry-saves1102d"></script>
+  <script src="debug/vehicle-surface-trace.js?v=0.3.1-support-effective-mass-devkeys"></script>
+  <!-- Master performance checker: PerfCheck.report(10) or Ctrl+Shift+F9 -->
+  <script src="debug/perf-check.js?v=2026-09-11-c0-fix-readouts-devkeys-testertools-hotkeyguard-astcensus-seabedrest-seabedhull-escaperail-restmarker-pairing-orpartition-medonchange-physlab-relight-zoomcuts-asyncfix-tierpolicy-tierflip-plateaucull-plateauon-mergeon-asyncon-memoon-cityon-pubasyncon-lowcapson-mergetier-prewarmon-mergebest-hostcost-debrisrest2-cheapcraft-nettimers-worker2-p0-bug219split1104-padsim1107-timebase1108b-elastic1108-whand1108-copybracket1110-dbrcols1115-viewcull1115-cullrot1116-netbytype1118-mcheck1128-pairpass1130-inst1130-shinebody1130-rdv1118"></script>
+  <!-- Dev-only blast recorder (blastRec.start() in the console; inert unless __DEV_OVERRIDES). Dropped from packaged builds. -->
+  
+  <!-- Celestial impulse ledger (guest celestial nudges for MP forwarding; before its callers) -->
+  <script src="physics/celestial-impulse-ledger.js?v=2026-10-19-ledger"></script>
+  <!-- Unified Collision System (must be before physics.js) -->
+  <script src="UnifiedCollision.js"></script>
+  <!-- Unified explosion impulse system (must be before physics.js) -->
+  <script src="physics/explosion.js?v=2026-10-13-perfbatch-explo1021s-explo1022b-ownblast1024-sfp1111p-sfon1111-drysfx1113-blastbody1113"></script>
+  <!-- Edge-based terrain primitive used by vehicle surface collision -->
+  <script src="physics/convex-edge-collision.js"></script>
+  <script src="physics/canonical-contour-collision.js?v=8-endpoint-face-normal"></script>
+  <script src="physics/canonical-any-wall-outline.js?v=1"></script>
+  <script src="physics/canonical-any-wall-contact.js?v=9c-star-skip1110-inset1109-signedinset1114-awinset1115"></script>
+  <script src="physics/canonical-contact-window-broker.js?v=2026-09-11-c0"></script>
+  <!-- Vehicle contact tracking lifecycle (parameterized from physics.js, not yet wired) -->
+  <script src="physics/impact-propagation.js?v=2026-09-16-impact-propagation-dents-dentmap-dentpoint-mpseams3-explo1021e-fairunify1025-sfp1111h-sfon1111-dentcap1113-rpt-ks"></script>
+  <script src="physics/vehicle-surface-collision.js?v=2026-09-11-craft-sink-two-contact-bug174-fallknobs-impactprop-dentmap-dentpoint-finiteedge-v0624-seabedrest-seabedhull-seabedlift-blastcoalesce-thump-mpskip-gridsafe-astparts-hysteresis-padvel-restcarry-mpsleepauth-mpseams3-allocoff-restexhaust-fix11-hostauth-h2c-perfbatch-stagejump-debrisrest-debrisrest2-cheapcraft-ghostlanded-mpreplay-ghostcontact-ghostmass-explo1021u-fairtier1023-oct23c-fairsplit1025-posesync1025-fairwall1025-fairgrace1026-nograce1026-fairunify1025-fasthit1028-restgate-p0-anywall1029-contactstate1102-wallpoly1104-restspin1106-bug225-sfp1111b-sfon1111-rsdraw1110-drysfx1113-wrapwin1115-padpre1115-landedhold1115-lrv1115-pairsym1115b-pairground1116-loccache1116-allocreuse1116-restprov1116-padmemo1118-restmass1119-travellimit1119-scratch1119-wreckrest1119-zeroimp1120-restreason1120d-acceptsettled1120-acceptsettledon1120-scratchon1120-dockrec1122-rowsuses1122-breakup1122merge-candperf1123-reachbound1123-cand1123b-restposespeed1128-spankey1128-spannoalloc1128-spanon1128-pairgrid1129-pairpass1130-pairbroad1130-pairreach1130-gridsort1130-partkeys1130-pairnear1130-padoccl1130-astquick1130-1201e-rocksupport1209-rsrebuild1209-rockrep1209"></script>
+  <!-- BUG-129: live terrain-pass capture as the wheels' near-field ground truth -->
+  <script src="physics/wheel-contact-capture.js?v=1-bug129-ladder"></script>
+  <script src="physics/vehicle-wheels.js?v=2026-09-11-rover-spawn-spin-bug174-anywall1029-rover-parking-grip-bug179-wallpoly1104-wheeldebris1112-travellimit1119b-antiroll1209-antirollnoalloc1209"></script>
+  <script src="debug/vehicle-pose-write-ledger.js?v=1-pose-owner-ledger"></script>
+  <!-- Body axial spin contract - single source of truth for spin math -->
+  <script src="factory/celestial-rotation.js?v=2026-10-01-lazyangvel-ghostframe-worker3h-spinhoist1111"></script>
+  <script src="physics/spin-contract.js?v=2026-11-11-spinhoist1111"></script>
+<script src="physics.js?v=2026-09-16-equivalent-work-abcd-devkeys-testertools-bodyorbit-losswatch-satcoherence-blastcoalesce-n1step-psc-stepcuts-mpclock-mpnocraft-mp2dead-staticskip-cheatsci-astparts-l10nb-mpseams3-physlab-ghostframe-ws56fix1-custodyb-fix2-mptrace-hostauth-h2b-padrename-perfbatch-infrabase-perfbatch2-run3fix-explo1021u-satshrap1023-fairphys1023-oct23c-l10n1026-fairunify1025-eaaero1028-ngcr1029-cheatmenu1030-worker2-worker3v-worker3x-worker3w-worker6b-restgrid1031-blastrelay1101-awreach1102-income1106-sfp1111p-sfon1111-satparts1112-mmclass1112-satloop1113-satretire1113-shardnothreat1113-drysfx1113-blastbody1113-astgaps1115-plr1115bodies-l10nb1115free-awakeidx1116-allocreuse1116-awguard1116-explperf1117-asthoist1119-rdv1118-hlmulti1209-zguest1210-zkey1210"></script>
+  <!-- Orbit prediction system (extracted from physics.js) -->
+  <script src="physics/orbital.js"></script>
+  <!-- Planet/moon gravity system (extracted from physics.js) -->
+  <script src="physics/gravity.js?v=moonfix2-moonfix3-1201d"></script>
+  <!-- Display-only celestial orbit fits for minimap orbit strokes -->
+  <script src="physics/celestial-orbit-display.js"></script>
+  <!-- Asteroid Warning System and HEL Point Defense (extracted from physics.js) -->
+  <script src="physics/warnings.js?v=2026-10-21-explo1021e-gapb1028-gapc1028-deflect0pay1028-shardnothreat1113-plr1115bodies-l10nb1115free"></script>
+  <!-- Landing leg suspension system (extracted from physics.js) -->
+  <script src="physics/suspension.js"></script>
+  <!-- Building collision system (extracted from physics.js) -->
+  <script src="physics/buildings.js?v=1-exhaust-building-collider-align-plume-footprint-padposememo-mppads-ws56fix1-perfbatch2-mpreplay"></script>
+  <!-- Satellite physics system - gravity/drag guarded by _unifiedPhysicsActive, but collision detection still used -->
+  <script src="physics/satellites.js?v=2026-09-29-satcoherence-ownerauth-satshrap1023-heatshrap1023"></script>
+  <!-- Station physics system - gravity/drag guarded by _unifiedPhysicsActive, but collision detection still used -->
+  <script src="physics/stations.js"></script>
+  <!-- Physics-owned deterministic ocean swell (waves A1) -->
+  <script src="physics/wave-field.js?v=2026-09-25-replaywater"></script>
+  <!-- Liquid physics system (extracted from physics.js) -->
+  <script src="physics/liquid.js?v=1-hysteresis-debrisrest-buoycentroid1026-hydrovol1030"></script>
+  <!-- Unified rigidbody physics (Phase 6B) -->
+  <script src="physics/rigidbody.js?v=2026-09-16-latched-domain-once-per-frame-heatcand-v0624-thrustzeroall-torqueframe-satcoherence-stepcuts-farlodelapseddt-mpseam-mpskip-vehprop-physlab-farrockon-custodyb-hostauth-h2b-loopfix-ghostcontact-ledger-explo1021u-explo1022b-satshrap1023-fairphys1023-heatshrap1023-oct23c-posesync1025-fairunify1025-noctyronheat1028-fasthit1028-worker2-restgate-worker3v-sharedctl1030-sunguard1104-rsdraw1110-wheeldebris1112-satloop1113-rockrail1115-staleliquid1116-stlatch1119-restreason1120-oneowner1118-relay1119-wheels1119-pairgrid1129-frozen1130-frzrepair1130-burnmass1209-propreact1209-rxonly1209-rxkicks1209-rockdeadwake1209-hlmulti1209"></script>
+  <!-- Transient fairing jettison panels (unified debris without colliders) -->
+  <!-- Vehicle staging: fireStage(), graph split, separation impulses -->
+  <script src="physics/vehicle-staging.js?v=2-separation-sfx-revertsturdy-v0624-hitch-blastcoalesce-stepcuts-mp2split-mp2dead-fairtier1023-oct23c-fairparts1025-fairsplit1025-fairunify1025-oct28recut-owner1115-decphys1119-stlatch1119-nodebris1119-shraponly1120-fairwithcraft1209-cooltogether1209"></script>
+  <!-- Compound collider system (Phase 6C) -->
+  <script src="physics/compound-collider.js"></script>
+  <!-- Entity migration system (Phase 6D) -->
+  <script src="physics/entity-migration.js?v=fairunify1025"></script>
+  <!-- Unified atmospheric heating helpers (stochastic + mass-based) -->
+  <script src="physics/atmospheric-heating.js?v=2026-10-13-perfbatch"></script>
+  <!-- Ship heating system (extracted from physics.js - Phase 5b) -->
+  <script src="physics/ship-heating.js?v=12-per-vehicle-liquid-heat-gate-reentryorder-exposurefloor-heatmult-skinchar-fairingchar-mpheat-oct23c-fairunify1025-noctyronheat1028-worker2-worker3v-dbg1129"></script>
+  <!-- Ship liquid physics (extracted from physics.js - Phase 5b) -->
+  <script src="physics/ship-liquid.js?v=2026-09-11-plume-footprint-replayplumeripple-hysteresis-cost-debrisrest-staleliquid1116"></script>
+  <!-- Orbit tracking system (extracted from physics.js - Phase 5b) -->
+  <script src="physics/orbit-tracker.js?v=ngcr1029-2026-10-25-worker5a"></script>
+  <!-- Influence zones and encounter detection (extracted from physics.js - Phase 5b) -->
+  <script src="physics/influence-zones.js"></script>
+  <!-- Vehicle aerodynamics: geometry-derived drag, lift, and shadow exposure -->
+  <script src="physics/vehicle-aero.js?v=9-body-drag-heat-tuned-dragmult-skinchar-fairparts1025-fairunify1025-eaaero1028-enginearm1030-roundside1111-ship05-masslazy1120-masslazyon1120-trajtable1208"></script>
+  <!-- Vehicle parachutes: per-part arming, auto-deploy, and tear state -->
+  <script src="physics/vehicle-parachute.js?v=6-ungated-tear-remnants-hitch"></script>
+  <!-- Reentry black box: flight recorder + auto-report on entry part loss (ReentryBlackBox.report()) -->
+  <script src="physics/reentry-blackbox.js?v=1"></script>
+  <!-- Ship atmospheric drag and starship aero (extracted from physics.js - Phase 5b) -->
+  <script src="physics/ship-atmosphere.js?v=6-inactive-zero-torque-eaaero1028"></script>
+  <!-- Ship thrust control and exhaust (extracted from physics.js - Phase 5b) -->
+  <script src="physics/ship-thrust.js?v=8-burn-prediction-units-n1step-plume-footprint-plumeframe-mpseams3-physlab-restexhaust-fix11-hostauth-esnd-thrustp3-cost-sharedctl1030-stlatch1119-plumeout1123-dbg1129"></script>
+  <!-- Harpoon tether physics system -->
+  <script src="physics/harpoon.js?v=2026-09-29-satcoherence-perfbatch-ownerauth-ledger-dockharpoon1028-gapa1028-gapb1028-deflect0pay1028-tipsource1029-drillv3-heldgate1030-harpoonrelink1030-groupreform1030-drillspark1030-harpoonhold1030-mpharpoon1107-mpharpoon1107s6-bug228-rockoutline1112-stalepose1112-oneowner1118-contactchildren1119-nolegacyharpoon1128-hlmulti1209b"></script>
+  <!-- Liquid surface crossing detection (extracted from physics.js - Phase 5b) -->
+  <script src="physics/liquid-crossing.js?v=2026-09-25-replaysplash-replaywaterfx-hysteresis-worker2-worker3v"></script>
+  <!-- Camera tracking and ship trails (extracted from physics.js - Phase 5b) -->
+  <script src="physics/camera-trails.js?v=2026-09-11-d6b-pausefocus-flightpan1209"></script>
+  <!-- Surface-leveling camera rotation -->
+  <script src="physics/camera-rotation.js?v=radiusload1120"></script>
+  <!-- Performance timing and profiling (extracted from physics.js - Phase 5b) -->
+  <script src="physics/perf-timing.js?v=8-rings-fx-orbit-cost"></script>
+  <!-- Particle physics loop (extracted from physics.js - Phase 5b) -->
+  <script src="physics/particle-loop.js?v=2026-09-15-low3d-reduced-tier-plumeframe-impactsparks-spinhoist1111-solidmemo1111-plumeout1123"></script>
+  <!-- Per-frame atmospheric/reentry FX candidate scan + registry FX index (Sep 2026) -->
+  <script src="physics/fx-scan-index.js?v=1-stepcuts"></script>
+  <!-- Celestial debug logging and trajectory prediction (extracted from physics.js - Phase 5b) -->
+  <script src="physics/celestial-debug.js"></script>
+  <!-- Physics debugger tools (extracted from physics.js - Phase 5b) -->
+  <script src="physics/physics-debugger.js"></script>
+  <!-- Unified collision system (extracted from physics.js - Phase 5b) -->
+  <script src="physics/unified-collision.js?v=2026-10-01-ws56fix1-explo1021u-explo1022b-satshrap1023-fairphys1023-heatshrap1023-fairtier1023-oct23c-shardmat1025-fairparity1025-shards3d1026-fairunify1025-shrapseed1031-easave1110c4-nodebris1119-shrbuild1120-bkwarm1122-bkkey1209-rockpads1209-rockdeadwake1209"></script>
+  <!-- Kepler orbit module for asteroid sleep/wake system -->
+  <script src="physics/kepler-orbit.js?v=2026-10-02-hypsafe"></script>
+  <script src="physics/rail-propagator.js?v=2026-10-05-far-rock"></script>
+  <script src="physics/far-rock-propagator.js?v=2026-10-05-rsdraw1110"></script>
+  <script src="physics/vehicle-propagator.js?v=2026-10-01-vehprop-rsdraw1110"></script>
+  <!-- Coast warp (design-timewarp-long-distance-1130): GameBalance.timeWarp.coastWarp, off by default. -->
+  <script src="physics/coast-warp.js?v=coastwarp1201-b2d-1201d-demofeat1204-coast2050-lossask1207-discnowarp1209"></script>
+  <!-- Physics warp reached speed (ticket-ea-c60c): the map toolbar row "16x, running 6x" when the game falls behind. -->
+  <script src="core/physics-warp-reached.js?v=warpreached1207"></script>
+  <!-- Vehicle sleep dry-run diagnostics (no automatic sleep yet) -->
+  <script src="physics/vehicle-sleep.js?v=2026-09-11-fleet-pad-rest-railscreen-tidalgate-treatmentowner-spinunbound-railcharge-railmemo-mpremote-mpsleepauth-mpexhaust-ghostinert-railmemo-hostauth-sleeperbound-perfbatch-hostcost-debrisrest-apslots1102-restgate-worker3e-rsdraw1110-landedhold1115-lrv1115-wreckrest1120-wreckbound1208-wreckoff1208-railmemoevec1208"></script>
+  <!-- Asteroid sleep/wake system (radial band index + transitions) -->
+  <script src="physics/asteroid-sleep.js?v=2026-09-10-sleep-spread-bodyorbit-astcensus-escaperail-exactcuts-railvel-hitchtenants-perfbatch-explo1021m-worker2-worker3i-rsdraw1110-gridprune1122"></script>
+  <!-- Asteroid N-body gravity with LOD (extracted from physics.js - Phase 5b) -->
+  <script src="physics/asteroid-gravity.js"></script>
+  <!-- Celestial N-body physics and Hill sphere (extracted from physics.js - Phase 5b) -->
+  <script src="physics/celestial-nbody.js?v=5-moonfix2b-moonfix3-1201d"></script>
+<script src="physics/body-forecast.js?v=2026-12-01-forecast1201-ceil1209"></script>
+  <script src="physics/moon-hierarchy-fix.js?v=3-moonfix2b-moonfix3b-moonfix4-1201d"></script>
+  <!-- Far-distance collision system (extracted from physics.js - Phase 5b Step 18) -->
+  <script src="physics/far-collision.js?v=devkeys-testertools-padoff-comfreepolys-cheatguard-cheatmenu1030-dbg1129"></script>
+  <!-- Pad trace: window.__padTrace(seconds) attributes every position change
+       of a parked craft to the stage that made it (debug/pad-trace.js). -->
+  <script src="debug/pad-trace.js?v=2026-09-10-pad-trace"></script>
+  <!-- Celestial body destruction system -->
+  <script src="celestial_destruction.js?v=2026-10-01-wscut-ws56fix1-perfbatch-cheatmenu1030-replaydestr1110-replaydestrfix1110-cloudworld1128-noring1127"></script>
+  <!-- Celestial break prototype (EA item 3, Nov 28 2026): off unless window.__CELESTIAL_BREAK === true. -->
+  <script src="physics/celestial-break.js?v=1128u"></script>
+  <script src="rendering/celestial-break-renderer.js?v=1128v"></script>
+  <!-- Cheat menu, Alt+F12 (Oct 30 2026): the raw cheat keys' bodies, then the panel. -->
+  <script src="core/cheat-actions.js?v=1-satretire1113-debugmode1113-teleground1119-dbg1129-retro1209-rockdeadwake1209"></script>
+  <script src="ui/cheat-menu.js?v=1-satretire1113-debugmode1113-dbgcopy1116-dbg1129-retro1209-rowfit1209"></script>
+  <script src="debug/debug_stick.js"></script>
+  
+  
+  
+  
+  <!-- Procedural planet WebGL module for Qel'Nara -->
+  <script src="render/planet_proc_webgl.js"></script>
+  <!-- Procedural moon WebGL module for Prickle -->
+  <script src="render/prickle_proc_webgl.js"></script>
+  <!-- Procedural moon WebGL module for Midge -->
+  <script src="render/midge_proc_webgl.js"></script>
+  <!-- Coal: 3D mesh-based iframe renderer + analytic collider (like Iolanthe/Kite) -->
+  <!-- LEGACY DISABLED 2026-04-26:  -->
+  
+  <!-- (Legacy Coal procedural fallback) -->
+  <script src="render/coal_proc_webgl.js"></script>
+  <!-- Procedural moon WebGL module for Amber -->
+  <script src="render/amber_proc_webgl.js"></script>
+  <!-- (Gleam uses iframe pattern now - Gleam.html + gleam_iframe_min.js) -->
+  <!-- Procedural planet WebGL module for Mouraxis -->
+  <script src="render/mouraxis_proc_webgl.js"></script>
+  <!-- Procedural cloud layer for Mouraxis -->
+  
+  <!-- Procedural cloud layer for Qel'Nara -->
+  <script src="planets/qelnara/qelnara_clouds_webgl.js"></script>
+  <!-- Procedural solid core for Heliophon -->
+  <script src="render/heliophon_core_proc_webgl.js"></script>
+  <!-- Procedural cloud layer for Heliophon -->
+  
+  <!-- Procedural cloud layer for Rook -->
+  
+  <!-- Procedural asteroid sprite renderer -->
+  <script src="render/asteroid_proc_webgl.js?v=2026-09-15-low3d-reduced-tier"></script>
+  <!-- CHECKPOINT 1: Terrain generation DISABLED - CPU baking abandoned, use direct shader enhancement in Qelnara.html instead -->
+  <!-- <script src="terrain/terrain-generator.js"></script> -->
+  <!-- <script src="terrain/terrain-debug.js"></script> -->
+  <script src="core/playtest-onboarding.js?v=nativeconsent-installid"></script>
+  <!-- Consent-gated playtest telemetry boundary and sparse local aggregation. -->
+  <script src="core/telemetry-events.js?v=freeze1126-safeboot-minbuild-hudgate-telemcore-telemsmall-ctxrecover-nativeconsent-fixres-bootstall-no2d-hiddenload-hitch-macangle-vocab-replaytel-dpr27-toaststuck-revert29-protonocclusion-rendersplit31-hitchtenants-mptelemetry-exitcard-devtoast-joinreason-stalejoin-fairinghalf-bug207-tel1113-clkheal1114-absent1117-mppres1117-mptel1119-stallf1119-fpsscene1122-heldrec1126-startfail1209"></script>
+  <script src="core/playtest-telemetry.js?v=saves1102c-tel1113-ptgate1116"></script>
+  <script src="core/playtest-telemetry-config.js?v=nativeconsent-bootstall"></script>
+  <script src="core/playtest-telemetry-posthog.js?v=2026-10-01-mptelemetry-tel1113-ptgate1116-mptel1119"></script>
+  <script src="core/playtest-telemetry-bootstrap.js?v=tel1113-ptgate1116"></script>
+  <script src="core/playtest-feedback.js"></script>
+  <script src="core/playtest-performance-diagnostics.js?v=fixres-dpr27-rendersplit31-shoreprobe-fairinghalf"></script>
+  <script src="core/playtest-loading-telemetry.js?v=hiddenload-hitchtenants"></script>
+  <script src="core/playtest-animation-watchdog.js"></script>
+  <script src="core/playtest-game-telemetry.js?v=freeze1126-hitch-mprole-mptelemetry-joinreason-oct23c-stalejoin-lobbyver1030-bug207-bug214-tel1113-clkheal1114-absent1117-mppres1117-mptel1119-stallf1119-heldrec1126-noshop1209"></script>
+  <script src="core/playtest-shore-probe.js?v=shoreprobe2"></script>
+  <script src="core/playtest-frame-hitch.js?v=hitch-hitchtenants-tel1113"></script>
+  <script src="core/playtest-telemetry-lifecycle.js?v=telemcore-telemsmall-hitch-mptelemetry-tel1113-fpsscene1122"></script>
+  <script src="core/playtest-session-summary.js?v=tel1113-lowtrio1114-fpsscene1122"></script>
+  <script src="core/playtest-telemetry-progression.js?v=hitch-cheatmenu1030"></script>
+  <script src="core/playtest-telemetry-crashes.js?v=safeboot-telemcore-nativeconsent-d3d11rung-no2d"></script>
+  <script src="core/playtest-surveys.js?v=1-l10nc"></script>
+  <script src="ui/ops-dock-feedback.js?v=1-menu-exit-l10nc"></script>
+  <script src="menu/menu-kepler.js?v=1-console-cleanup"></script>
+  <script src="menu/whats-new-notes.js?v=2-ea-pol2-1111"></script>
+  <script src="menu/whats-new.js?v=1-ea-noroad1116"></script>
+  <script src="core/new-game-modes.js?v=1-ngmode-devrun1109-sbxmode1119-nodebris1119-shraponly1120"></script>
+  <script src="menu/save-list.js?v=saves1102b"></script>
+  <script src="menu/menu-controller.js?v=9-continue-last-slot-load-selector-picked-slot-demolabel-menuguard-gpuwatchdog-verdictretry-minbuild-nod3d-betarows-saferow-nativeconsent-langfirst-fixres-d3d11rung-no2d-refusedmenu-hiddenload-maintheme-pausewishlist-cursorguard-audioctl-ingametrack-publicdemo-padoff-newgameslot1-reportdark-fsroute-mplobby-defaultprofile-enfirst-arrowrows-fsonly-saveexchange-mpmenuexports-playtest-prewarn-steamnet-hostnewgame-gencompact-savebadge-exitcard-minimapzoom-storepromos-ngmode-nextcol-whatsnew-saves1102b-saves1102c-dentpressed1104-p35label1111-race4a-race4b-ngopts1113-sbrkm1111-race4door-plr1115menu-noroad1116-menulang1119-loadfail1208-agedbak1209"></script>
+  <script src="discovery/telescope-tuning.js?v=cargok3-1106"></script>
+  <script src="discovery/telescope-discovery.js?v=noterral-kite2x-mpowner-l10n1026-satparts1112-satloop1113-plr1115pedia-l10nb1115free"></script>
+  <script src="core/satellite-core-runtime.js?v=1-satparts1112-satparts1112b-satmass1113-satloop1113-satname1113-revcore1208"></script>
+  <script src="core/playtime-tracker.js"></script>
+  <script src="core/player-identity.js?v=1-save-naming-defaultprofile-plr1115isaac-plr1115kinds"></script>
+    <script src="factory/factory-canonical-contour-vectorizer.js"></script>
+    <script src="factory/factory-contact-sector.js?v=2026-10-01-localcap"></script>
+    <script src="factory/factory-canonical-contour-orientation.js"></script>
+    <script src="factory/factory-canonical-tile-index.js?v=inset1109-signedinset1114"></script>
+    <script src="factory/factory-canonical-tile-asset.js?v=validity1102"></script>
+    <script src="core/canonical-solid-edit-patch.js"></script>
+    <script src="core/canonical-solid-edit-sector-materializer.js?v=2026-10-06-pubasync-hashjob1209"></script>
+    <script src="core/canonical-solid-edit-transaction-materializer.js"></script>
+    <script src="core/canonical-solid-edit-activation.js"></script>
+    <script src="core/canonical-body-pose-publication.js"></script>
+    <script src="core/canonical-solid-edit-contact-frame.js"></script>
+    <script src="physics/canonical-solid-edit-vehicle-contact-sampler.js"></script>
+    <script src="core/canonical-solid-edit-sector-world-geometry.js"></script>
+    <script src="core/canonical-solid-edit-support-pair-sampler.js"></script>
+    <script src="core/canonical-solid-edit-reconciliation.js"></script>
+    <script src="physics/canonical-solid-edit-runtime-bridge.js"></script>
+    <script src="core/canonical-foundation-level-producer.js?v=2026-10-01-localcap-nested1109-apronspan1109-stable1209"></script>
+    <script src="core/canonical-foundation-contour-ramp.js"></script>
+    <script src="core/foundation-visual-profile.js"></script>
+    <script src="core/canonical-foundation-sector-materializer.js?v=apron-cut1109-closureskip1209"></script>
+    <script src="core/canonical-foundation-surface-publication.js?v=closureskip1209"></script>
+    <script src="factory/factory-base-sector-publication.js?v=2026-10-06-pubasync"></script>
+    <script src="factory/factory-canonical-sector-store.js"></script>
+    <script src="factory/factory-canonical-sector-admission.js"></script>
+  <script src="factory/factory-canonical-surface-provider.js?v=2026-09-11-canonical-provider-chunked-pubasync-resumable1209"></script>
+  <script src="factory/factory-canonical-surface-residency.js"></script>
+  <script src="factory/factory-contact-proximity-service.js"></script>
+  <script src="factory/factory-contact-proximity-shadow.js?v=3-static-baseline-comparison-v0624"></script>
+  <script src="factory/factory-local-contact-probe.js"></script>
+<script>(!0===window.__PHYSICS_WORKER||!0===window.__PHYSICS_WORKER_IDENTITY_TAPE&&!0===window.__PHYSICS_LAB_TIMERS)&&document.write('<script src="physics/worker/browser-client.js?v=2026-10-15-worker2-worker3d-worker3f-worker3h-worker3i-worker3j-worker3l-worker3n-worker3q-worker3k-worker3r-worker3o-worker3t-worker3v-worker3x-worker3w-worker4c-worker5a-worker6a-worker6b-bootc2-bootc5-w1flag-w1clock-shardflag1104-presenter1106-band1106-repay1106-snap9-ring1107-hitch1107-padsim1107-timebase1108b-elastic1108-elastic3-whand1108c-lagrepay1109-wdog1110" data-worker-bundle="worker-bundle.js?v=2026-10-23-worker3o-worker3q-worker3k-worker3r-worker3t-worker3v-worker3x-worker3w-worker4a-worker3y-worker4c-worker5a-worker6a-worker6b-bootc1-bootc2-bootc5-w1flag-shardflag1104-presenter1106-band1106-repay1106-snap9-ring1107-hitch1107-padsim1107-timebase1108b-elastic1108-elastic3-whand1108-anywall1107-lagrepay1109-cush1110-wsave2pads-wsave2track-wsave2grid-wsave2crew-wsave2equip-wsave2cargo-wsave3rev-wsave3fb-padskirt1111"><\/script>');</script>
+<script src="physics/worker/frame-ledger.js?v=hitch1107-elastic2"></script>
+<script src="main.js?v=2026-09-11-d6k-leavecraft-revertflight-ignition-auto-stage-pref-per-save-returngate-revealgatebound-menuguard-gpuwatchdog-pubgate-synclink-padgrey-toastfix-minbuild-nod3d-keepslot-prepbodies-tipungate-betarows-l10nwire-ctxrecover-langfirst-v0624-stepcap-stepplan-no2d-stepcaprev-gravkey-refusedmenu-hiddenload-replayqlfreeze-replaybootpresent-replaystall-replaystallvis-steprows-replaycheckpoint-hitch-loadterrainflag-pauseexit-hitchdebt-audioctl-ingametrack-padoff-fsroute-sleeplazy-mpclock-mphook-hostworld-mpsavegate-cohort-enfirst-toastclock-l10nb-pausearrows-fsonly2-revertgaps-saveexchange-mphostsave-rendercoverage-mppads-mpoldsave-physlab-worldsync-zoomcuts-zoomwidest-hitchtenants-wscut-loopguard-ws4-d3d1936-d3dfd98-silwarm-ws56fix1-custodyb-prewarmon-mptrace-padrename-wsflip-wsflip6-wsflip6c-wsflip6e-wsflip7b-wsflip8f-ws7h-wsflip10-restartfix2-pausefocus-assignedpad-mpui-playerscard-worldpolicy-perfbatch-perfbatch2-warmupfix-warmupfix2-playerwire-reversion-ownerauth-mpreplay-startguard-nettimers-exitcard-shrap1021-oct24c-gridplateau-l10n1026-fairunify1025-oct28recut-storepromos-ngfx1028-ngcr1029-harpoonrelink1030-cheatmenu1030-worker2-worker3m-worker3d-worker3e-worker3f-worker3g-worker3i-worker3j-worker3l-worker3n-worker3q-worker3k-worker3r-worker3t-worker3v-worker3x-worker3w-worker4a-worker3y-worker4c-worker5a-worker5c-worker6a-worker6b-bootc1-bootc5-enginearm1030-bug209pad-bug209resync-policyadopt1101-no2dreveal1102-saves1102a-saves1102b-saves1102d-bug217-bug213-dentpressed1104-hitch1107-timebase1108b-whand1108-cargok3-mpharpoon1107s6save-savelazy-anywall1107-bug229-devrun1109-betabar1110-bug238-cush1110-wsave2pads-wsave2track-wsave2grid-wsave2crew-wsave2equip-wsave2cargo-wsave2cargo-wsave3rev-wsave3fb-padskirt1111-hlorder1110-rowrule1111-rsphase1111-rsstep1111-clk2-clk3-clk6-race4d-satparts1112-satretire1113-sbrkm1111-oldsave1112-clkheal1114-l10nb1115i5-l10nb1115i8-raceround1115-racepickbase1116-obsview1117-joinprog1118-wavebodies1118-zoomfit1118-sbxmode1119-repairloop1119-careerdefault1119-azkeys1119-exitsave1120-nodebris1119-shraponly1120-explvis1122-d3dlazy1124-mpwarp1126-mpwarp1126p-deadreveal1128-nolegacyharpoon1128-mcheck1128-dbg1129-moonfix1130-moonfix2b-loadorder1201-moonfix4-coastwarp1201b-realincome-notice-1201d-demofeat1204-noincometoast1207-coast2050-lossask1207-replayhud1207-loadfail1208-pausehold1208-revref1207-preloadflag1209-hudtext1209-flightpan1209b-panmd1209-mppause1209-warpvotecancel1209-noshop1209-shopkeys1209-display1209-damaged1209-revwait1209c-zthrottle1209"></script>
+<script src="core/vab-last-draft-persistence.js?v=1-lastdraft-padmemory-sbrkm1111"></script>
+<!-- Multiplayer session model: the host save keeps its guests' agencies (design.md Addendum E). Loaded in every build; writes nothing until a session existed on the save. -->
+<script src="core/mp-session-store.js?v=mpsession1-mppark-mphostsave-mpsleepauth-mpauthA-worldsync-ws56fix1-wsflip-restartfix-restartfix3-hostsave-race4save-bug257"></script>
+<!-- Multiplayer session model: the guest join transform and agency sync (design.md Addendum E). Inert unless net/client/replication.js calls it in a live session. -->
+<script src="core/mp-guest-join.js?v=mpsession1-mpcrewids-mpsessionint-mpwireworld-mppadstock-mppads-mpauthA-ws56fix1-padrename-wsflip-restartfix-run3fix-ownpad-contractpad-recoverworld-observer1117-obsview1117-oneowner1118-sbxmode1119-careerdefault1119-modeline1119-heldrec1126"></script>
+<!-- Multiplayer session model: the 5 s pad park (Andre GL5). Inert unless net/client/replication.js calls it in a live session. -->
+<script src="core/mp-pad-park.js?v=mpsession1-mpauth-mpcrewloc-mphostpark-mpparkafter-mppads"></script>
+<!-- Multiplayer session model: crew ids namespaced by owner in world records (audit B11). Inert offline. -->
+<script src="core/mp-crew-ids.js?v=mpsession1"></script>
+<script src="factory/factory-canonical-boundary-lut.js"></script>
+<script src="factory/factory-canonical-surface-runtime.js"></script>
+<script src="factory/factory-canonical-persisted-geometry-manifest.js?v=2026-10-10-basefold"></script>
+<script src="factory/factory-canonical-surface-catalog.js?v=2026-10-01-mppads--qelrev3-localcap-qelrev4-laneA-basefold-minors"></script>
+<script src="factory/factory-published-surface-runtime.js?v=2026-09-16-plateau-foundation-rest-cache-devkeys-hudgate-prepbodies-mpfoundwait-pubasyncon-wscut-ws56fix1-wsflip9-loadhold-laneA-worker2-seamdrop1114b-clickcuts1209-earlyjob1209c-earlylist1209-earlywarm1209-prewarmtask1209-prewarmunits1209-clickpaced1209-stable1209-closureskip1209"></script>
+<script>window.__DEV_OVERRIDES&&document.write('<script src="debug/foundation-live-alignment-debug.js?v=1"><\/script>');</script>
+<script src="debug/canonical-solid-edit-shadow-probe.js"></script>
+  
+  <script>try{"1"===new URLSearchParams(window.location.search||"").get("dev")&&(window.__FACTORY_SYNC_SHADER_LINK=!0)}catch(a){}</script>
+  
+  <script src="debug/orbit-integrity-monitor.js?v=0.1.3-console-cleanup-devkeys"></script>
+    <script>window.DEBUG_THRUST=window.DEBUG_THRUST||!1;</script>
+  <script>!function(){const t=document.getElementById("adv-throttle");t&&requestAnimationFrame(function e(){window.liquidEnginesOwned&&"none"===t.style.display&&(t.style.display="inline"),requestAnimationFrame(e)})}(),window.__tutorialScreenActive=!1,window.__tutorialInteractive=!1;const tutEl=document.getElementById("tutorial-screen"),tutText=document.getElementById("tutorial-text"),tutBtn=document.getElementById("tutorial-start");function showTutorial(){tutEl&&(tutEl.style.display="flex")}function hideTutorialStartGame(){if(tutEl){if(window.GameState&&"function"==typeof window.GameState.transition)try{window.GameState.transition(window.GameState.GAMEPLAY||"gameplay")}catch(t){}tutEl.style.display="none",window.__tutorialScreenActive=!1,window.__tutorialInteractive=!1}}tutBtn&&tutBtn.addEventListener("click",hideTutorialStartGame),window.addEventListener("keydown",function(t){window.__tutorialScreenActive&&window.__tutorialInteractive&&("Space"!==t.code&&"Enter"!==t.code||(t.preventDefault(),hideTutorialStartGame()))}),window.__activateTutorialScreen=function(){window.__tutorialScreenActive=!0,showTutorial(),setTimeout(()=>{window.__tutorialInteractive=!0},200)},console.log("[TUTORIAL] Tutorial controller ready, __activateTutorialScreen defined:",typeof window.__activateTutorialScreen);</script>
+  <script>window.addEventListener("error",function(a){const e=a.target;!e||"SCRIPT"!==e.tagName&&"IMG"!==e.tagName&&"LINK"!==e.tagName&&"AUDIO"!==e.tagName&&"VIDEO"!==e.tagName||console.warn("[RESOURCE][ERROR]","tag="+e.tagName,"src="+(e.src||e.href||e.currentSrc||""))},!0);</script>
+  <script>window.enablePerfProbe=function(){if(window.__perfProbeEnabled)return void console.log("[PERF] probe already enabled");const r=document.getElementById("game");if(!r)return void console.warn("[PERF] no canvas");const e=r.getContext("2d");if(!e)return void console.warn("[PERF] no 2d context");window.__perfProbeEnabled=!0;try{const r=e.createRadialGradient.bind(e);e.createRadialGradient=function(e,a,n,o,d,w){return window.__perfGrads=1+(0|window.__perfGrads),Number.isFinite(w)&&(window.__perfGradArea=(window.__perfGradArea||0)+Math.PI*(w*w)),r(e,a,n,o,d,w)}}catch(r){console.warn("[PERF] wrap createRadialGradient failed",r)}try{const r=e.drawImage.bind(e);e.drawImage=function(){let e=0;return 5===arguments.length?e=Math.abs((arguments[3]||0)*(arguments[4]||0)):9===arguments.length&&(e=Math.abs((arguments[7]||0)*(arguments[8]||0))),window.__perfDrawImgCount=(window.__perfDrawImgCount||0)+1,window.__perfDrawImgArea=(window.__perfDrawImgArea||0)+e,r.apply(this,arguments)}}catch(r){console.warn("[PERF] wrap drawImage failed",r)}let a=performance.now&&performance.now()||Date.now();!function e(){const n=performance.now&&performance.now()||Date.now();if(n-a>2e3){const e=window.devicePixelRatio||1,o=window.camera&&window.camera.zoom||1,d=0|window.__perfGrads,w=Math.round(window.__perfGradArea||0),t=0|window.__perfDrawImgCount,i=Math.round(window.__perfDrawImgArea||0),_="undefined"!=typeof particles&&particles?particles.length:void 0,f=0|window.__perfStarGradients,p=Math.round(window.__perfStarGradArea||0),c=0|window.__perfBodyGradients,s=Math.round(window.__perfBodyGradArea||0);console.log("[PERF]",{canvas:r.width+"x"+r.height,dpr:e,zoom:o,particles:_,gradients:d,gradArea:w,drawImageCount:t,drawImageArea:i,starGradients:f,starGradArea:p,bodyGradients:c,bodyGradArea:s}),window.__perfGrads=0,window.__perfGradArea=0,window.__perfDrawImgCount=0,window.__perfDrawImgArea=0,a=n,window.__perfStarGradients=0,window.__perfStarGradArea=0,window.__perfBodyGradients=0,window.__perfBodyGradArea=0}requestAnimationFrame(e)}(),console.log("[PERF] probe enabled")};</script>
+</body>
+</html>

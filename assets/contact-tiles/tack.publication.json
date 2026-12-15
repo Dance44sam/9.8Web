@@ -1,0 +1,127 @@
+{
+  "format": "canonical-contact-tile-publication/v1",
+  "bodyKey": "tack",
+  "generatorRevision": "any-wall-occupancy/1",
+  "sourcePublication": {
+    "path": "assets/contact-tiles/tack.json",
+    "byteLength": 58949,
+    "sha256": "ac3bc5a39165613dd4c7f314deaa2246b434d79dd3687157a59af2597dd868d3"
+  },
+  "tiles": [
+    {
+      "key": 2147385342,
+      "kind": "boundary",
+      "byteLength": 4218,
+      "sha256": "3a25caed597eedd9730b73a6fbde1f0c1a3e0e47e4b80e3da7ef7fb00f75a935"
+    },
+    {
+      "key": 2147385343,
+      "kind": "boundary",
+      "byteLength": 4650,
+      "sha256": "3f2fdb1c3c3b93e5b97db5de00de6f40eb68c7daedbc89b099f3d2229f829857"
+    },
+    {
+      "key": 2147385344,
+      "kind": "boundary",
+      "byteLength": 4909,
+      "sha256": "5c2f13a740ecf97c5a918be3dabd81b3830fc6271a6f63f405fb8e9db99717db"
+    },
+    {
+      "key": 2147385345,
+      "kind": "boundary",
+      "byteLength": 3885,
+      "sha256": "d2beb8600ee31ac1e9218e917480c86208796123e8a534d8d7c766ea012945b9"
+    },
+    {
+      "key": 2147450878,
+      "kind": "boundary",
+      "byteLength": 4738,
+      "sha256": "2b229561424d41966eef05c4e6ee37b81a67e03b779abcd6b717a31bd4dd2650"
+    },
+    {
+      "key": 2147450879,
+      "kind": "solid",
+      "byteLength": 186,
+      "sha256": "91bf057379849519b4810a249b6e54de618b0131a036bb5adf064b3eacb12019"
+    },
+    {
+      "key": 2147450880,
+      "kind": "solid",
+      "byteLength": 184,
+      "sha256": "85d6b94b5faf3397f9d4622c991354e38b3a7a7bef3503f53ef375f3f90bb3ae"
+    },
+    {
+      "key": 2147450881,
+      "kind": "boundary",
+      "byteLength": 4637,
+      "sha256": "e7be4e57b24b7c8176b7ea484f80b139f277ab95accd3e87f6e1eeece6e74dbe"
+    },
+    {
+      "key": 2147450882,
+      "kind": "boundary",
+      "byteLength": 2905,
+      "sha256": "b6aa6aebdec9f70c342390b0333888ebbafa086231782daa7d01afcdfc47af81"
+    },
+    {
+      "key": 2147516414,
+      "kind": "boundary",
+      "byteLength": 4749,
+      "sha256": "7e5734c50ddb119434fcf565aef0ab05f6a12c493e6d9a08fd05fc9f9e464b30"
+    },
+    {
+      "key": 2147516415,
+      "kind": "solid",
+      "byteLength": 185,
+      "sha256": "e0eeeff3d7ab7e91c75e0173610828a2da1f5945c1548c604a81cb2209efa0b8"
+    },
+    {
+      "key": 2147516416,
+      "kind": "solid",
+      "byteLength": 183,
+      "sha256": "2db6342cfd6111ad7dfbf4049c22a416523cda84cd1c70de39d002ce87eb8aef"
+    },
+    {
+      "key": 2147516417,
+      "kind": "solid",
+      "byteLength": 184,
+      "sha256": "6f3e255e15115680175500ec360a5f1a4623bafbd162c09d3c34817194ba72e9"
+    },
+    {
+      "key": 2147516418,
+      "kind": "boundary",
+      "byteLength": 4756,
+      "sha256": "8df1fb2f3c2c1b2993adbffee70801dc2fef1fa485fbf4e5aac6320fb7094955"
+    },
+    {
+      "key": 2147581950,
+      "kind": "boundary",
+      "byteLength": 3333,
+      "sha256": "bb563bfa890e0f99fa3041ded44e863bd08b4c95a94c294b64f28e9ab429d374"
+    },
+    {
+      "key": 2147581951,
+      "kind": "boundary",
+      "byteLength": 5069,
+      "sha256": "dc18fbe8da3e4748f459a288353ced9af8a2bac2c4a2decf816f2df69db35464"
+    },
+    {
+      "key": 2147581952,
+      "kind": "boundary",
+      "byteLength": 4960,
+      "sha256": "d934bca3c0cfd75b8acda08e9ffe1fea451fe4c3a3ebf9123b7794b1788cdc7f"
+    },
+    {
+      "key": 2147581953,
+      "kind": "boundary",
+      "byteLength": 4652,
+      "sha256": "ef0c16a63a57f569bc4350d526ffcfd16f3582aed75228d4dccbbf6d56f48ffb"
+    },
+    {
+      "key": 2147581954,
+      "kind": "boundary",
+      "byteLength": 1892,
+      "sha256": "dfb8a190caf780d8b647668d45622adaeed5ee7de9e40567382ec974a109e08c"
+    }
+  ],
+  "publicationHash": "30de75c564bb19aa1ea624ee960509fb92bc40ca1c775ff2cc14764675c7cfa9"
+}

@@ -1,0 +1,1 @@
+PartRenderers.register("tank-giant",function(e,r,n,s,t){_tankPressureVesselDraw(e,r,n,s,t)});

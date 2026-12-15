@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qel'Nara Camera Wrapper - Testing Iframe + Camera Transform</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #020611;
+      overflow: hidden;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    #display-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    /* Hidden iframe - we bake its content to canvas */
+    /* Size matches display canvas to prevent clipping at close zoom */
+    #render-iframe {
+      position: absolute;
+      top: -9999px;
+      left: -9999px;
+      width: 100vw;
+      height: 100vh;
+      border: none;
+    }
+
+    /* HUD overlay */
+    #hud {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      background: rgba(2, 6, 17, 0.85);
+      color: #7dd3fc;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.6;
+      z-index: 1000;
+      min-width: 280px;
+      border: 1px solid rgba(125, 211, 252, 0.2);
+    }
+    #hud .title {
+      color: #38bdf8;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    #hud .label { color: #94a3b8; }
+    #hud .value { color: #f0f9ff; font-weight: 500; }
+    #hud .section {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(125, 211, 252, 0.1);
+    }
+  </style>
+</head>
+<body>
+  <!-- Display canvas - final composited output -->
+  <canvas id="display-canvas"></canvas>
+
+  <!-- Hidden iframe containing 3D quadtree renderer -->
+  <iframe id="render-iframe" src="Qelnara_quadtree_prototype.html?embed=1"></iframe>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="title">Camera Wrapper Test</div>
+    <div id="stats">Loading iframe...</div>
+    <div class="section" style="font-size: 11px; color: #64748b;">
+      Scroll: zoom | WASD: pan | 0: reset
+    </div>
+  </div>
+
+<script>const displayCanvas=document.getElementById("display-canvas"),ctx=displayCanvas.getContext("2d"),iframe=document.getElementById("render-iframe"),statsDiv=document.getElementById("stats");let zoom=1,panX=0,panY=0;const MIN_ZOOM=1,MAX_ZOOM=64;function resizeCanvas(){displayCanvas.width=window.innerWidth,displayCanvas.height=window.innerHeight}resizeCanvas(),window.addEventListener("resize",resizeCanvas);let iframeReady=!1,iframeWindow=null;function updateIframeCamera(){if(!iframeReady||!iframeWindow)return;const e=displayCanvas.width,a=displayCanvas.height,n=Math.min(e,a),o=Math.max(e,a),t=2*Math.sqrt(zoom),l=Math.round(o*t),s=256*Math.ceil(l/256),i=Math.min(s,4096),r=n/i*zoom,d=e/2,p=a/2,m={minX:(0-d-panX)/r,maxX:(e-d-panX)/r,minY:(0-p-panY)/r,maxY:(a-p-panY)/r};window._wrapperCameraState={zoom,panX,panY,displayWidth:e,displayHeight:a,baseDim:n,renderSize:i,visibleRect:m},window.DEBUG_COORDS&&Math.random()<.02&&console.log("[Wrapper] Coord system:",{zoom:zoom.toFixed(1),panY:panY.toFixed(0),renderSize:i,baseDim:n,totalScale:r.toFixed(4),visibleY:[m.minY.toFixed(0),m.maxY.toFixed(0)]});try{if(iframeWindow.setCameraFromWrapper){const o={zoom,panX,panY,displayWidth:e,displayHeight:a,baseDim:n,renderSize:i,visibleRect:m};iframeWindow.setCameraFromWrapper(o)}}catch(e){}}function render(){const e=displayCanvas.width,a=displayCanvas.height;if(ctx.fillStyle="#020611",ctx.fillRect(0,0,e,a),!iframeReady)return void requestAnimationFrame(render);let n=null;try{n=iframeWindow.document.getElementById("gl")}catch(e){}if(!n)return void requestAnimationFrame(render);updateIframeCamera();n.width,n.height;ctx.drawImage(n,0,0,e,a),updateStats(),requestAnimationFrame(render)}function updateStats(){let e="N/A",a=0,n=0,o="",t="",l="N/A";try{if(iframeWindow&&iframeWindow.getQuadtreeStats){const l=iframeWindow.getQuadtreeStats();e=`${l.patchesDrawn}/${l.totalPatches} patches (${l.culledPercent}% culled)`,a=l.fps||0,n=l.triangles||0,void 0!==l.lodVisited&&(t=`<span class="label">LOD prune:</span> <span class="value">${l.lodCulled}/${l.lodVisited}</span> <span style="color:#f84">(${l.lodCulledPercent}% pruned)</span><br>`);const s=l.frustumCulledInside>0?"color:#f00;font-weight:bold":"";o=`backface:${l.backfaceCulled} frustum:${l.frustumCulledOutside}`+(l.frustumCulledInside>0?` <span style="${s}">BUG:${l.frustumCulledInside}</span>`:"")}const s=iframeWindow.document.getElementById("gl");s&&(l=`${s.width}px`)}catch(e){}statsDiv.innerHTML=`\n    <span class="label">Zoom:</span> <span class="value">${zoom.toFixed(1)}x</span><br>\n    <span class="label">Render:</span> <span class="value">${l}</span><br>\n    <span class="label">Pan:</span> <span class="value">X=${panX.toFixed(0)}px Y=${panY.toFixed(0)}px</span><br>\n    <span class="label">Patches:</span> <span class="value">${e}</span><br>\n    ${t}\n    <span class="label">Cull:</span> <span class="value">${o}</span><br>\n    <span class="label">Triangles:</span> <span class="value">${(n/1e3).toFixed(0)}K</span><br>\n    <span class="label">FPS:</span> <span class="value">${a}</span>\n  `}iframe.onload=()=>{console.log("[Wrapper] Iframe loaded"),iframeWindow=iframe.contentWindow,iframeReady=!0,iframeWindow.setEmbedMode&&iframeWindow.setEmbedMode(!0)},window.addEventListener("wheel",e=>{e.preventDefault();const a=Math.abs(e.deltaY)/100,n=Math.pow(e.deltaY>0?.9:1.1,a);zoom=Math.max(1,Math.min(64,zoom*n))},{passive:!1});const keys={};function updateInput(){const e=5*Math.sqrt(zoom);keys.w&&(panY+=e),keys.s&&(panY-=e),keys.a&&(panX+=e),keys.d&&(panX-=e),requestAnimationFrame(updateInput)}window.addEventListener("keydown",e=>{keys[e.key.toLowerCase()]=!0,"0"===e.key&&(zoom=1,panX=0,panY=0)}),window.addEventListener("keyup",e=>{keys[e.key.toLowerCase()]=!1}),window.setCamera=function(e,a,n){void 0!==e&&(zoom=e),void 0!==a&&(panX=a),void 0!==n&&(panY=n)},window.debugFrustumCulling=function(){if(updateIframeCamera(),!iframeWindow||!iframeWindow.debugFrustumCulling)return console.log("[Wrapper] debugFrustumCulling unavailable (iframe not ready)"),null;const e=iframeWindow.debugFrustumCulling();return window._wrapperCameraState&&console.log("[Wrapper] visibleRect:",window._wrapperCameraState.visibleRect),e},window.debugPoleCulling=function(){if(updateIframeCamera(),!iframeWindow||!iframeWindow.debugPoleCulling)return console.log("[Wrapper] debugPoleCulling unavailable (iframe not ready)"),null;const e=iframeWindow.debugPoleCulling();return window._wrapperCameraState&&console.log("[Wrapper] visibleRect:",window._wrapperCameraState.visibleRect),e},window.debugPatchDistribution=function(){if(updateIframeCamera(),!iframeWindow||!iframeWindow.getQuadtreeMesh)return console.log("[Wrapper] getQuadtreeMesh unavailable (iframe not ready)"),null;const e=iframeWindow.getQuadtreeMesh();if(!e)return console.log("[Wrapper] No quadtree mesh"),null;const a=e.getLeafNodes(),n=window._wrapperCameraState||{},o=n.visibleRect;console.log("=== PATCH DISTRIBUTION DEBUG ==="),console.log(`Zoom: ${zoom.toFixed(1)}x`),console.log(`Total leaves: ${a.length}`),console.log(`Split threshold: ${e.splitThreshold.toFixed(1)}`),console.log(`Max level: ${e.maxLevel}`);const t={},l={};for(const e of a)t[e.level]=(t[e.level]||0)+1,e.screenSize>0&&(l[e.level]=(l[e.level]||0)+1);console.log("\n--- PATCHES BY LEVEL ---");for(const e of Object.keys(t).sort((e,a)=>e-a)){const a=t[e],n=l[e]||0;console.log(`Level ${e}: ${n}/${a} drawn (${Math.round(n/a*100)}%)`)}if(!o)return console.log("\nNo visibleRect available"),{zoom,totalLeaves:a.length,byLevel:t,drawnByLevel:l};const s=o.maxX-o.minX,i=o.maxY-o.minY,r=s*i;console.log("\n--- VISIBLE RECT ---"),console.log(`Size: ${s.toFixed(0)} x ${i.toFixed(0)} = ${(r/1e3).toFixed(0)}K sq pixels`);let d=0,p=0;const m=[],c=Math.PI/4,u=(n.renderSize||1024)/(2*Math.tan(c/2));for(const e of a){if(0===e.screenSize)continue;const a=e.renderBounds;if(!a)continue;const n=a.minX*u,t=a.maxX*u,l=a.minY*u,s=a.maxY*u,i=(t-n)*(s-l),r=Math.max(n,o.minX),c=Math.min(t,o.maxX),f=Math.max(l,o.minY),g=Math.min(s,o.maxY);if(c>r&&g>f){const a=(c-r)*(g-f),n=a/i;n<.5&&i>100&&(d++,p+=i-a,m.length<5&&m.push({face:e.face,level:e.level,patchArea:i.toFixed(0),overlapPercent:(100*n).toFixed(1)}))}}console.log("\n--- WASTEFUL PATCHES (drawn but <50% visible) ---"),console.log(`Count: ${d}`),console.log(`Wasted area: ${(p/1e3).toFixed(0)}K sq pixels`),m.length>0&&(console.log("Examples:"),m.forEach((e,a)=>{console.log(`  [${a}] Face ${e.face} L${e.level}: ${e.patchArea}px², ${e.overlapPercent}% visible`)})),console.log("\n--- DIAGNOSIS ---");const f=Object.values(l).reduce((e,a)=>e+a,0),g=Math.round(100*(1-f/a.length));return g<50&&zoom>4?(console.log(`⚠️  Only ${g}% culled at ${zoom.toFixed(1)}x zoom`),console.log("   Need more aggressive LOD pruning during subdivision"),console.log("   Consider: overlap-weighted LOD size, or tighter frustum in LOD calc")):console.log(`✓ Culling at ${g}% - reasonable for ${zoom.toFixed(1)}x zoom`),{zoom,totalLeaves:a.length,byLevel:t,drawnByLevel:l,wastefulPatches:d,wastefulArea:p,cullPercent:g}},updateInput(),render(),console.log("[Wrapper] Camera wrapper initialized"),console.log("[Wrapper] Architecture:"),console.log("  1. Iframe renders 3D quadtree terrain"),console.log("  2. This wrapper applies camera transform (zoom/pan)"),console.log("  3. Iframe does frustum culling based on visible area");</script>
+</body>
+</html>

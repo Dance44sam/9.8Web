@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Building Catalog - Neon Rockets</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: linear-gradient(135deg, #0a0a12 0%, #0d0d1a 50%, #0a0a12 100%);
+      color: #fff;
+      font-family: 'Consolas', 'Monaco', monospace;
+      min-height: 100vh;
+      padding: 40px;
+    }
+    
+    h1 {
+      text-align: center;
+      color: #0ff;
+      font-size: 32px;
+      margin-bottom: 10px;
+      text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+      letter-spacing: 4px;
+    }
+    
+    .subtitle {
+      text-align: center;
+      color: #888;
+      margin-bottom: 40px;
+      font-size: 14px;
+    }
+    
+    .building-section {
+      margin-bottom: 60px;
+    }
+    
+    .section-title {
+      color: #ff6b00;
+      font-size: 24px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 107, 0, 0.3);
+      text-shadow: 0 0 15px rgba(255, 107, 0, 0.4);
+    }
+    
+    .building-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+    }
+    
+    .building-card {
+      background: rgba(15, 15, 25, 0.9);
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .building-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--tier-color, #0ff), transparent);
+    }
+    
+    .building-card.tier-1 { --tier-color: #00ff88; }
+    .building-card.tier-2 { --tier-color: #ffaa00; }
+    .building-card.tier-3 { --tier-color: #ff3366; }
+    
+    .tier-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    
+    .tier-1 .tier-badge { background: rgba(0, 255, 136, 0.2); color: #00ff88; border: 1px solid rgba(0, 255, 136, 0.4); }
+    .tier-2 .tier-badge { background: rgba(255, 170, 0, 0.2); color: #ffaa00; border: 1px solid rgba(255, 170, 0, 0.4); }
+    .tier-3 .tier-badge { background: rgba(255, 51, 102, 0.2); color: #ff3366; border: 1px solid rgba(255, 51, 102, 0.4); }
+    
+    .building-name {
+      font-size: 18px;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    
+    .building-desc {
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+    
+    .canvas-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(ellipse at center, rgba(20, 20, 35, 0.8) 0%, rgba(10, 10, 18, 0.9) 100%);
+      border-radius: 8px;
+      padding: 30px;
+      margin-bottom: 15px;
+      min-height: 280px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    
+    canvas {
+      image-rendering: pixelated;
+    }
+    
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    
+    .feature {
+      padding: 4px 10px;
+      background: rgba(0, 255, 255, 0.08);
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      border-radius: 4px;
+      font-size: 10px;
+      color: #0ff;
+    }
+    
+    .controls {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 15px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 8px;
+    }
+    
+    .controls label {
+      margin-right: 20px;
+      color: #888;
+    }
+    
+    .controls input[type="checkbox"] {
+      margin-right: 5px;
+    }
+    
+    .time-display {
+      color: #0ff;
+      font-size: 12px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>⚙️ BUILDING CATALOG</h1>
+  <p class="subtitle">Neon Rockets - Visual Reference Guide</p>
+  
+  <div class="controls">
+    <label>
+      <input type="checkbox" id="animateToggle" checked> Animate
+    </label>
+    <label>
+      <input type="checkbox" id="showGlowToggle" checked> Show Glow Effects
+    </label>
+    <label>
+      <input type="checkbox" id="nightModeToggle"> Night Mode (50% brightness)
+    </label>
+    <div class="time-display">Animation Time: <span id="timeDisplay">0.00</span>s</div>
+  </div>
+  
+  <!-- ASTEROID WARNING SYSTEM -->
+  <div class="building-section">
+    <h2 class="section-title">🛡️ ASTEROID WARNING SYSTEM</h2>
+    <div class="building-grid">
+      
+      <!-- Tier 1: Proximity Scanner -->
+      <div class="building-card tier-1">
+        <span class="tier-badge">TIER 1</span>
+        <h3 class="building-name">Proximity Scanner</h3>
+        <p class="building-desc">
+          Basic detection array that monitors the vicinity of a celestial body for nearby asteroids.
+          Emits a constant scanning pulse visible in the local area.
+        </p>
+        <div class="canvas-container">
+          <canvas id="aws-tier1" width="200" height="200"></canvas>
+        </div>
+        <div class="features">
+          <span class="feature">Vicinity Detection</span>
+          <span class="feature">Passive Scanning</span>
+          <span class="feature">Low Power</span>
+        </div>
+      </div>
+      
+      <!-- Tier 2: Trajectory Analyzer -->
+      <div class="building-card tier-2">
+        <span class="tier-badge">TIER 2</span>
+        <h3 class="building-name">Trajectory Analyzer</h3>
+        <p class="building-desc">
+          Advanced detection system with orbital computation capabilities. 
+          Predicts collision courses with the parent celestial body and issues early warnings.
+        </p>
+        <div class="canvas-container">
+          <canvas id="aws-tier2" width="200" height="200"></canvas>
+        </div>
+        <div class="features">
+          <span class="feature">Collision Prediction</span>
+          <span class="feature">Orbital Tracking</span>
+          <span class="feature">Body-Wide Coverage</span>
+        </div>
+      </div>
+      
+      <!-- Tier 3: Tracking Array -->
+      <div class="building-card tier-3">
+        <span class="tier-badge">TIER 3</span>
+        <h3 class="building-name">Tracking Array</h3>
+        <p class="building-desc">
+          Advanced multi-sensor tracking system with localized impact prediction.
+          Can identify threats to specific structures and track multiple targets simultaneously.
+        </p>
+        <div class="canvas-container">
+          <canvas id="aws-tier3" width="200" height="200"></canvas>
+        </div>
+        <div class="features">
+          <span class="feature">Local Impact Prediction</span>
+          <span class="feature">Structure Protection</span>
+          <span class="feature">Multi-Target Tracking</span>
+          <span class="feature">Defense Network</span>
+        </div>
+      </div>
+      
+      <!-- Tier 4: HEL - High Energy Laser -->
+      <div class="building-card tier-4" style="--tier-color: #ff4444;">
+        <span class="tier-badge" style="background: rgba(255, 68, 68, 0.2); color: #ff4444; border: 1px solid rgba(255, 68, 68, 0.4);">TIER 4</span>
+        <h3 class="building-name">High Energy Laser (HEL)</h3>
+        <p class="building-desc">
+          Active defense weapon system capable of destroying incoming asteroids.
+          Twin high-energy laser turret with rapid targeting and continuous fire capability.
+        </p>
+        <div class="canvas-container">
+          <canvas id="aws-tier4" width="200" height="200"></canvas>
+        </div>
+        <div class="features">
+          <span class="feature">Asteroid Destruction</span>
+          <span class="feature">Active Defense</span>
+          <span class="feature">Twin Laser Array</span>
+          <span class="feature">Auto-Targeting</span>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+  
+  <!-- Load AWS Building drawings from external file -->
+  <script src="aws_buildings.js"></script>
+  
+  <script>let globalTime=0;const cat=window.AWS_BUILDING_CATALOG,settings=cat?cat.settings:{animate:!0,showGlow:!0,nightMode:!1};document.getElementById("animateToggle").addEventListener("change",e=>{settings.animate=e.target.checked}),document.getElementById("showGlowToggle").addEventListener("change",e=>{settings.showGlow=e.target.checked}),document.getElementById("nightModeToggle").addEventListener("change",e=>{settings.nightMode=e.target.checked});const DEMO_HUES={tier1:160,tier2:35,tier3:280,tier4:0};function render(){if(settings.animate&&(globalTime+=.016),document.getElementById("timeDisplay").textContent=globalTime.toFixed(2),!cat)return console.error("AWS_BUILDING_CATALOG not loaded!"),void requestAnimationFrame(render);const e=[{id:"aws-tier1",draw:cat.drawAWSTier1,hue:DEMO_HUES.tier1},{id:"aws-tier2",draw:cat.drawAWSTier2,hue:DEMO_HUES.tier2},{id:"aws-tier3",draw:cat.drawAWSTier3,hue:DEMO_HUES.tier3},{id:"aws-tier4",draw:cat.drawAWSTier4,hue:DEMO_HUES.tier4}];for(const{id:t,draw:i,hue:n}of e){const e=document.getElementById(t);if(!e||!i)continue;const r=e.getContext("2d"),a=e.width/2,d=e.height/2;r.clearRect(0,0,e.width,e.height),r.strokeStyle="rgba(255, 255, 255, 0.1)",r.lineWidth=1,r.beginPath(),r.moveTo(0,d+55),r.lineTo(e.width,d+55),r.stroke(),i(r,globalTime,a,d,n)}requestAnimationFrame(render)}render();</script>
+</body>
+</html>

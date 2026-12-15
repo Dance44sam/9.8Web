@@ -1,0 +1,1631 @@
+{
+  "pxPerCell": 24,
+  "maxPx": 768,
+  "supersample": 2,
+  "baked": {
+    "adapter-4-16": "assets/3d/parts/adapter-4-16.glb",
+    "adapter-4-8": "assets/3d/parts/adapter-4-8.glb",
+    "adapter-8-16": "assets/3d/parts/adapter-8-16.glb",
+    "asteroid-compactor": "procedural:asteroid-compactor",
+    "capsule-cradle": "assets/3d/parts/capsule-cradle.glb",
+    "capsule-gemini": "assets/3d/parts/capsule-gemini.glb",
+    "cargo-bay-mini": "assets/3d/parts/cargo-bay-mini.glb",
+    "cargo-bay": "assets/3d/parts/cargo-bay.glb",
+    "cockpit-inline": "procedural:cockpit-inline",
+    "cockpit-rover": "procedural:cockpit-rover",
+    "cockpit-vanguard": "procedural:cockpit-vanguard",
+    "crew-cabin-mini": "assets/3d/parts/crew-cabin-mini.glb",
+    "crew-cabin": "assets/3d/parts/crew-cabin.glb",
+    "decoupler-16": "procedural:decoupler-16",
+    "decoupler-4": "procedural:decoupler-4",
+    "decoupler-basic": "assets/3d/parts/decoupler-basic.glb",
+    "decoupler-radial-16": "procedural:decoupler-radial-16",
+    "decoupler-radial-4": "procedural:decoupler-radial-4",
+    "decoupler-radial-8": "procedural:decoupler-radial-8",
+    "docking-port-inline": "procedural:docking-port-inline",
+    "docking-port-large": "assets/3d/parts/docking-port-large.glb",
+    "docking-port": "assets/3d/parts/docking-port.glb",
+    "engine-aether": "assets/3d/parts/engine-aether.glb",
+    "engine-anvil": "assets/3d/parts/engine-anvil.glb",
+    "engine-mk1": "assets/3d/parts/engine-mk1.glb",
+    "engine-ion": "assets/3d/parts/engine-ion.glb",
+    "engine-lift-mk2": "assets/3d/parts/engine-lift-mk2.glb",
+    "engine-mk2": "assets/3d/parts/engine-mk2.glb",
+    "engine-nuclear": "assets/3d/parts/engine-nuclear.glb",
+    "engine-turbofan": "assets/3d/parts/engine-turbofan.glb",
+    "fin-basic": "assets/3d/parts/fin-basic.glb",
+    "fin-heavy": "assets/3d/parts/fin-heavy.glb",
+    "fin-large": "assets/3d/parts/fin-large.glb",
+    "fts-charge": "procedural:fts-charge",
+    "fuel-refinery": "procedural:fuel-refinery",
+    "girder-giant": "assets/3d/parts/girder-giant.glb",
+    "girder-heavy": "assets/3d/parts/girder-heavy.glb",
+    "girder-large": "assets/3d/parts/girder-large.glb",
+    "girder-mini": "assets/3d/parts/girder-mini.glb",
+    "girder-slim": "assets/3d/parts/girder-slim.glb",
+    "girder-small": "assets/3d/parts/girder-small.glb",
+    "harpoon-launcher": "procedural:harpoon-launcher",
+    "landing-leg-mk2-stowed": "procedural:landing-leg-mk2",
+    "landing-leg-mk2-deployed": "procedural:landing-leg-mk2",
+    "landing-leg-stowed": "procedural:landing-leg",
+    "landing-leg-deployed": "procedural:landing-leg",
+    "light-flood": "procedural:light-flood",
+    "light-nav": "procedural:light-nav",
+    "light-spot": "procedural:light-spot",
+    "mapping-sensor-large": "procedural:mapping-sensor-large",
+    "mapping-sensor-medium": "procedural:mapping-sensor-medium",
+    "mapping-sensor-small": "procedural:mapping-sensor-small",
+    "mining-smelter": "procedural:mining-smelter",
+    "nose-basic": "assets/3d/parts/nose-basic.glb",
+    "nose-dome": "assets/3d/parts/nose-dome.glb",
+    "nose-ogive": "assets/3d/parts/nose-ogive.glb",
+    "nose-slim": "assets/3d/parts/nose-slim.glb",
+    "nose-spike": "assets/3d/parts/nose-spike.glb",
+    "nose-wedge-left": "assets/3d/parts/nose-wedge-left.glb",
+    "nose-wedge-mini-left": "assets/3d/parts/nose-wedge-mini-left.glb",
+    "nose-wedge-mini-right": "assets/3d/parts/nose-wedge-mini-right.glb",
+    "nose-wedge-right": "assets/3d/parts/nose-wedge-right.glb",
+    "nose-wedge-slim-left": "assets/3d/parts/nose-wedge-slim-left.glb",
+    "nose-wedge-slim-right": "assets/3d/parts/nose-wedge-slim-right.glb",
+    "parachute-drogue": "assets/3d/parts/parachute-drogue.glb",
+    "parachute": "assets/3d/parts/parachute.glb",
+    "probe-phantom": "assets/3d/parts/probe-phantom.glb",
+    "probe-voyager": "assets/3d/parts/probe-voyager.glb",
+    "rcs-tri-vent": "assets/3d/parts/rcs-tri-vent.glb",
+    "rcs-vent": "assets/3d/parts/rcs-vent.glb",
+    "sky-crane": "procedural:sky-crane",
+    "solar-array-large": "assets/3d/parts/solar-array-large.glb",
+    "solar-array-small": "assets/3d/parts/solar-array-small.glb",
+    "station-core-polaris": "procedural:station-core-polaris",
+    "tail-assembly": "procedural:tail-assembly",
+    "tank-giant": "assets/3d/parts/tank-giant.glb",
+    "tank-heavy": "assets/3d/parts/tank-heavy.glb",
+    "tank-large": "assets/3d/parts/tank-large.glb",
+    "tank-mini": "assets/3d/parts/tank-mini.glb",
+    "tank-slim": "assets/3d/parts/tank-slim.glb",
+    "tank-small": "assets/3d/parts/tank-small.glb",
+    "tank-sphere-large": "assets/3d/parts/tank-sphere-large.glb",
+    "tank-sphere-mini": "assets/3d/parts/tank-sphere-mini.glb",
+    "tank-sphere-small": "assets/3d/parts/tank-sphere-small.glb",
+    "tank-track": "procedural:tank-track",
+    "walker-drive": "procedural:walker-drive",
+    "wheel-airplane": "procedural:wheel-airplane",
+    "wheel-mammoth": "procedural:wheel-mammoth",
+    "wheel-mono": "procedural:wheel-mono",
+    "wing-tank-small": "procedural:wing-tank-small",
+    "__fairing-tool": "procedural:__fairing-tool",
+    "heat-shield": "procedural:heat-shield",
+    "engine-compact-liquid": "assets/3d/parts/engine-compact-liquid.glb",
+    "engine-compact-solid": "assets/3d/parts/engine-compact-solid.glb",
+    "engine-large-liquid": "assets/3d/parts/engine-large-liquid.glb",
+    "engine-mid-liquid": "assets/3d/parts/engine-mid-liquid.glb",
+    "engine-radial-solid": "assets/3d/parts/engine-radial-solid.glb",
+    "engine-vacuum-mid": "assets/3d/parts/engine-vacuum-mid.glb",
+    "sat-core-biosphere": "procedural:sat-core-biosphere",
+    "sat-core-magnetometer": "procedural:sat-core-magnetometer",
+    "sat-core-rack": "procedural:sat-core-rack",
+    "sat-core-radiometer": "procedural:sat-core-radiometer",
+    "sat-core-skimmer": "procedural:sat-core-skimmer",
+    "tracking-core-large": "procedural:tracking-core-large",
+    "tracking-core-small": "procedural:tracking-core-small",
+    "girder-flint": "assets/3d/parts/girder-flint.glb",
+    "girder-nugget": "assets/3d/parts/girder-nugget.glb"
+  },
+  "sizes": {
+    "adapter-4-16": [
+      386,
+      98
+    ],
+    "adapter-4-8": [
+      194,
+      98
+    ],
+    "adapter-8-16": [
+      386,
+      98
+    ],
+    "asteroid-compactor": [
+      314,
+      369
+    ],
+    "capsule-cradle": [
+      98,
+      103
+    ],
+    "capsule-gemini": [
+      194,
+      146
+    ],
+    "cargo-bay-mini": [
+      98,
+      98
+    ],
+    "cargo-bay": [
+      194,
+      194
+    ],
+    "cockpit-inline": [
+      195,
+      108
+    ],
+    "cockpit-rover": [
+      199,
+      152
+    ],
+    "cockpit-vanguard": [
+      292,
+      99
+    ],
+    "crew-cabin-mini": [
+      98,
+      98
+    ],
+    "crew-cabin": [
+      194,
+      194
+    ],
+    "decoupler-16": [
+      388,
+      26
+    ],
+    "decoupler-4": [
+      99,
+      26
+    ],
+    "decoupler-basic": [
+      194,
+      26
+    ],
+    "decoupler-radial-16": [
+      50,
+      386
+    ],
+    "decoupler-radial-4": [
+      26,
+      98
+    ],
+    "decoupler-radial-8": [
+      26,
+      194
+    ],
+    "docking-port-inline": [
+      194,
+      194
+    ],
+    "docking-port-large": [
+      50,
+      186
+    ],
+    "docking-port": [
+      26,
+      94
+    ],
+    "engine-aether": [
+      96,
+      98
+    ],
+    "engine-anvil": [
+      189,
+      194
+    ],
+    "engine-mk1": [
+      194,
+      146
+    ],
+    "engine-ion": [
+      98,
+      146
+    ],
+    "engine-lift-mk2": [
+      194,
+      242
+    ],
+    "engine-mk2": [
+      199,
+      387
+    ],
+    "engine-nuclear": [
+      194,
+      290
+    ],
+    "engine-turbofan": [
+      94,
+      109
+    ],
+    "fin-basic": [
+      46,
+      89
+    ],
+    "fin-heavy": [
+      134,
+      262
+    ],
+    "fin-large": [
+      68,
+      132
+    ],
+    "fts-charge": [
+      26,
+      26
+    ],
+    "fuel-refinery": [
+      290,
+      290
+    ],
+    "girder-giant": [
+      385,
+      768
+    ],
+    "girder-heavy": [
+      386,
+      578
+    ],
+    "girder-large": [
+      194,
+      578
+    ],
+    "girder-mini": [
+      98,
+      98
+    ],
+    "girder-slim": [
+      98,
+      290
+    ],
+    "girder-small": [
+      194,
+      194
+    ],
+    "harpoon-launcher": [
+      100,
+      264
+    ],
+    "landing-leg-mk2-stowed": [
+      51,
+      373
+    ],
+    "landing-leg-mk2-deployed": [
+      195,
+      519
+    ],
+    "landing-leg-stowed": [
+      31,
+      202
+    ],
+    "landing-leg-deployed": [
+      110,
+      292
+    ],
+    "light-flood": [
+      35,
+      69
+    ],
+    "light-nav": [
+      31,
+      33
+    ],
+    "light-spot": [
+      34,
+      33
+    ],
+    "mapping-sensor-large": [
+      226,
+      59
+    ],
+    "mapping-sensor-medium": [
+      99,
+      47
+    ],
+    "mapping-sensor-small": [
+      51,
+      40
+    ],
+    "mining-smelter": [
+      396,
+      314
+    ],
+    "nose-basic": [
+      197,
+      124
+    ],
+    "nose-dome": [
+      102,
+      100
+    ],
+    "nose-ogive": [
+      101,
+      100
+    ],
+    "nose-slim": [
+      101,
+      196
+    ],
+    "nose-spike": [
+      101,
+      100
+    ],
+    "nose-wedge-left": [
+      196,
+      195
+    ],
+    "nose-wedge-mini-left": [
+      100,
+      99
+    ],
+    "nose-wedge-mini-right": [
+      100,
+      99
+    ],
+    "nose-wedge-right": [
+      196,
+      195
+    ],
+    "nose-wedge-slim-left": [
+      100,
+      195
+    ],
+    "nose-wedge-slim-right": [
+      100,
+      195
+    ],
+    "parachute-drogue": [
+      50,
+      28
+    ],
+    "parachute": [
+      50,
+      26
+    ],
+    "probe-phantom": [
+      194,
+      50
+    ],
+    "probe-voyager": [
+      98,
+      26
+    ],
+    "rcs-tri-vent": [
+      25,
+      71
+    ],
+    "rcs-vent": [
+      25,
+      48
+    ],
+    "sky-crane": [
+      284,
+      102
+    ],
+    "solar-array-large": [
+      194,
+      386
+    ],
+    "solar-array-small": [
+      98,
+      194
+    ],
+    "station-core-polaris": [
+      202,
+      202
+    ],
+    "tail-assembly": [
+      239,
+      147
+    ],
+    "tank-giant": [
+      385,
+      768
+    ],
+    "tank-heavy": [
+      386,
+      578
+    ],
+    "tank-large": [
+      194,
+      578
+    ],
+    "tank-mini": [
+      98,
+      98
+    ],
+    "tank-slim": [
+      98,
+      290
+    ],
+    "tank-small": [
+      194,
+      194
+    ],
+    "tank-sphere-large": [
+      142,
+      131
+    ],
+    "tank-sphere-mini": [
+      50,
+      45
+    ],
+    "tank-sphere-small": [
+      97,
+      88
+    ],
+    "tank-track": [
+      223,
+      98
+    ],
+    "walker-drive": [
+      163,
+      186
+    ],
+    "wheel-airplane": [
+      50,
+      78
+    ],
+    "wheel-mammoth": [
+      163,
+      242
+    ],
+    "wheel-mono": [
+      83,
+      118
+    ],
+    "wing-tank-small": [
+      339,
+      107
+    ],
+    "__fairing-tool": [
+      208,
+      309
+    ],
+    "heat-shield": [
+      26,
+      26
+    ],
+    "engine-compact-liquid": [
+      98,
+      97
+    ],
+    "engine-compact-solid": [
+      97,
+      146
+    ],
+    "engine-large-liquid": [
+      194,
+      290
+    ],
+    "engine-mid-liquid": [
+      194,
+      194
+    ],
+    "engine-radial-solid": [
+      50,
+      141
+    ],
+    "engine-vacuum-mid": [
+      194,
+      193
+    ],
+    "sat-core-biosphere": [
+      48,
+      49
+    ],
+    "sat-core-magnetometer": [
+      25,
+      74
+    ],
+    "sat-core-rack": [
+      121,
+      46
+    ],
+    "sat-core-radiometer": [
+      50,
+      24
+    ],
+    "sat-core-skimmer": [
+      26,
+      50
+    ],
+    "tracking-core-large": [
+      50,
+      71
+    ],
+    "tracking-core-small": [
+      56,
+      28
+    ],
+    "girder-flint": [
+      50,
+      50
+    ],
+    "girder-nugget": [
+      26,
+      26
+    ]
+  },
+  "grids": {
+    "adapter-4-16": [
+      16,
+      4
+    ],
+    "adapter-4-8": [
+      8,
+      4
+    ],
+    "adapter-8-16": [
+      16,
+      4
+    ],
+    "asteroid-compactor": [
+      12,
+      14
+    ],
+    "capsule-cradle": [
+      4,
+      4
+    ],
+    "capsule-gemini": [
+      8,
+      6
+    ],
+    "cargo-bay-mini": [
+      4,
+      4
+    ],
+    "cargo-bay": [
+      8,
+      8
+    ],
+    "cockpit-inline": [
+      8,
+      4
+    ],
+    "cockpit-rover": [
+      8,
+      6
+    ],
+    "cockpit-vanguard": [
+      12,
+      4
+    ],
+    "crew-cabin-mini": [
+      4,
+      4
+    ],
+    "crew-cabin": [
+      8,
+      8
+    ],
+    "decoupler-16": [
+      16,
+      1
+    ],
+    "decoupler-4": [
+      4,
+      1
+    ],
+    "decoupler-basic": [
+      8,
+      1
+    ],
+    "decoupler-radial-16": [
+      2,
+      16
+    ],
+    "decoupler-radial-4": [
+      1,
+      4
+    ],
+    "decoupler-radial-8": [
+      1,
+      8
+    ],
+    "docking-port-inline": [
+      8,
+      8
+    ],
+    "docking-port-large": [
+      2,
+      8
+    ],
+    "docking-port": [
+      1,
+      4
+    ],
+    "engine-aether": [
+      4,
+      4
+    ],
+    "engine-anvil": [
+      8,
+      8
+    ],
+    "engine-mk1": [
+      8,
+      6
+    ],
+    "engine-ion": [
+      4,
+      6
+    ],
+    "engine-lift-mk2": [
+      8,
+      10
+    ],
+    "engine-mk2": [
+      8,
+      16
+    ],
+    "engine-nuclear": [
+      8,
+      12
+    ],
+    "engine-turbofan": [
+      4,
+      4
+    ],
+    "fin-basic": [
+      2,
+      4
+    ],
+    "fin-heavy": [
+      6,
+      12
+    ],
+    "fin-large": [
+      3,
+      6
+    ],
+    "fts-charge": [
+      1,
+      1
+    ],
+    "fuel-refinery": [
+      12,
+      12
+    ],
+    "girder-giant": [
+      16,
+      32
+    ],
+    "girder-heavy": [
+      16,
+      24
+    ],
+    "girder-large": [
+      8,
+      24
+    ],
+    "girder-mini": [
+      4,
+      4
+    ],
+    "girder-slim": [
+      4,
+      12
+    ],
+    "girder-small": [
+      8,
+      8
+    ],
+    "harpoon-launcher": [
+      4,
+      8
+    ],
+    "landing-leg-mk2-stowed": [
+      2,
+      16
+    ],
+    "landing-leg-mk2-deployed": [
+      2,
+      16
+    ],
+    "landing-leg-stowed": [
+      1,
+      8
+    ],
+    "landing-leg-deployed": [
+      1,
+      8
+    ],
+    "light-flood": [
+      2,
+      3
+    ],
+    "light-nav": [
+      1,
+      2
+    ],
+    "light-spot": [
+      1,
+      3
+    ],
+    "mapping-sensor-large": [
+      8,
+      2
+    ],
+    "mapping-sensor-medium": [
+      4,
+      2
+    ],
+    "mapping-sensor-small": [
+      2,
+      2
+    ],
+    "mining-smelter": [
+      14,
+      11
+    ],
+    "nose-basic": [
+      8,
+      5
+    ],
+    "nose-dome": [
+      4,
+      4
+    ],
+    "nose-ogive": [
+      4,
+      4
+    ],
+    "nose-slim": [
+      4,
+      8
+    ],
+    "nose-spike": [
+      4,
+      4
+    ],
+    "nose-wedge-left": [
+      8,
+      8
+    ],
+    "nose-wedge-mini-left": [
+      4,
+      4
+    ],
+    "nose-wedge-mini-right": [
+      4,
+      4
+    ],
+    "nose-wedge-right": [
+      8,
+      8
+    ],
+    "nose-wedge-slim-left": [
+      4,
+      8
+    ],
+    "nose-wedge-slim-right": [
+      4,
+      8
+    ],
+    "parachute-drogue": [
+      2,
+      1
+    ],
+    "parachute": [
+      2,
+      1
+    ],
+    "probe-phantom": [
+      8,
+      2
+    ],
+    "probe-voyager": [
+      4,
+      1
+    ],
+    "rcs-tri-vent": [
+      1,
+      3
+    ],
+    "rcs-vent": [
+      1,
+      2
+    ],
+    "sky-crane": [
+      12,
+      4
+    ],
+    "solar-array-large": [
+      8,
+      16
+    ],
+    "solar-array-small": [
+      4,
+      8
+    ],
+    "station-core-polaris": [
+      8,
+      8
+    ],
+    "tail-assembly": [
+      10,
+      4
+    ],
+    "tank-giant": [
+      16,
+      32
+    ],
+    "tank-heavy": [
+      16,
+      24
+    ],
+    "tank-large": [
+      8,
+      24
+    ],
+    "tank-mini": [
+      4,
+      4
+    ],
+    "tank-slim": [
+      4,
+      12
+    ],
+    "tank-small": [
+      8,
+      8
+    ],
+    "tank-sphere-large": [
+      6,
+      6
+    ],
+    "tank-sphere-mini": [
+      2,
+      2
+    ],
+    "tank-sphere-small": [
+      4,
+      4
+    ],
+    "tank-track": [
+      12,
+      4
+    ],
+    "walker-drive": [
+      6,
+      3
+    ],
+    "wheel-airplane": [
+      2,
+      1
+    ],
+    "wheel-mammoth": [
+      8,
+      10
+    ],
+    "wheel-mono": [
+      4,
+      5
+    ],
+    "wing-tank-small": [
+      14,
+      4
+    ],
+    "__fairing-tool": [
+      8,
+      13
+    ],
+    "heat-shield": [
+      1,
+      1
+    ],
+    "engine-compact-liquid": [
+      4,
+      4
+    ],
+    "engine-compact-solid": [
+      4,
+      6
+    ],
+    "engine-large-liquid": [
+      8,
+      12
+    ],
+    "engine-mid-liquid": [
+      8,
+      8
+    ],
+    "engine-radial-solid": [
+      2,
+      6
+    ],
+    "engine-vacuum-mid": [
+      8,
+      8
+    ],
+    "sat-core-biosphere": [
+      2,
+      2
+    ],
+    "sat-core-magnetometer": [
+      1,
+      3
+    ],
+    "sat-core-rack": [
+      4,
+      2
+    ],
+    "sat-core-radiometer": [
+      2,
+      1
+    ],
+    "sat-core-skimmer": [
+      1,
+      2
+    ],
+    "tracking-core-large": [
+      2,
+      3
+    ],
+    "tracking-core-small": [
+      2,
+      1
+    ],
+    "girder-flint": [
+      2,
+      2
+    ],
+    "girder-nugget": [
+      1,
+      1
+    ]
+  },
+  "rects": {
+    "adapter-4-16": [
+      -0.042,
+      -0.042,
+      16.083,
+      4.083
+    ],
+    "adapter-4-8": [
+      -0.042,
+      -0.042,
+      8.083,
+      4.083
+    ],
+    "adapter-8-16": [
+      -0.042,
+      -0.042,
+      16.083,
+      4.083
+    ],
+    "asteroid-compactor": [
+      -0.542,
+      -0.542,
+      13.083,
+      15.393
+    ],
+    "capsule-cradle": [
+      -0.042,
+      -0.042,
+      4.083,
+      4.297
+    ],
+    "capsule-gemini": [
+      -0.042,
+      -0.042,
+      8.083,
+      6.083
+    ],
+    "cargo-bay-mini": [
+      -0.042,
+      -0.042,
+      4.083,
+      4.083
+    ],
+    "cargo-bay": [
+      -0.042,
+      -0.042,
+      8.083,
+      8.083
+    ],
+    "cockpit-inline": [
+      -0.057,
+      0.023,
+      8.113,
+      4.518
+    ],
+    "cockpit-rover": [
+      -0.102,
+      -0.142,
+      8.306,
+      6.323
+    ],
+    "cockpit-vanguard": [
+      -0.057,
+      0.023,
+      12.178,
+      4.118
+    ],
+    "crew-cabin-mini": [
+      -0.042,
+      -0.042,
+      4.083,
+      4.083
+    ],
+    "crew-cabin": [
+      -0.042,
+      -0.042,
+      8.083,
+      8.083
+    ],
+    "decoupler-16": [
+      -0.09,
+      -0.042,
+      16.179,
+      1.083
+    ],
+    "decoupler-4": [
+      -0.054,
+      -0.042,
+      4.107,
+      1.083
+    ],
+    "decoupler-basic": [
+      -0.042,
+      -0.042,
+      8.083,
+      1.083
+    ],
+    "decoupler-radial-16": [
+      -0.052,
+      -0.042,
+      2.103,
+      16.083
+    ],
+    "decoupler-radial-4": [
+      -0.052,
+      -0.042,
+      1.103,
+      4.083
+    ],
+    "decoupler-radial-8": [
+      -0.052,
+      -0.042,
+      1.103,
+      8.083
+    ],
+    "docking-port-inline": [
+      -0.042,
+      -0.042,
+      8.083,
+      8.083
+    ],
+    "docking-port-large": [
+      -0.042,
+      0.118,
+      2.093,
+      7.763
+    ],
+    "docking-port": [
+      -0.042,
+      0.038,
+      1.088,
+      3.923
+    ],
+    "engine-aether": [
+      -0.002,
+      -0.042,
+      4.003,
+      4.063
+    ],
+    "engine-anvil": [
+      0.058,
+      -0.042,
+      7.883,
+      8.063
+    ],
+    "engine-mk1": [
+      -0.042,
+      -0.042,
+      8.083,
+      6.083
+    ],
+    "engine-ion": [
+      -0.042,
+      -0.042,
+      4.083,
+      6.083
+    ],
+    "engine-lift-mk2": [
+      -0.042,
+      -0.042,
+      8.083,
+      10.083
+    ],
+    "engine-mk2": [
+      -0.138,
+      -0.052,
+      8.276,
+      16.143
+    ],
+    "engine-nuclear": [
+      -0.042,
+      -0.042,
+      8.083,
+      12.083
+    ],
+    "engine-turbofan": [
+      0.036,
+      -0.282,
+      3.929,
+      4.552
+    ],
+    "fin-basic": [
+      0.118,
+      0.146,
+      1.923,
+      3.695
+    ],
+    "fin-heavy": [
+      0.438,
+      0.522,
+      5.603,
+      10.919
+    ],
+    "fin-large": [
+      0.198,
+      0.24,
+      2.843,
+      5.501
+    ],
+    "fts-charge": [
+      -0.032,
+      -0.032,
+      1.063,
+      1.063
+    ],
+    "fuel-refinery": [
+      -0.042,
+      -0.042,
+      12.083,
+      12.083
+    ],
+    "girder-giant": [
+      -0.042,
+      -0.042,
+      16.083,
+      32.083
+    ],
+    "girder-heavy": [
+      -0.042,
+      -0.042,
+      16.083,
+      24.083
+    ],
+    "girder-large": [
+      -0.042,
+      -0.042,
+      8.083,
+      24.083
+    ],
+    "girder-mini": [
+      -0.042,
+      -0.042,
+      4.083,
+      4.083
+    ],
+    "girder-slim": [
+      -0.042,
+      -0.042,
+      4.083,
+      12.083
+    ],
+    "girder-small": [
+      -0.042,
+      -0.042,
+      8.083,
+      8.083
+    ],
+    "harpoon-launcher": [
+      -0.092,
+      -2.932,
+      4.183,
+      10.997
+    ],
+    "landing-leg-mk2-stowed": [
+      -0.072,
+      0.538,
+      2.143,
+      15.553
+    ],
+    "landing-leg-mk2-deployed": [
+      -6.073,
+      -5.552,
+      8.144,
+      21.643
+    ],
+    "landing-leg-stowed": [
+      -0.15,
+      -0.347,
+      1.301,
+      8.418
+    ],
+    "landing-leg-deployed": [
+      -3.524,
+      -4.089,
+      4.596,
+      12.16
+    ],
+    "light-flood": [
+      -0.012,
+      0.058,
+      1.458,
+      2.873
+    ],
+    "light-nav": [
+      -0.052,
+      0.307,
+      1.295,
+      1.385
+    ],
+    "light-spot": [
+      -0.052,
+      0.807,
+      1.421,
+      1.385
+    ],
+    "mapping-sensor-large": [
+      -0.705,
+      -0.102,
+      9.411,
+      2.463
+    ],
+    "mapping-sensor-medium": [
+      -0.072,
+      -0.102,
+      4.143,
+      1.964
+    ],
+    "mapping-sensor-small": [
+      -0.072,
+      -0.102,
+      2.143,
+      1.671
+    ],
+    "mining-smelter": [
+      -1.242,
+      -1.042,
+      16.483,
+      13.083
+    ],
+    "nose-basic": [
+      -0.102,
+      -0.042,
+      8.203,
+      5.153
+    ],
+    "nose-dome": [
+      -0.131,
+      -0.042,
+      4.262,
+      4.153
+    ],
+    "nose-ogive": [
+      -0.102,
+      -0.042,
+      4.203,
+      4.153
+    ],
+    "nose-slim": [
+      -0.102,
+      -0.042,
+      4.203,
+      8.153
+    ],
+    "nose-spike": [
+      -0.102,
+      -0.042,
+      4.203,
+      4.153
+    ],
+    "nose-wedge-left": [
+      -0.072,
+      -0.042,
+      8.173,
+      8.143
+    ],
+    "nose-wedge-mini-left": [
+      -0.072,
+      -0.042,
+      4.173,
+      4.143
+    ],
+    "nose-wedge-mini-right": [
+      -0.102,
+      -0.042,
+      4.173,
+      4.143
+    ],
+    "nose-wedge-right": [
+      -0.102,
+      -0.042,
+      8.173,
+      8.143
+    ],
+    "nose-wedge-slim-left": [
+      -0.072,
+      -0.042,
+      4.173,
+      8.143
+    ],
+    "nose-wedge-slim-right": [
+      -0.102,
+      -0.042,
+      4.173,
+      8.143
+    ],
+    "parachute-drogue": [
+      -0.044,
+      -0.042,
+      2.089,
+      1.183
+    ],
+    "parachute": [
+      -0.042,
+      -0.042,
+      2.083,
+      1.083
+    ],
+    "probe-phantom": [
+      -0.042,
+      -0.042,
+      8.083,
+      2.083
+    ],
+    "probe-voyager": [
+      -0.042,
+      -0.042,
+      4.083,
+      1.083
+    ],
+    "rcs-tri-vent": [
+      0.016,
+      0.026,
+      1.025,
+      2.947
+    ],
+    "rcs-vent": [
+      0.006,
+      0.008,
+      1.035,
+      1.983
+    ],
+    "sky-crane": [
+      0.078,
+      -0.102,
+      11.843,
+      4.253
+    ],
+    "solar-array-large": [
+      -0.042,
+      -0.099,
+      8.083,
+      16.082
+    ],
+    "solar-array-small": [
+      -0.042,
+      -0.097,
+      4.083,
+      8.082
+    ],
+    "station-core-polaris": [
+      -0.202,
+      -0.202,
+      8.403,
+      8.403
+    ],
+    "tail-assembly": [
+      0.083,
+      -0.064,
+      9.973,
+      6.142
+    ],
+    "tank-giant": [
+      -0.042,
+      -0.042,
+      16.083,
+      32.083
+    ],
+    "tank-heavy": [
+      -0.042,
+      -0.042,
+      16.083,
+      24.083
+    ],
+    "tank-large": [
+      -0.042,
+      -0.042,
+      8.083,
+      24.083
+    ],
+    "tank-mini": [
+      -0.042,
+      -0.042,
+      4.083,
+      4.083
+    ],
+    "tank-slim": [
+      -0.042,
+      -0.042,
+      4.083,
+      12.083
+    ],
+    "tank-small": [
+      -0.042,
+      -0.042,
+      8.083,
+      8.083
+    ],
+    "tank-sphere-large": [
+      -0.042,
+      0.258,
+      5.935,
+      5.476
+    ],
+    "tank-sphere-mini": [
+      -0.042,
+      0.058,
+      2.073,
+      1.883
+    ],
+    "tank-sphere-small": [
+      -0.042,
+      0.158,
+      4.023,
+      3.683
+    ],
+    "tank-track": [
+      1.364,
+      0.058,
+      9.272,
+      4.083
+    ],
+    "walker-drive": [
+      -0.721,
+      -4.642,
+      6.788,
+      7.753
+    ],
+    "wheel-airplane": [
+      -0.042,
+      -2.051,
+      2.083,
+      3.242
+    ],
+    "wheel-mammoth": [
+      0.598,
+      -0.042,
+      6.803,
+      10.083
+    ],
+    "wheel-mono": [
+      0.278,
+      0.118,
+      3.443,
+      4.923
+    ],
+    "wing-tank-small": [
+      -0.057,
+      -0.477,
+      14.113,
+      4.454
+    ],
+    "__fairing-tool": [
+      -0.342,
+      -0.042,
+      8.683,
+      12.883
+    ],
+    "heat-shield": [
+      -0.042,
+      -0.042,
+      1.083,
+      1.083
+    ],
+    "engine-compact-liquid": [
+      -0.041,
+      -0.008,
+      4.081,
+      4.05
+    ],
+    "engine-compact-solid": [
+      -0.022,
+      -0.032,
+      4.043,
+      6.073
+    ],
+    "engine-large-liquid": [
+      -0.042,
+      -0.027,
+      8.083,
+      12.068
+    ],
+    "engine-mid-liquid": [
+      -0.041,
+      -0.037,
+      8.081,
+      8.078
+    ],
+    "engine-radial-solid": [
+      -0.042,
+      0.12,
+      2.072,
+      5.872
+    ],
+    "engine-vacuum-mid": [
+      -0.041,
+      0.008,
+      8.081,
+      8.033
+    ],
+    "sat-core-biosphere": [
+      -0.001,
+      -0.042,
+      2.001,
+      2.023
+    ],
+    "sat-core-magnetometer": [
+      -0.017,
+      -0.042,
+      1.033,
+      3.098
+    ],
+    "sat-core-rack": [
+      -0.522,
+      -0.042,
+      5.043,
+      1.913
+    ],
+    "sat-core-radiometer": [
+      -0.042,
+      -0.042,
+      2.083,
+      0.993
+    ],
+    "sat-core-skimmer": [
+      -0.034,
+      -0.042,
+      1.067,
+      2.083
+    ],
+    "tracking-core-large": [
+      -0.042,
+      -0.042,
+      2.083,
+      2.958
+    ],
+    "tracking-core-small": [
+      -0.163,
+      -0.042,
+      2.326,
+      1.173
+    ],
+    "girder-flint": [
+      -0.042,
+      -0.042,
+      2.083,
+      2.083
+    ],
+    "girder-nugget": [
+      -0.042,
+      -0.042,
+      1.083,
+      1.083
+    ]
+  },
+  "variants": {
+    "landing-leg-mk2": {
+      "stowed": "landing-leg-mk2-stowed",
+      "deployed": "landing-leg-mk2-deployed"
+    },
+    "landing-leg": {
+      "stowed": "landing-leg-stowed",
+      "deployed": "landing-leg-deployed"
+    }
+  },
+  "missing": [
+    "fairing-shell"
+  ]
+}

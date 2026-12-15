@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "axis": {
+    "forward": "+Y",
+    "exhaust": "-Y",
+    "width": "X",
+    "depth": "Z"
+  },
+  "units": "blender",
+  "parts": {
+    "capsule_basic": {
+      "model": "assets/3d/rocket_parts/capsule_basic.glb",
+      "length": 1.1,
+      "radius": 0.45,
+      "attachTop": {
+        "x": 0,
+        "y": 0.55
+      },
+      "attachBottom": {
+        "x": 0,
+        "y": -0.55
+      },
+      "collider": {
+        "type": "capsule",
+        "radius": 0.45,
+        "front": 0.55,
+        "back": 0.55
+      },
+      "tags": [
+        "capsule",
+        "crew",
+        "metal",
+        "glass"
+      ]
+    },
+    "fuel_tank_basic": {
+      "model": "assets/3d/rocket_parts/fuel_tank_basic.glb",
+      "length": 1.6,
+      "radius": 0.45,
+      "attachTop": {
+        "x": 0,
+        "y": 0.8
+      },
+      "attachBottom": {
+        "x": 0,
+        "y": -0.8
+      },
+      "collider": {
+        "type": "capsule",
+        "radius": 0.45,
+        "front": 0.8,
+        "back": 0.8
+      },
+      "tags": [
+        "tank",
+        "fuel",
+        "metal"
+      ]
+    },
+    "engine_basic": {
+      "model": "assets/3d/rocket_parts/engine_basic.glb",
+      "length": 0.9,
+      "radius": 0.45,
+      "attachTop": {
+        "x": 0,
+        "y": 0.45
+      },
+      "attachBottom": {
+        "x": 0,
+        "y": -0.45
+      },
+      "exhaustPoint": {
+        "x": 0,
+        "y": -0.45
+      },
+      "collider": {
+        "type": "capsule",
+        "radius": 0.42,
+        "front": 0.45,
+        "back": 0.45
+      },
+      "tags": [
+        "engine",
+        "thrust",
+        "metal",
+        "emissive"
+      ]
+    }
+  },
+  "prototypeAssembly": [
+    {
+      "part": "capsule_basic"
+    },
+    {
+      "part": "fuel_tank_basic"
+    },
+    {
+      "part": "engine_basic"
+    }
+  ]
+}

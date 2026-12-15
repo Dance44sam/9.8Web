@@ -1,0 +1,337 @@
+/* ui/tech-tree.css - the Research app (Ops Dock).
+   Paper-instrument surface per the 2026-07-27 base-scene style study:
+   opaque paper for focused desk work, sharing the game grammar (bracket
+   selection, hairline rules, mono data, normal-states-gray). Scoped to
+   #ods-techtree; radius 0 throughout. */
+
+#ods-techtree {
+  /* 2026-08-28 finishing pass: warmer paper, no frame border - the panel
+     reads as a physical sheet lifted off the scene by its shadow. */
+  --tta-ground: #ECE9E1;
+  --tta-surface: #F6F4ED;
+  --tta-white: #FDFBF5;
+  --tta-hair: #D8D3C8;
+  --tta-rule: #B3ADA2;
+  --tta-ink: #28241E;
+  --tta-mut: #5E584F;
+  --tta-dim: #948D80;
+  --tta-acc: #B04A11;
+  --tta-brass: #8A6A1C;
+  /* Researched-state plate and the edges between researched nodes. These were
+     literals until 2026-09-22, so in dark mode the card kept its cream fill
+     while its ink flipped light and the text became unreadable. */
+  --tta-owned: #F6ECD6;
+  --tta-edge-done: #D9C9A4;
+  --tta-edge: #B8B4AC;
+  --tta-edge-off: #DDDAD4;
+
+  position: fixed;
+  z-index: 60;
+  display: none;
+  flex-direction: column;
+  width: min(1240px, calc(100vw - 96px));
+  max-height: calc(100vh - var(--ops-dock-top, 96px) - 20px);
+  background: var(--tta-ground);
+  border: none;
+  box-shadow: 0 16px 48px rgba(24, 18, 8, .38), 0 2px 10px rgba(24, 18, 8, .22);
+  color: var(--tta-ink);
+  font-family: var(--ui-font, 'D-DIN', system-ui, sans-serif);
+  font-size: 12px;
+}
+#ods-techtree * { box-sizing: border-box; border-radius: 0; }
+
+#ods-techtree .tta-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 9px 13px 7px;
+  border-bottom: 1px solid var(--tta-rule);
+}
+#ods-techtree .tta-title {
+  font-family: var(--ui-font-display, 'D-DIN Condensed', sans-serif);
+  font-size: 15px;
+  font-weight: 700;
+}
+/* The X in the top right corner, one of the three exits this panel now offers.
+   margin-left: auto pushes it to the corner without adding a wrapper, and the
+   geometry follows the panel's own rules: square, one hairline, no glow. */
+#ods-techtree .tta-x {
+  margin-left: auto;
+  align-self: center;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--tta-hair);
+  color: var(--tta-mut);
+  font-family: var(--ui-font, system-ui, sans-serif);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+#ods-techtree .tta-x:hover,
+#ods-techtree .tta-x:focus-visible {
+  border-color: var(--tta-rule);
+  color: var(--tta-ink);
+  outline: none;
+}
+#ods-techtree .tta-num {
+  font-family: var(--ui-font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  color: var(--tta-mut);
+}
+#ods-techtree .tta-cr { margin-left: auto; }
+#ods-techtree .tta-cr b { color: var(--tta-ink); font-weight: 600; }
+
+/* Science balance: the currency this panel spends, so it outranks the node
+   counter instead of matching it. Label spelled out (SCI read as an
+   abbreviation nobody had to learn), number in brass at display size. */
+#ods-techtree .tta-sci {
+  margin-left: auto;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.05;
+  padding-right: 4px;
+}
+#ods-techtree .tta-sci .lbl {
+  font-family: var(--ui-font, 'D-DIN', system-ui, sans-serif);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: var(--tta-dim);
+}
+/* Two auto margins in one flex row split the slack evenly, which left the
+   balance floating mid-header. When the X follows the balance it takes a fixed
+   gap instead, so the number sits hard right and the gap is deliberate. */
+#ods-techtree .tta-sci + .tta-x { margin-left: 18px; }
+#ods-techtree .tta-sci b {
+  font-family: var(--ui-font-mono, ui-monospace, monospace);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--tta-brass);
+  margin-top: 1px;
+}
+
+/* ready strip: affordable now (bright), next unaffordable few (dim) */
+#ods-techtree .tta-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-height: 30px;
+  padding: 5px 13px;
+  border-bottom: 1px solid var(--tta-hair);
+}
+#ods-techtree .tta-strip .lbl { font-size: 10.5px; color: var(--tta-dim); }
+#ods-techtree .tta-chip {
+  border: none;
+  box-shadow: 0 1px 4px rgba(60, 48, 24, .2);
+  background: var(--tta-white);
+  color: var(--tta-ink);
+  font: inherit;
+  font-size: 11px;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+#ods-techtree .tta-chip i {
+  font-style: normal;
+  font-family: var(--ui-font-mono, ui-monospace, monospace);
+  font-size: 10px;
+  color: var(--tta-brass);
+  font-weight: 600;
+  margin-left: 6px;
+}
+#ods-techtree .tta-chip.dim { color: var(--tta-dim); border-color: var(--tta-hair); }
+#ods-techtree .tta-chip.dim i { color: var(--tta-dim); font-weight: 400; }
+
+/* the transit map: one fixed auto-fit zoom, sideways scroll only */
+#ods-techtree .tta-map { flex: 1; min-height: 240px; overflow: auto; }
+#ods-techtree .tta-mapsize { position: relative; }
+#ods-techtree .tta-world { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+#ods-techtree .tta-world svg { position: absolute; top: 0; left: 0; }
+#ods-techtree .tta-edge { fill: none; stroke: var(--tta-edge); stroke-width: 1.2; }
+#ods-techtree .tta-edge.done { stroke: var(--tta-edge-done); stroke-width: 1.6; }
+#ods-techtree .tta-edge.off { stroke: var(--tta-edge-off); stroke-dasharray: 3 3; }
+#ods-techtree .tta-edge.hi { stroke: var(--tta-acc); stroke-width: 1.8; }
+#ods-techtree .tta-nd {
+  position: absolute;
+  width: 172px;
+  padding: 4px 9px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: baseline;
+  background: var(--tta-surface);
+  color: var(--tta-mut);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+#ods-techtree .tta-nd .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#ods-techtree .tta-nd .st {
+  font-family: var(--ui-font-mono, ui-monospace, monospace);
+  font-size: 10px;
+  color: var(--tta-dim);
+  flex-shrink: 0;
+}
+#ods-techtree .tta-nd.owned { color: var(--tta-ink); background: var(--tta-owned); }
+#ods-techtree .tta-nd.owned .st { color: var(--tta-brass); }
+#ods-techtree .tta-nd.ready { background: var(--tta-white); box-shadow: 0 1px 4px rgba(60, 48, 24, .22); }
+#ods-techtree .tta-nd.ready .st { color: var(--tta-brass); font-weight: 600; }
+#ods-techtree .tta-nd.blocked { color: var(--tta-dim); background: transparent; }
+#ods-techtree .tta-nd.blocked .st { color: var(--tta-hair); }
+#ods-techtree .tta-nd.sel { background: var(--tta-white); color: var(--tta-ink); }
+#ods-techtree .tta-dera { font-size: 10.5px; color: var(--tta-dim); }
+
+/* era bands on the demo map (ui/ops-dock-techtree.js eraLayout): each header
+   in the era-column style the first Research list used (d3c06dde .tta-era),
+   a hairline rule between bands. The next, unavailable era keeps its header
+   only, dimmed, with no nodes under it. */
+#ods-techtree .tta-eh {
+  position: absolute;
+  font-family: var(--ui-font-display, 'D-DIN Condensed', sans-serif);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  color: var(--tta-brass);
+  white-space: nowrap;
+  pointer-events: none;
+}
+#ods-techtree .tta-eh.next { color: var(--tta-dim); opacity: .75; }
+#ods-techtree .tta-erule { stroke: var(--tta-hair); stroke-width: 1; }
+
+/* nodes that unlock parts grow a second row: the parts drawn as ink
+   schematics (assets/ui/part-schematics), each on a small bordered paper
+   plate (a catalog figure cell). Locked techs show faded plates;
+   researching a node inks them in. */
+#ods-techtree .tta-nd.hasp {
+  flex-wrap: wrap;
+  align-content: flex-start;
+  height: 66px;
+}
+#ods-techtree .tta-nd .pt {
+  flex-basis: 100%;
+  display: flex;
+  align-items: stretch;
+  gap: 5px;
+  height: 36px;
+  margin-top: 3px;
+}
+#ods-techtree .pl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  padding: 2px 3px;
+  background: var(--tta-white);
+  border: 1px solid var(--tta-hair);
+}
+#ods-techtree .pl img {
+  height: 28px;
+  max-width: 38px;
+  object-fit: contain;
+  display: block;
+}
+#ods-techtree .tta-nd .pt .pl { opacity: .3; }
+#ods-techtree .tta-nd .pt .more {
+  font-family: var(--ui-font-mono, ui-monospace, monospace);
+  font-size: 9px;
+  color: var(--tta-dim);
+  align-self: center;
+}
+#ods-techtree .tta-nd.short .pt .pl { opacity: .45; }
+#ods-techtree .tta-nd.ready .pt .pl { opacity: .75; }
+#ods-techtree .tta-nd.owned .pt .pl { opacity: 1; }
+#ods-techtree .tta-nd.inked .pt .pl { animation: tta-ink .9s ease-out; }
+@keyframes tta-ink { from { opacity: .35; } to { opacity: 1; } }
+/* Autopilot mode plates (Nov 2 2026): the axis-marked glyph on the same paper plate. */
+#ods-techtree .pl.pm { width: 26px; min-width: 26px; padding: 0; color: var(--tta-ink); }
+#ods-techtree .pl.pm .ap-mark { width: 16px; height: 16px; }
+#ods-techtree .tta-pp .pl.pm { height: 36px; }
+
+/* detail panel: unlocked parts as schematic chips on solid plates */
+#ods-techtree .tta-pp {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-right: 12px;
+  color: var(--tta-ink);
+}
+#ods-techtree .tta-pp .pl { padding: 2px 4px; }
+#ods-techtree .tta-pp .pl img { height: 30px; max-width: 44px; }
+
+#ods-techtree .bk { position: absolute; width: 7px; height: 7px; pointer-events: none; }
+#ods-techtree .bk.tl { top: -2px; left: -2px; border-top: 2px solid var(--tta-acc); border-left: 2px solid var(--tta-acc); }
+#ods-techtree .bk.tr { top: -2px; right: -2px; border-top: 2px solid var(--tta-acc); border-right: 2px solid var(--tta-acc); }
+#ods-techtree .bk.bl { bottom: -2px; left: -2px; border-bottom: 2px solid var(--tta-acc); border-left: 2px solid var(--tta-acc); }
+#ods-techtree .bk.br { bottom: -2px; right: -2px; border-bottom: 2px solid var(--tta-acc); border-right: 2px solid var(--tta-acc); }
+
+#ods-techtree .tta-detail {
+  border-top: 1px solid var(--tta-rule);
+  background: var(--tta-surface);
+  padding: 8px 13px 9px;
+}
+#ods-techtree .tta-dhead { display: flex; align-items: center; gap: 12px; margin-bottom: 5px; }
+#ods-techtree .tta-dhead span:first-child {
+  font-family: var(--ui-font-display, 'D-DIN Condensed', sans-serif);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+#ods-techtree .tta-buy {
+  margin-left: auto;
+  border: 1px solid var(--tta-rule);
+  background: var(--tta-white);
+  color: var(--tta-ink);
+  font: inherit;
+  font-size: 11.5px;
+  padding: 3px 12px;
+  cursor: pointer;
+}
+#ods-techtree .tta-buy:hover:not(:disabled) { background: var(--tta-ground); border-color: var(--tta-ink); }
+#ods-techtree .tta-buy:disabled { color: var(--tta-dim); cursor: default; background: none; }
+#ods-techtree .tta-owned { margin-left: auto; font-size: 11px; color: var(--tta-brass); font-weight: 600; }
+#ods-techtree .tta-dline { font-size: 11px; color: var(--tta-mut); margin-top: 2px; }
+#ods-techtree .tta-pre { margin-right: 8px; }
+#ods-techtree .tta-pre.met { color: var(--tta-ink); }
+#ods-techtree .tta-pre.met::before { content: '\2713\2009'; color: var(--tta-brass); }
+#ods-techtree .tta-pre.unmet { color: var(--tta-dim); }
+#ods-techtree .tta-parts { color: var(--tta-ink); }
+#ods-techtree .tta-dim { color: var(--tta-dim); }
+#ods-techtree .tta-empty { padding: 14px; color: var(--tta-dim); }
+
+#ods-techtree .tta-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-top: 1px solid var(--tta-rule);
+  font-size: 10.5px;
+  color: var(--tta-dim);
+}
+#ods-techtree .tta-ab {
+  border: 1px solid var(--tta-hair);
+  background: none;
+  color: var(--tta-mut);
+  font: inherit;
+  font-size: 10.5px;
+  padding: 2px 9px;
+  cursor: pointer;
+}
+#ods-techtree .tta-ab.on { border-color: var(--tta-ink); color: var(--tta-ink); background: var(--tta-white); font-weight: 600; }
+
+/* DOM scale (Oct 25 2026, 4K report). Scoped to the ui-dom-scaled class that
+   rendering/ui-utilities.js sets only when --ui-dom-scale is not 1. The panel
+   zooms; its viewport-px anchors (dock edge, dock top, 100vw, 100vh) are
+   divided by the scale so the zoom lands them back where they were. fitMap in
+   ops-dock-techtree.js measures and writes in the panel's own px, so it needs
+   no change. */
+:root.ui-dom-scaled #ods-techtree {
+  zoom: var(--ui-dom-scale, 1);
+  left: calc(var(--ops-dock-right, 68px) / var(--ui-dom-scale, 1)) !important;
+  top: calc(var(--ops-dock-top, 96px) / var(--ui-dom-scale, 1)) !important;
+  width: min(1240px, calc(100vw / var(--ui-dom-scale, 1) - 96px));
+  max-height: calc(100vh / var(--ui-dom-scale, 1) - var(--ops-dock-top, 96px) / var(--ui-dom-scale, 1) - 20px);
+}

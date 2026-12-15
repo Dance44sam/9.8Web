@@ -1,0 +1,54 @@
+{
+  "format": "factory-canonical-body-sidecar/v1",
+  "bodyKey": "iolanthe",
+  "generatedBy": "tools/publish_body.mjs",
+  "publicationSequence": 23,
+  "facePolicy": {
+    "version": "face-by-radius-2",
+    "faceSize": 512,
+    "policyFace": 512,
+    "policyRadiusWu": 1359.36,
+    "offPolicy": false
+  },
+  "terrain": {
+    "heightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "fragmentHeightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "heightAtlas": {
+      "url": "assets/planets/iolanthe/canonical-surface-v1/height.png",
+      "faceSize": 512,
+      "encodeMin": -0.5,
+      "encodeSpan": 0.86
+    },
+    "canonicalGeometry": {
+      "surfaceRevision": 1,
+      "manifestPath": "assets/planets/iolanthe/canonical-surface-v1/manifest.json",
+      "manifestSha256": "948b277c2c48f9dc844fa690171b99d7a2b87164bee9a826ccd3fa384ab4a6ab",
+      "heightSha256": "718f2f3aed1681b199867207c5960704596c3d612bca3d13336f7f8a4ffe729a"
+    },
+    "colliderSource": "json",
+    "baseShapeGLSL": null,
+    "baseShapeFold": {
+      "valueSpace": "folded-base",
+      "relief": 0.55,
+      "baseShapeSha256": "3d7e73e716f80bf9eec3bdd106dea4d3ef437b1ae01e5823ae37498fef65a352"
+    }
+  },
+  "publication": {
+    "bodyName": "Iolanthe",
+    "hudLabel": "IOLANTHE",
+    "foundationMode": "canonical"
+  },
+  "contact": {
+    "bodyRadiusWu": 1152,
+    "coverageRadiusWu": 889,
+    "halfCoverageRad": 0.0432,
+    "ring": {
+      "count": 134,
+      "anchorRad": -1.5707963267948966,
+      "forceAnchorChunk": false
+    },
+    "capture": null,
+    "maxAssetBytes": 1572864,
+    "colliderSmoothing": "none"
+  }
+}

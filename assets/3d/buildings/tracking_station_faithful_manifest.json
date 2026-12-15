@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "note": "VISUAL-ONLY tracking-station mockups. Large aimed ground communications dish + long beam. Distinct from the orbital sensor grid (compact, no long beam). Independent of game code/colliders/economy.",
+  "scope": "stableOnlineTrackingStationBody",
+  "physicalVolume": true,
+  "premiumMinimalism": true,
+  "lightingRig": "Baseline Rig V0.2 (shared visual3d-lighting-config.js)",
+  "axis": {
+    "surfaceOut": "+Y",
+    "foundation": "-Y",
+    "tangent": "X",
+    "depth": "Z"
+  },
+  "units": "blender",
+  "family": "trackingStation",
+  "origin": "plinthBaseContactCenter",
+  "scaleRatio": "10:1 (blender 2.4 = game stationW 24)",
+  "nominalStationW": 24,
+  "nominalMastHeight": 16,
+  "nominalDishWidth": 19.2,
+  "approvalView": "fixed in-game-style orthographic side-on (no tilt/orbit)",
+  "dishPivot": {
+    "node": "dish_pivot",
+    "world": [
+      0,
+      1.31,
+      0
+    ],
+    "axis": "Z",
+    "defaultSweep": 0.34,
+    "sweepRange": [
+      -0.2,
+      0.95
+    ],
+    "note": "Rotate node 'dish_pivot' about Z to aim/sweep the dish (elevation gimbal)."
+  },
+  "dishCant": {
+    "node": "dish_cant",
+    "x": 0.4,
+    "note": "Fixed cant child of dish_pivot so the concave bowl reads in the strict side-on approval view."
+  },
+  "beamOrigin": {
+    "node": "beam_origin",
+    "parent": "dish_cant",
+    "aimLocal": [
+      0,
+      1,
+      0
+    ],
+    "note": "Feed-horn anchor. Beam starts here and aims along the dish axis (cant-frame +Y), so it rotates with dish_pivot."
+  },
+  "beam": {
+    "length": 36.0,
+    "soft": true,
+    "note": "Soft/transparent beam. Not solid geometry. Drawn by the adapter/preview from beam_origin along the aim; readable in day and night, never an opaque wedge."
+  },
+  "familyDifferentiationLock": {
+    "trackingStation": "large ground communications dish + visible yoke + feed horn + LONG beam",
+    "orbitalSensorGrid": "compact pad telemetry mast + small dish/ring + local sweep + NO long beam"
+  },
+  "neonCounterpart": {
+    "renderer": "rendering/ui-infrastructure.js drawTrackingStationAdjacent() \u2014 2D neon counterpart",
+    "preservedTraits": [
+      "large ground tracking dish (stationW 24, dishW 19.2)",
+      "gimbal/yoke pivot + feed arm + horn",
+      "long scanning/communication beam from the horn",
+      "compact plinth + narrow mast",
+      "Alpha Prime cyan communications identity"
+    ]
+  },
+  "variants": [
+    {
+      "id": "t1_big_dish_yoke",
+      "label": "T1 - Big Dish Yoke",
+      "description": "Recommended baseline: shallow parabolic dish in a robust fork/yoke, tripod feed to a center horn, long beam from the horn.",
+      "model": "assets/3d/buildings/tracking_station_faithful_t1_big_dish_yoke.glb",
+      "beamOriginLocal": [
+        0.0,
+        0.875,
+        0.0
+      ]
+    },
+    {
+      "id": "t2_cassegrain",
+      "label": "T2 - Cassegrain",
+      "description": "Small secondary reflector on the tripod, Cassegrain feed at the dish hub, more compact braced technical mast.",
+      "model": "assets/3d/buildings/tracking_station_faithful_t2_cassegrain.glb",
+      "runtimeModel": "assets/3d/buildings/__tracking_station_aero_probe.glb",
+      "beamOriginLocal": [
+        0.0,
+        0.85,
+        0.0
+      ]
+    },
+    {
+      "id": "t3_offset_feed",
+      "label": "T3 - Offset Feed",
+      "description": "Asymmetric single feed arm to an off-center horn for a modern comms look. Still a big ground tracking dish + beam.",
+      "model": "assets/3d/buildings/tracking_station_faithful_t3_offset_feed.glb",
+      "beamOriginLocal": [
+        0.4032,
+        0.8158,
+        0.0
+      ]
+    }
+  ]
+}

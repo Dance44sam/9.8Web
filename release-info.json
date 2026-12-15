@@ -1,0 +1,10 @@
+{
+  "appVersion": "0.6.47",
+  "electronVersion": "42.6.1",
+  "builtAt": "2026-12-10T10:29:29.222Z",
+  "minified": true,
+  "sourceMaps": false,
+  "distribution": "demo",
+  "steamAppId": 5221660,
+  "multiplayer": true
+}

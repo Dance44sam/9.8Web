@@ -1,0 +1,57 @@
+{
+  "format": "factory-canonical-body-sidecar/v1",
+  "bodyKey": "peregrine",
+  "generatedBy": "tools/publish_body.mjs",
+  "publicationSequence": 26,
+  "facePolicy": {
+    "version": "face-by-radius-2",
+    "faceSize": 512,
+    "policyFace": 512,
+    "policyRadiusWu": 1382.4,
+    "offPolicy": false
+  },
+  "terrain": {
+    "heightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "fragmentHeightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "heightAtlas": {
+      "url": "assets/planets/peregrine/canonical-surface-v1/height.png",
+      "faceSize": 512,
+      "encodeMin": -1.59,
+      "encodeSpan": 3.57
+    },
+    "canonicalGeometry": {
+      "surfaceRevision": 1,
+      "manifestPath": "assets/planets/peregrine/canonical-surface-v1/manifest.json",
+      "manifestSha256": "69ddc294dfc909931dca9fa396dffc9bfaea9ff713a98ecaee1dc661843ba3c4",
+      "heightSha256": "d05fcd9f18246b4e604b9ef3f9c2def24c90974c60ca680d626d2cf630186bad"
+    },
+    "colliderSource": "json",
+    "baseShapeGLSL": null,
+    "baseShapeFold": {
+      "valueSpace": "folded-base",
+      "relief": 0.42,
+      "baseShapeSha256": "19288c58035384b3a95ca0cebec9a013e9af3f33066195043c3186c2c820ef9f"
+    }
+  },
+  "publication": {
+    "bodyName": "Peregrine",
+    "hudLabel": "PEREGRINE",
+    "foundationMode": "canonical"
+  },
+  "contact": {
+    "bodyRadiusWu": 576,
+    "coverageRadiusWu": 333,
+    "halfCoverageRad": 0.0979,
+    "ring": {
+      "count": 67,
+      "anchorRad": -1.5707963267948966,
+      "forceAnchorChunk": false
+    },
+    "capture": {
+      "height": 768,
+      "masterShortPx": 1536
+    },
+    "maxAssetBytes": 1048576,
+    "colliderSmoothing": "none"
+  }
+}

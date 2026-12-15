@@ -1,0 +1,76 @@
+{
+  "version": 2,
+  "note": "VISUAL-ONLY city block MOCKUPS (round 2 - B 'Podium District' SELECTED by user 2026-07-10; A/C kept as context/standby). Round 2 adds the Frutiger Aero pass (gloss white, aqua glass, chrome, roof greenery), more district color, prouder signs. All three directions use the same real generated layout (pad 2, side 1, slot 1). The eventual runtime path is a per-style archetype kit assembled from blockData.buildings, NOT one baked GLB per block. No gameplay system depends on this.",
+  "scope": "cityBlockMockupDirections",
+  "identity": "A dense inhabited strip of 5-9 varied civilian structures on a fixed W=30 footprint. DIVERSITY IS THE IDENTITY: 12 catalog styles, per-building width/height variation, district palette roles (primary/secondary/accent) + warm windows + hero beacons. Neon language becomes physical lamps/windows/signs, not glowing outlines.",
+  "directions": {
+    "A": "Faithful Skyline - 1:1 archetype port of the generated layout.",
+    "B": "Podium District - same buildings on a shared street podium + arcade + skybridge.",
+    "C": "Arcology Terraces - layout consolidated into stepped terraces with towers rising out."
+  },
+  "materialResponse": "One shared city family (no-IBL raking-key rig): three blue-biased neutral wall values (+panel-zone weathering); dark frames/recesses/occlusion seams; dark inset glass with a deterministic lit(warm/cool)/unlit window mix; district palette hues in emissives (lamp strips, sign boards, door lintels, beacons) + saturated painted door/panel zones. Frutiger Aero touch (round 2, user-approved): gloss_white_aero pearly trim/caps, translucent aero_glass (curtain bands, greenhouse dome, canopies, sign faces, skybridge tube), restrained chrome_trim sills/collars, roof_grass planters/lawns.",
+  "axis": {
+    "surfaceOut": "+Y",
+    "foundation": "-Y",
+    "tangent": "X",
+    "depth": "Z"
+  },
+  "units": "blender",
+  "family": "cityBlockMockups",
+  "defaultVariant": "city_a_faithful_skyline",
+  "layoutSource": "CITY_BUILDING_CATALOG.generateLayout(2, 200, 240, 30) pad2/side1/slot1, dumped 2026-07-10",
+  "palette": {
+    "primary": 200,
+    "secondary": 228,
+    "accent": 16,
+    "trim": 246,
+    "warm": 36
+  },
+  "animationNodes": {
+    "aws_spin": "antenna scan head yaw (ladder only in this batch)"
+  },
+  "animationCues": "Beacon materials (emissive_white_beacon / emissive_red_beacon) pulse; sign materials (emissive_role_sign_*) get slow luminance flicker; windows stay steady.",
+  "origin": "baseContactCenter",
+  "nominalGameWidth": 30.0,
+  "modelWidthUnits": 3.0,
+  "approvalView": "fixed in-game-style orthographic front-on; three directions side by side + separate 12-style ladder view",
+  "neonCounterpart": {
+    "renderer": "rendering/ui-infrastructure.js:drawCityBlockAdjacent (~4132)",
+    "catalog": "buildings/city_building_catalog.js (v4, 12 styles + district pools)",
+    "preservedTraits": [
+      "5-9 varied buildings on a fixed W=30 strip",
+      "12-style silhouette contracts (incl. dome=base+half-circle, neonSign=body+rooftop sign, platform=low deck)",
+      "district palette roles primary/secondary/accent + warm windows",
+      "deterministic lit/unlit window mix, ~10-20% warm",
+      "hero beacons on tall styles",
+      "one intentional emissive strip per building, not outline neon",
+      "skirt/foundation/collapse/dust stay 2D"
+    ]
+  },
+  "variants": [
+    {
+      "id": "city_a_faithful_skyline",
+      "label": "A - Faithful Skyline",
+      "description": "1:1 port of the real generated layout (pad 2, side 1, slot 1): each of the 9 buildings is its own 3D archetype at its exact bx/bw/height with its palette role; two depth ranks turn the 2D painter overlap into street depth. Closest to today's look.",
+      "model": "assets/3d/buildings/city_block_mockup_city_a_faithful_skyline.glb"
+    },
+    {
+      "id": "city_b_podium_district",
+      "label": "B - Podium District (SELECTED)",
+      "description": "SELECTED direction (round 2). Same 9 buildings on a shared street podium: lit storefront arcade with shop signs under a sweeping aqua glass canopy, gloss street lamps + planters on the deck edge, and an aero glass-tube skybridge linking the tower to the sign block. The inhabited-street read with the Frutiger Aero touch.",
+      "model": "assets/3d/buildings/city_block_mockup_city_b_podium_district.glb"
+    },
+    {
+      "id": "city_c_arcology_terraces",
+      "label": "C - Arcology Terraces",
+      "description": "Same layout consolidated into three stepped terraced masses with the silo, tower and warehouse rising out of them; terrace window strips, linking bridges and an integrated mega-sign. The dense future-city read (most interpretive).",
+      "model": "assets/3d/buildings/city_block_mockup_city_c_arcology_terraces.glb"
+    },
+    {
+      "id": "city_style_ladder",
+      "label": "Kit - 12-Style Ladder",
+      "description": "All 12 catalog archetypes side by side in direction-A materials (tower, apartment, dome, antenna, warehouse, spire, skyscraper, helix, obelisk, platform, silo, neonSign) with hero beacons shown on tower/spire/skyscraper.",
+      "model": "assets/3d/buildings/city_block_mockup_city_style_ladder.glb"
+    }
+  ]
+}

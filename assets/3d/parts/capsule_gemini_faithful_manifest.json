@@ -1,0 +1,29 @@
+{
+  "target": "part-gemini-capsule",
+  "partId": "capsule-gemini",
+  "round": "material-authorship",
+  "axis": "rocket_part_v1",
+  "scalePolicy": "catalog_grid_bounds",
+  "grid": { "width": 8, "height": 6 },
+  "note": "True 3D solid (round bodies of revolution, sun-sweep verified) + C8-style material authorship: procedurally WEATHERED textured paint/thermal (value-noise shading, dust, streaks, chips), a crisp bright-shell / dark-backshell 2-tone with a manufactured trim edge, framed bolted crew windows with inset glass, RCS thruster clusters, docking collar + green lamp. Front hatch omitted (central hatch + 2 windows reads as a face). Visual-only: gameplay/collider/grid/nodes untouched; existing capsule-gemini.glb + 2D fallback intact.",
+  "generator": "tools/blender/parts/generate_capsule_gemini_faithful.py",
+  "verification": "tools/blender/parts/_render_capsule_mockups.py (front / sweepL / sweepR / mesh / gray)",
+  "variants": [
+    {
+      "id": "m1_cream",
+      "label": "M1 · Cream",
+      "description": "Warm cream painted command module — weathered textured paint, crisp white/dark backshell 2-tone, framed bolted crew windows, RCS clusters, docking collar + green lamp.",
+      "model": "assets/3d/parts/capsule_gemini_faithful_m1_cream.glb",
+      "materials": ["hull_cream", "backshell_thermal", "shield_ablative", "dark_metal", "glass_blue", "rubber_dark", "emissive_green", "emissive_orange", "edge_wear"]
+    },
+    {
+      "id": "m2_coolmetal",
+      "label": "M2 · White (Dragon)",
+      "description": "Clean white hull (Dragon family) — same true-solid form + textured paint, crisp 2-tone, framed bolted windows. The most premium-clean read.",
+      "model": "assets/3d/parts/capsule_gemini_faithful_m2_coolmetal.glb",
+      "materials": ["hull_white", "backshell_thermal", "shield_ablative", "dark_metal", "glass_blue", "rubber_dark", "emissive_green", "emissive_orange", "edge_wear"]
+    }
+  ],
+  "default": "m1_cream",
+  "production": "M1 cream is the locked production model and IS assets/3d/parts/capsule-gemini.glb (loaded by the part catalog + parts editor 3D preview). M2 white kept as the alternate palette; M3 stepped dropped."
+}

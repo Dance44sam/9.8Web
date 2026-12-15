@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Airport — Neon Rockets</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:linear-gradient(135deg,#0a0a12,#0d0d1a 50%,#0a0a12);color:#fff;font-family:'Consolas','Monaco',monospace;min-height:100vh;padding:32px;}
+  h1{text-align:center;color:#0ff;font-size:28px;margin-bottom:6px;text-shadow:0 0 18px rgba(0,255,255,.5);letter-spacing:3px;}
+  .subtitle{text-align:center;color:#888;margin-bottom:22px;font-size:13px;line-height:1.6;}
+  .subtitle code{color:#0ff;}
+  .controls{text-align:center;margin-bottom:24px;padding:13px;background:rgba(0,0,0,.3);border-radius:8px;}
+  .controls label{margin-right:16px;color:#aaa;}
+  .time-display{color:#0ff;font-size:12px;margin-top:8px;}
+  .grid{display:grid;grid-template-columns:1fr;gap:22px;max-width:880px;margin:0 auto;}
+  .card{background:rgba(15,15,25,.9);border:1px solid rgba(0,255,255,.2);border-radius:12px;padding:16px;position:relative;overflow:hidden;}
+  .card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--c,#0ff),transparent);}
+  .card.p0{--c:#ff9f0a;} .card.p1{--c:#ffd24a;} .card.p2{--c:#7cc4ff;} .card.p3{--c:#00e0ff;}
+  .badge{position:absolute;top:14px;right:14px;padding:3px 11px;border-radius:4px;font-size:11px;font-weight:bold;letter-spacing:1px;background:rgba(255,255,255,.05);color:var(--c,#0ff);border:1px solid var(--c,#0ff);}
+  .name{font-size:16px;margin-bottom:5px;} .desc{font-size:12px;color:#888;margin-bottom:14px;min-height:32px;line-height:1.5;}
+  .cw{background:radial-gradient(ellipse at center,rgba(20,20,35,.8),rgba(8,8,14,.95));border-radius:8px;border:1px solid rgba(255,255,255,.05);}
+  .cw canvas{display:block;width:100%;height:auto;}
+</style></head>
+<body>
+  <h1>AIRPORT</h1>
+  <p class="subtitle">Visuals-only structure &middot; landing-pad-adjacent airfield.<br>
+  Shared renderer: <code>buildings/airport.js</code> &rarr; <code>AIRPORT_CATALOG.drawAirport(ctx, time, cx, cy, hue, shading, phase)</code> &middot; runway = landing pad (52×2) ×4 · tower ≈ tracking-station scale</p>
+  <div class="controls">
+    <label><input type="checkbox" id="animate"> Animate</label>
+    <label><input type="checkbox" id="glow" checked> Glow</label>
+    <label><input type="checkbox" id="night" checked> Night</label>
+    <label>Hue <input type="range" id="hue" min="0" max="360" value="200"></label>
+    <div class="time-display">t = <span id="t">0.00</span>s</div>
+  </div>
+  <div class="grid">
+    <div class="card p0"><span class="badge">PHASE 1</span><h3 class="name">Foundation</h3><p class="desc">Graded site: amber runway outline + tower footing & stakes.</p><div class="cw"><canvas id="c0" width="820" height="190"></canvas></div></div>
+    <div class="card p1"><span class="badge">PHASE 2</span><h3 class="name">Runway laid</h3><p class="desc">Deck poured, edge + threshold lights on; tower a stub in scaffold.</p><div class="cw"><canvas id="c1" width="820" height="190"></canvas></div></div>
+    <div class="card p2"><span class="badge">PHASE 3</span><h3 class="name">Tower raised</h3><p class="desc">Stalk + slanted glass cab erected (dark, unlit), beacon mast inactive.</p><div class="cw"><canvas id="c2" width="820" height="190"></canvas></div></div>
+    <div class="card p3"><span class="badge">PHASE 4</span><h3 class="name">Operational</h3><p class="desc">Cab lit, beacon active, full neon. Complete.</p><div class="cw"><canvas id="c3" width="820" height="190"></canvas></div></div>
+  </div>
+
+  <script src="airport.js"></script>
+  <script>var cat=window.AIRPORT_CATALOG,settings=cat?cat.settings:{animate:!1,showGlow:!0},t=0,rafId=null,animEl=document.getElementById("animate"),glowEl=document.getElementById("glow"),nightEl=document.getElementById("night"),hueEl=document.getElementById("hue");settings.animate=animEl.checked,settings.showGlow=glowEl.checked;var MAP={c0:0,c1:1,c2:2,c3:3};function backdrop(t,e,a,n,o){t.setTransform(1,0,0,1,0,0),t.clearRect(0,0,e,a);var l=t.createLinearGradient(0,0,0,a);if(o?(l.addColorStop(0,"#05070d"),l.addColorStop(1,"#0a0f1a")):(l.addColorStop(0,"#16273a"),l.addColorStop(1,"#22384c")),t.fillStyle=l,t.fillRect(0,0,e,a),o){t.fillStyle="rgba(180,200,255,0.7)";for(var d=[[60,30],[180,18],[320,40],[460,22],[600,16],[720,38],[760,60],[260,56]],r=0;r<d.length;r++)t.fillRect(d[r][0],d[r][1],1.3,1.3)}var i=t.createLinearGradient(0,n-6,0,a);i.addColorStop(0,o?"#10161f":"#33414a"),i.addColorStop(1,o?"#070b11":"#1d272d"),t.fillStyle=i,t.fillRect(0,n,e,a-n),t.strokeStyle="hsla(195,40%,"+(o?62:56)+"%,0.5)",t.lineWidth=1,t.beginPath(),t.moveTo(0,n),t.lineTo(e,n),t.stroke()}function draw(){if(document.getElementById("t").textContent=t.toFixed(2),cat){var e=nightEl.checked,a=e?.42:1.05,n=parseInt(hueEl.value,10);Object.keys(MAP).forEach(function(o){var l=document.getElementById(o);if(l){var d=l.getContext("2d"),r=l.width,i=l.height,c=i-32;backdrop(d,r,i,c,e),d.save(),d.translate(r/2,c),d.scale(3.6,3.6),cat.drawAirport(d,t,0,0,n,a,MAP[o]),d.restore()}})}}function loop(){settings.animate?(t+=.016,draw(),rafId=requestAnimationFrame(loop)):rafId=null}function start(){null==rafId&&settings.animate&&(rafId=requestAnimationFrame(loop))}animEl.addEventListener("change",function(t){settings.animate=t.target.checked,settings.animate?start():draw()}),glowEl.addEventListener("change",function(t){settings.showGlow=t.target.checked,draw()}),nightEl.addEventListener("change",draw),hueEl.addEventListener("input",draw),draw(),start();</script>
+</body></html>

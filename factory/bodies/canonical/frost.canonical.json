@@ -1,0 +1,50 @@
+{
+  "format": "factory-canonical-body-sidecar/v1",
+  "bodyKey": "frost",
+  "generatedBy": "tools/publish_body.mjs",
+  "publicationSequence": 13,
+  "facePolicy": {
+    "version": "face-by-radius-2",
+    "faceSize": 512,
+    "policyFace": 512,
+    "policyRadiusWu": 1024,
+    "offPolicy": false
+  },
+  "terrain": {
+    "heightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "fragmentHeightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "heightAtlas": {
+      "url": "assets/planets/frost/canonical-surface-v1/height.png",
+      "faceSize": 512,
+      "encodeMin": 0.06,
+      "encodeSpan": 0.5
+    },
+    "canonicalGeometry": {
+      "surfaceRevision": 2,
+      "manifestPath": "assets/planets/frost/canonical-surface-v1/manifest.json",
+      "manifestSha256": "79234fc52196059f180af1ebcb75ed2cc83034288964ed2347a938df67e40cad",
+      "heightSha256": "30a20fdef6bd5b5473dce5b57598e2ce28e692cfc0029190045ca93256c4ddd7"
+    },
+    "colliderSource": "json"
+  },
+  "publication": {
+    "bodyName": "Frost",
+    "hudLabel": "FROST",
+    "foundationMode": "canonical"
+  },
+  "contact": {
+    "bodyRadiusWu": 1024,
+    "halfCoverageRad": 0.0441,
+    "ring": {
+      "count": 119,
+      "anchorRad": -1.5707963267948966,
+      "forceAnchorChunk": false
+    },
+    "capture": {
+      "height": 768,
+      "masterShortPx": 1536
+    },
+    "maxAssetBytes": 1572864,
+    "colliderSmoothing": "none"
+  }
+}

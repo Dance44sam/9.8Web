@@ -1,0 +1,37 @@
+{
+  "format": "canonical-contact-tile-publication/v1",
+  "bodyKey": "fife",
+  "generatorRevision": "any-wall-occupancy/1",
+  "sourcePublication": {
+    "path": "assets/contact-tiles/fife.json",
+    "byteLength": 17163,
+    "sha256": "07405bc73ca82c9e933f67f2245cd3d2b77cc47fc0766583711097245e8a5ef1"
+  },
+  "tiles": [
+    {
+      "key": 2147450879,
+      "kind": "boundary",
+      "byteLength": 4242,
+      "sha256": "14eaa814eba84970ccaa405ad97ee56d398a06b690441385fc1d5c5e5f0b7e0a"
+    },
+    {
+      "key": 2147450880,
+      "kind": "boundary",
+      "byteLength": 4089,
+      "sha256": "02c03f33f16ac6a80b184ea216b110fa0652fb99338b1d863d4fa2ac8f937d78"
+    },
+    {
+      "key": 2147516415,
+      "kind": "boundary",
+      "byteLength": 4277,
+      "sha256": "9f2ce62c905500b2073f301aa8147864660216daba74621a189f404d84ce4fba"
+    },
+    {
+      "key": 2147516416,
+      "kind": "boundary",
+      "byteLength": 4292,
+      "sha256": "a7a1ddc7561ccf55ffcc08266c5be4933318c59311a810bd454ac46d7b02bf5d"
+    }
+  ],
+  "publicationHash": "29d87bb9b79b6e2199bdc8cf7c121b2b700a19d7a1df975340c6c3af111889ce"
+}

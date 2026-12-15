@@ -1,0 +1,117 @@
+/* ui-tokens.css — the single source of truth for the game's panel UI.
+   Phase 0 of the flight-control + Ops Dock UI pass (docs/ui-redesign/).
+
+   Every DOM panel (flight control, stage plan, alarms, the coming Ops Dock,
+   and eventually the construction/base surfaces) should read from these
+   `--ui-*` variables instead of hard-coding hex. Re-theming the whole game
+   then becomes a one-file edit here.
+
+   Type + geometry follow the approved signature in
+   docs/design/AI_UI_SMELL_BENCHMARK.md Part 2: D-DIN / D-DIN Condensed for
+   display and UI, JetBrains Mono strictly for data readouts, 0px radii on
+   controls / 2px on containers, hairline dividers. Fonts are self-hosted
+   from fonts/ (no network font loads at runtime; licenses alongside).
+
+   Canvas-drawn UI reads the same values from rendering/ui-tokens.js
+   (window.UI_TOKENS) — keep the two files in sync. */
+
+/* ── Self-hosted fonts ── D-DIN family (SIL OFL, fonts/LICENSE-D-DIN.txt),
+   JetBrains Mono (SIL OFL, fonts/LICENSE-JetBrainsMono.txt) */
+@font-face {
+  font-family: 'D-DIN';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/D-DIN.woff') format('woff');
+}
+@font-face {
+  font-family: 'D-DIN';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/D-DIN-Bold.woff') format('woff');
+}
+@font-face {
+  font-family: 'D-DIN Condensed';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/D-DINCondensed.woff') format('woff');
+}
+@font-face {
+  font-family: 'D-DIN Condensed';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/D-DINCondensed-Bold.woff') format('woff');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/JetBrainsMono-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/JetBrainsMono-Medium.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/JetBrainsMono-SemiBold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/JetBrainsMono-Bold.woff2') format('woff2');
+}
+
+:root {
+  /* ── Type ── (self-hosted from fonts/, declared above) */
+  --ui-font-display: 'D-DIN Condensed', 'D-DIN', system-ui, sans-serif;
+  --ui-font:         'D-DIN', system-ui, sans-serif;
+  --ui-font-mono:    'JetBrains Mono', ui-monospace, monospace;
+
+  /* ── Surfaces ── VAB cool blue-grey, lightly translucent so they read over the world */
+  --ui-bg:             rgba(21, 24, 32, 0.94);
+  --ui-surface:        rgba(29, 33, 43, 0.88);
+  --ui-surface-raised: rgba(38, 43, 54, 0.92);
+  --ui-surface-hover:  rgba(47, 53, 67, 0.94);
+
+  /* ── Borders ── light + translucent so they read on any backdrop */
+  --ui-border:        rgba(206, 214, 226, 0.14);
+  --ui-border-bright: rgba(206, 214, 226, 0.30);
+
+  /* ── Rules ── hairline dividers + the gold identity rule */
+  --ui-hairline:  rgba(206, 214, 226, 0.08);
+  --ui-gold-rule: rgba(242, 213, 107, 0.28);
+
+  /* ── Text ── (grey-first) */
+  --ui-text-1: #e8eaed;
+  --ui-text-2: #b6bdc9;
+  --ui-text-3: #a9b1bd;
+  --ui-text-4: #7a8290;
+
+  /* ── Accents ── cyan = selection, gold = armed/active, amber = caution */
+  --ui-cyan:  #2ee8c8;
+  --ui-gold:  #f2d56b;
+  --ui-amber: #e8a030;
+
+  /* ── Status ── */
+  --ui-ok:    #3cc870;
+  --ui-warn:  #e8a030;
+  --ui-crit:  #e85050;
+  --ui-inert: #5e6474;
+
+  /* ── Geometry ── 0px controls / 2px containers (the two-value radius scale) */
+  --ui-radius:    0;
+  --ui-radius-lg: 2px;
+}

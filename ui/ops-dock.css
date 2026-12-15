@@ -1,0 +1,603 @@
+/* ops-dock.css — the Ops Dock left-edge icon rail. Phase 2 of the UI pass.
+   Reads the shared --ui-* tokens (rendering/ui-tokens.css). */
+
+/* Paper-instrument pass (2026-08-28): the rail is a slim paper strip of
+   tool buttons, matching the paper panels it launches. Radius 0, ink
+   icons, rust for the active tool. */
+
+/* Compact pass (2026-09-06): the rail read as a wide gutter - a 76px column
+   for 42px targets. The button stays a comfortable 42px (inside the 40-44px
+   band); the air around it is what shrinks: padding 8 -> 5, gap 7 -> 5,
+   left 10 -> 8. Rail column: 76px -> 68px. --ops-dock-right is the single
+   source of that right edge so every panel the rail launches stays flush
+   with it instead of hardcoding 76px in three stylesheets. */
+:root { --ops-dock-right: 68px; }
+
+/* Theme seam (2026-09-20, dark-mode phase 2): the rail used to hardcode every
+   colour, so it was the one surface that stayed paper when the rest of the UI
+   flipped. The block below declares the shared --ui-* family with the EXACT
+   paper values the rail already rendered, and the rules consume the tokens.
+   Paper is unchanged; UITheme (rendering/ui-tokens.js) overrides these inline
+   on the registered scope root when dark is on.
+   Note --ui-hairline is #D8D3C8 here, a shade lighter than the #DDD9D0 the
+   panels use: the resting button border was authored that way and is kept. */
+#ops-dock {
+  --ui-surface:        #ECE9E1;   /* resting button plate */
+  --ui-surface-raised: #FDFBF5;   /* selected button plate */
+  --ui-hairline:       #D8D3C8;   /* resting button border */
+  --ui-border:         #B3ADA2;   /* selected button border */
+  --ui-border-bright:  #8F8A82;   /* hover button border */
+  --ui-text-1:         #28241E;   /* hover ink */
+  --ui-text-2:         #5E584F;   /* resting ink */
+  --ui-cyan:           #B04A11;   /* selection: active ink + leading edge */
+}
+
+#ops-dock {
+  position: fixed;
+  left: 8px;
+  top: 96px;               /* ops-dock.js sets the real top via --ops-dock-top */
+  z-index: 999;            /* above flight-control (950); under hard modals */
+  display: none;           /* JS toggles to flex when a context is active */
+  flex-direction: column;
+  padding: 5px;
+  /* Floating apps (2026-09-06): the rail itself is not a panel. Its container
+     is fully transparent with no border and no shadow, so what the player sees
+     is the individual opaque buttons floating over the world. The border stays
+     in the box as a transparent 1px so the column width, --ops-dock-right and
+     every panel that aligns to that edge keep the exact geometry they had. */
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 0;
+  box-shadow: none;
+  pointer-events: auto;
+  user-select: none;
+  font-family: var(--ui-font);
+}
+
+#ops-dock .od-list { display: flex; flex-direction: column; gap: 5px; }
+
+#ops-dock .od-icon {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-hairline);
+  border-radius: 0;
+  color: var(--ui-text-2);
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s, color 0.12s, opacity 0.12s;
+}
+#ops-dock .od-icon svg {
+  width: 19px;
+  height: 19px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#ops-dock .od-icon:hover { border-color: var(--ui-border-bright); color: var(--ui-text-1); }
+/* Selected tool: a subtle raised fill plus a rust leading edge, rather than
+   a full rust outline. The edge is the selection signature; the outline
+   stays the neutral rule so a selected icon does not shout over the panel
+   it opened. */
+#ops-dock .od-icon.od-active {
+  background: var(--ui-surface-raised);
+  border-color: var(--ui-border);
+  color: var(--ui-cyan);
+  box-shadow: inset 3px 0 0 var(--ui-cyan);
+}
+/* Collapsed rail (__HUD_SPACE_RAIL, 2026-12-09): one menu icon; the app
+   column opens downward under it on hover, focus or a pinning click. The
+   items stay in the DOM while closed; visibility hidden takes them out of the
+   tab order and the pointer path. The transition is the only animation. */
+#ops-dock .od-rail-items {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow: hidden;
+  transform-origin: top left;
+  transition: max-height 0.18s ease-out, opacity 0.14s ease-out, transform 0.18s ease-out, visibility 0s linear 0s;
+}
+#ops-dock.od-rail-closed .od-rail-items {
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-6px);
+  visibility: hidden;
+  pointer-events: none;
+  margin-top: -5px;        /* the list gap above an empty column */
+  transition: max-height 0.16s ease-in, opacity 0.12s ease-in, transform 0.16s ease-in, visibility 0s linear 0.16s;
+}
+#ops-dock.od-rail-open .od-rail-items {
+  max-height: 900px;
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+}
+/* A new unlock while closed: a rust dot on the menu icon, cleared when the
+   rail next opens. Same rust token as the selection edge. */
+#ops-dock .od-icon.od-rail-menu { position: relative; }
+#ops-dock .od-icon.od-rail-menu.od-rail-new::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ui-cyan);
+  box-shadow: 0 0 0 2px var(--ui-surface);
+}
+#ops-dock.od-rail-pinned .od-icon.od-rail-menu { color: var(--ui-cyan); border-color: var(--ui-border); }
+@media (prefers-reduced-motion: reduce) {
+  #ops-dock .od-rail-items, #ops-dock.od-rail-closed .od-rail-items { transition: none; }
+}
+
+/* Placeholder apps (not yet wired) read as present-but-inactive. */
+#ops-dock .od-icon.od-stub { opacity: 0.4; }
+#ops-dock .od-icon.od-stub:hover { opacity: 0.65; }
+
+/* Hover name label (2026-10-23): the app's registered name as a pill to the
+   right of the hovered icon, shown at once (no transition delay). One element,
+   positioned by ops-dock.js from the hovered button's offset box. Absolute,
+   so the rail column never changes width; pointer-events none, so it never
+   takes a click from the icon or from a panel beside the rail. Same plate,
+   rule and ink tokens as the selected button, so dark mode follows the
+   #ops-dock theme scope. */
+#ops-dock .od-hover-label {
+  position: absolute;
+  display: none;
+  transform: translateY(-50%);
+  padding: 5px 9px;
+  background: var(--ui-surface-raised);
+  border: 1px solid var(--ui-border);
+  border-radius: 0;
+  box-shadow: inset 3px 0 0 var(--ui-cyan);
+  color: var(--ui-text-1);
+  font-family: var(--ui-font);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* HUD text floor (2026-12-09, decision-hud-slim-banner-readability-1209): no
+   rail text under 13 px at UI scale 1; the rail's zoom still applies.
+   ops-dock.js sets od-text-floor unless window.__HUD_TEXT_FLOOR === false. */
+#ops-dock.od-text-floor .od-hover-label,
+#ops-dock.od-text-floor .od-badge-chip { font-size: 13px; }
+
+/* App badge chip (EA item 14, 2026-11-28): the Alarms countdown beside its
+   icon. Same plate, rule, ink and type as the hover pill above, no new colours;
+   it takes a click (opens the app), so pointer-events stay on. */
+#ops-dock .od-badge-chip {
+  position: absolute;
+  display: none;
+  transform: translateY(-50%);
+  padding: 5px 9px;
+  background: var(--ui-surface-raised);
+  border: 1px solid var(--ui-border);
+  border-radius: 0;
+  box-shadow: inset 3px 0 0 var(--ui-cyan);
+  color: var(--ui-text-1);
+  font-family: var(--ui-font);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+  z-index: 1;
+}
+
+/* Vertical anchor (top) is set by ops-dock.js via --ops-dock-top so the rail and
+   the panels it launches share an edge that clears the flight telemetry HUD. */
+
+/* ── Dock status panels (Passive income, Tracking status) — Phase 4 ── */
+
+/* Theme seam (2026-09-20): same treatment as the rail above, on its own root.
+   The panels are appended to the body, not nested inside #ops-dock, so they
+   need their own token block. .ods-missions reads these through its --odm-*
+   aliases further down. */
+.ods-panel {
+  --ui-bg:             #F4F3F0;   /* panel paper */
+  --ui-surface-raised: #FDFBF5;   /* hovered / focused row */
+  --ui-hairline:       #DDD9D0;   /* row rule, bar trough */
+  --ui-border:         #B3ADA2;   /* panel border, eyebrow rule */
+  --ui-text-1:         #28241E;   /* ink */
+  --ui-text-2:         #5E584F;   /* muted ink */
+  --ui-text-3:         #948D80;   /* dim ink */
+  --ui-cyan:           #B04A11;   /* selection + progress fill */
+  --ui-gold:           #8A6A1C;   /* brass: rewards, completed steps */
+}
+
+.ods-panel {
+  position: fixed;
+  z-index: 950;            /* above world, below the rail (999) */
+  display: none;
+  width: 240px;
+  padding: 10px 12px 11px;
+  background: var(--ui-bg);
+  border: 1px solid var(--ui-border);
+  border-radius: 0;
+  box-shadow: 5px 6px 0 rgba(18, 14, 6, 0.28);
+  font-family: var(--ui-font);
+  color: var(--ui-text-1);
+  pointer-events: auto;
+  user-select: none;
+}
+/* Panel eyebrow: gold caps + gold rule (the panel-identity treatment) */
+.ods-panel .ods-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--ui-font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ui-text-1);
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--ui-border);
+  margin-bottom: 9px;
+}
+.ods-panel .ods-head-r { font-family: var(--ui-font-mono); font-size: 12px; letter-spacing: 0; text-transform: none; color: var(--ui-text-2); }
+.ods-panel .ods-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 0;
+  font-size: 12px;
+  border-top: 1px solid var(--ui-hairline);
+}
+.ods-panel .ods-row:first-of-type { border-top: none; }
+.ods-panel .ods-row-l { color: var(--ui-text-2); }
+.ods-panel .ods-row-v { font-family: var(--ui-font-mono); color: var(--ui-text-1); white-space: nowrap; }
+.ods-panel .ods-empty { font-size: 12px; color: var(--ui-text-3); padding: 4px 0; }
+.ods-panel .ods-target { font-family: var(--ui-font-mono); font-size: 14px; color: var(--ui-text-1); margin-bottom: 8px; }
+.ods-panel .ods-bar { height: 5px; background: var(--ui-hairline); border: 1px solid var(--ui-border); border-radius: 0; overflow: hidden; }
+.ods-panel .ods-bar > i { display: block; height: 100%; background: var(--ui-cyan); }
+
+/* Observer player list (Nov 26 2026, Andre: "Observer UI needs to be like the
+   rest of the game"). net/client/mp-observer-panel.js. The root carries
+   .ods-panel only for the token block and the dark-mode scope; it is itself a
+   transparent holder for the edge tab and the sheet. The sheet is a dock panel
+   (border, square, hard offset shadow, .ods-head caps eyebrow, hairline rows),
+   the tab is a rail button (.od-icon: surface plate, hairline border, rust
+   leading edge while active), the followed craft takes the Active Missions
+   focused row (raised plate, rust corner brackets). */
+.ods-panel.ods-observer {
+  display: none;
+  width: auto;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  font-size: 12px;
+  line-height: 1.35;
+  --ui-surface: #ECE9E1;   /* the rail button plate */
+}
+.ods-observer .odo-tab {
+  position: absolute;
+  top: 0;
+  padding: 6px 9px 5px;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-hairline);
+  border-right: none;
+  border-radius: 0;
+  color: var(--ui-text-2);
+  font-family: var(--ui-font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ods-observer .odo-tab:hover { border-color: var(--ui-border); color: var(--ui-text-1); }
+.ods-observer .odo-tab.od-active {
+  background: var(--ui-surface-raised);
+  border-color: var(--ui-border);
+  color: var(--ui-cyan);
+  box-shadow: inset 3px 0 0 var(--ui-cyan);
+}
+.ods-observer .odo-tab:focus-visible { outline: 1px solid var(--ui-cyan); outline-offset: -3px; }
+.ods-observer .odo-sheet {
+  width: 240px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  padding: 10px 12px 11px;
+  background: var(--ui-bg);
+  border: 1px solid var(--ui-border);
+  border-right: none;
+  box-shadow: -5px 6px 0 rgba(18, 14, 6, 0.28);
+}
+.ods-observer .odo-player {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 6px;
+  padding: 7px 0 4px;
+  border-top: 1px solid var(--ui-border);
+  font-weight: 700;
+  color: var(--ui-text-1);
+}
+.ods-observer .odo-player:first-child { border-top: none; margin-top: 0; padding-top: 0; }
+.ods-observer .odo-swatch {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  outline: 1px solid #2A2620;   /* PlayerSeatColours.INK keyline */
+}
+.ods-observer .odo-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ods-observer .odo-group {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0 3px 17px;
+  border-top: 1px solid var(--ui-hairline);
+  font-family: var(--ui-font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ui-text-2);
+  cursor: pointer;
+}
+.ods-observer .odo-group:hover { color: var(--ui-text-1); }
+.ods-observer .odo-group.odo-none { color: var(--ui-text-3); }
+.ods-observer .odo-count { font-family: var(--ui-font-mono); font-weight: 400; letter-spacing: 0; color: var(--ui-text-3); }
+.ods-observer .odo-craft {
+  position: relative;
+  padding: 3px 6px 3px 27px;
+  color: var(--ui-text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.ods-observer .odo-craft:hover { background: var(--ui-surface-raised); color: var(--ui-text-1); }
+.ods-observer .odo-craft.focused { background: var(--ui-surface-raised); color: var(--ui-text-1); font-weight: 700; }
+.ods-observer .odo-craft.focused::before,
+.ods-observer .odo-craft.focused::after {
+  content: "";
+  position: absolute;
+  left: 17px;
+  width: 6px;
+  height: 6px;
+  border: 1.5px solid var(--ui-cyan);
+  pointer-events: none;
+}
+.ods-observer .odo-craft.focused::before { top: 1px; border-right: none; border-bottom: none; }
+.ods-observer .odo-craft.focused::after { bottom: 1px; border-right: none; border-top: none; }
+
+/* Active Missions dock app - the kneeboard: a paper checklist card, the
+   same paper-instrument language as the Research sheet (ui/tech-tree.css).
+   Scoped overrides of the ods-panel base: solid paper, no scanlines,
+   radius 0, elevation by a hard offset shadow. */
+.ods-panel.ods-missions {
+  --odm-paper: var(--ui-bg);
+  --odm-white: var(--ui-surface-raised);
+  --odm-hair: var(--ui-hairline);
+  --odm-rule: var(--ui-border);
+  --odm-ink: var(--ui-text-1);
+  --odm-mut: var(--ui-text-2);
+  --odm-dim: var(--ui-text-3);
+  --odm-acc: var(--ui-cyan);
+  --odm-brass: var(--ui-gold);
+
+  width: 360px;
+  max-width: calc(100vw - var(--ops-dock-right, 68px) - 16px);
+  max-height: calc(100vh - var(--ops-dock-top, 96px) - 16px);
+  padding: 0;
+  overflow: hidden;
+  background: var(--odm-paper);
+  background-image: none;
+  border: 1px solid var(--odm-rule);
+  border-radius: 0;
+  box-shadow: 6px 7px 0 rgba(18, 14, 6, 0.28);
+  color: var(--odm-ink);
+}
+.ods-missions * { border-radius: 0; }
+.ods-missions .odm-head {
+  margin: 0;
+  padding: 10px 12px 8px;
+  border-bottom: 1px solid var(--odm-rule);
+  font-family: var(--ui-font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--odm-ink);
+}
+.ods-missions .odm-head .ods-head-r {
+  font-family: var(--ui-font-mono);
+  font-size: 11px;
+  color: var(--odm-dim);
+}
+.ods-missions .odm-empty {
+  padding: 12px;
+  color: var(--odm-dim);
+}
+.ods-missions .odm-list {
+  max-height: calc(100vh - var(--ops-dock-top, 96px) - 60px);
+  overflow-y: auto;
+}
+.ods-missions .odm-mission {
+  position: relative;
+  padding: 9px 12px 10px;
+  border-top: 1px solid var(--odm-hair);
+  cursor: pointer;
+  outline: none;
+  transition: background 0.12s;
+}
+.ods-missions .odm-mission:first-child {
+  border-top: none;
+}
+.ods-missions .odm-mission:hover,
+.ods-missions .odm-mission:focus-visible {
+  background: var(--odm-white);
+}
+/* Selection: white paper + the leading-edge corner brackets in rust
+   (the one selection signature, shared with the Research map). */
+.ods-missions .odm-mission.focused {
+  background: var(--odm-white);
+}
+.ods-missions .odm-mission.focused::before,
+.ods-missions .odm-mission.focused::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  width: 6px;
+  height: 6px;
+  border: 1.5px solid var(--odm-acc);
+  pointer-events: none;
+}
+.ods-missions .odm-mission.focused::before { top: 1px; border-right: none; border-bottom: none; }
+.ods-missions .odm-mission.focused::after { bottom: 1px; border-right: none; border-top: none; }
+.ods-missions .odm-mission.focused .odm-title { color: var(--odm-ink); }
+.ods-missions .odm-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+.ods-missions .odm-title {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--odm-ink);
+}
+.ods-missions .odm-mission:not(.focused) .odm-title {
+  color: var(--odm-mut);
+}
+.ods-missions .odm-reward {
+  flex: 0 0 auto;
+  font-family: var(--ui-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--odm-brass);
+  white-space: nowrap;
+}
+.ods-missions .odm-progress {
+  margin-top: 5px;
+  font-size: 11px;
+  color: var(--odm-dim);
+}
+.ods-missions .odm-available-section {
+  border-top: 1px solid var(--odm-rule);
+}
+.ods-missions .odm-available-copy {
+  padding: 10px 12px 7px;
+  font-size: 11px;
+  color: var(--odm-dim);
+}
+.ods-missions .odm-available {
+  cursor: default;
+  opacity: 0.55;
+}
+.ods-missions .odm-available:hover,
+.ods-missions .odm-available:focus-visible {
+  background: transparent;
+}
+.ods-missions .odm-available .odm-title,
+.ods-missions .odm-available .odm-reward {
+  color: var(--odm-dim);
+}
+.ods-missions .odm-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+.ods-missions .odm-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--odm-ink);
+}
+.ods-missions .odm-step.done {
+  color: var(--odm-dim);
+  text-decoration: line-through;
+  text-decoration-color: var(--odm-rule);
+}
+.ods-missions .odm-step-box {
+  position: relative;
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+  margin-top: 1px;
+  border: 1px solid var(--odm-dim);
+  background: var(--odm-white);
+}
+.ods-missions .odm-step.done .odm-step-box {
+  border-color: var(--odm-brass);
+}
+.ods-missions .odm-step.done .odm-step-box::after {
+  content: "\2713";
+  position: absolute;
+  left: 0px;
+  top: -4px;
+  font-family: var(--ui-font);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--odm-brass);
+}
+.ods-missions .odm-step-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* DOM scale (Oct 25 2026, 4K report). rendering/ui-utilities.js publishes
+   --ui-dom-scale and sets the ui-dom-scaled class on <html> only when the
+   scale is not exactly 1, so 1080p at 100% and window.__UI_DOM_SCALE === false
+   match none of these rules. The rail zooms; its top stays the viewport px
+   ops-dock.js computed (divided back out of the zoom), and --ops-dock-right
+   becomes the zoomed rail's real right edge so unzoomed panels stay flush. */
+:root.ui-dom-scaled { --ops-dock-right: calc(68px * var(--ui-dom-scale, 1)); }
+:root.ui-dom-scaled #ops-dock {
+  zoom: var(--ui-dom-scale, 1);
+  top: calc(var(--ops-dock-top, 96px) / var(--ui-dom-scale, 1)) !important;
+}
+
+/* DOM scale for the rail's side panels (BUG-199, Oct 30 2026): active
+   missions, the apps (income, tracking) and feedback all hang off the rail at
+   --ops-dock-right / --ops-dock-top through inline var() anchors. They zoom
+   like the rail; the anchors and viewport limits are divided back out so they
+   stay flush with the zoomed rail and inside the window. */
+:root.ui-dom-scaled .ods-panel {
+  zoom: var(--ui-dom-scale, 1);
+  left: calc(var(--ops-dock-right, 68px) / var(--ui-dom-scale, 1)) !important;
+  top: calc(var(--ops-dock-top, 96px) / var(--ui-dom-scale, 1)) !important;
+  max-width: calc(100vw / var(--ui-dom-scale, 1) - var(--ops-dock-right, 68px) / var(--ui-dom-scale, 1) - 16px);
+  max-height: calc(100vh / var(--ui-dom-scale, 1) - var(--ops-dock-top, 96px) / var(--ui-dom-scale, 1) - 16px);
+  overflow-y: auto;
+}
+:root.ui-dom-scaled .ods-missions { overflow: hidden; }
+/* The observer list hangs on the right edge below the minimap, not off the
+   rail: it zooms like the dock panels, its top (--odo-top, viewport px from
+   mp-observer-panel.js) is divided back out, and the sheet sizes itself. */
+:root.ui-dom-scaled .ods-panel.ods-observer {
+  left: auto !important;
+  top: calc(var(--odo-top, 84px) / var(--ui-dom-scale, 1)) !important;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+}
+:root.ui-dom-scaled .ods-missions .odm-list {
+  max-height: calc(100vh / var(--ui-dom-scale, 1) - var(--ops-dock-top, 96px) / var(--ui-dom-scale, 1) - 60px);
+}

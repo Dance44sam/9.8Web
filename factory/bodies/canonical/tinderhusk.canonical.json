@@ -1,0 +1,50 @@
+{
+  "format": "factory-canonical-body-sidecar/v1",
+  "bodyKey": "tinderhusk",
+  "generatedBy": "tools/publish_body.mjs",
+  "publicationSequence": 3,
+  "facePolicy": {
+    "version": "face-by-radius-2",
+    "faceSize": 1024,
+    "policyFace": 1024,
+    "policyRadiusWu": 3520,
+    "offPolicy": false
+  },
+  "terrain": {
+    "heightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "fragmentHeightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "heightAtlas": {
+      "url": "assets/planets/tinderhusk/canonical-surface-v1/height.png",
+      "faceSize": 1024,
+      "encodeMin": -0.57,
+      "encodeSpan": 1.78
+    },
+    "canonicalGeometry": {
+      "surfaceRevision": 2,
+      "manifestPath": "assets/planets/tinderhusk/canonical-surface-v1/manifest.json",
+      "manifestSha256": "30b0899c334425c755a2e6da1339eb3c4f877905a35c15002a34a603d6cabc6c",
+      "heightSha256": "06f3bbbf11805312b204fda74c0e6d760dcee3b7d3bdbe9781aaa74ba49b9666"
+    },
+    "colliderSource": "json"
+  },
+  "publication": {
+    "bodyName": "Tinderhusk",
+    "hudLabel": "TINDERHUSK"
+  },
+  "contact": {
+    "bodyRadiusWu": 3520,
+    "halfCoverageRad": 0.0129,
+    "ring": {
+      "count": 408,
+      "anchorRad": -1.5707963267948966,
+      "forceAnchorChunk": false
+    },
+    "capture": {
+      "height": 3072,
+      "masterShortPx": 3584
+    },
+    "maxAssetBytes": 14680064,
+    "colliderSmoothing": "none",
+    "canonicalInsetWu": 1.7
+  }
+}

@@ -1,0 +1,152 @@
+/* Cheat menu, Alt+F12 (Oct 30 2026): candidate C "Spread" from
+   __toast-redesign-mockup.html, picked by Andre. Paper is pinned on the layer
+   (the revert-to-launch.css pattern); UITheme projects the dark set inline
+   (rendering/ui-tokens.js, registered from ui/cheat-menu.js).
+   AI_UI_SMELL_BENCHMARK: 0px controls in a 0px sheet, no glow, no blur, no
+   accent strip, sentence case, rust only for interaction and selection, one
+   control costume per semantic (command, held toggle, destructive, mode set,
+   field, commit). */
+#cheat-menu-layer {
+  --ui-bg: #F4F3F0;
+  --ui-surface: #ECE9E1;
+  --ui-surface-raised: #FDFBF5;
+  --ui-surface-hover: #FDFBF5;
+  --ui-border: #B3ADA2;
+  --ui-border-bright: #8F8A82;
+  --ui-hairline: #DDD9D0;
+  --ui-text-1: #28241E;
+  --ui-text-2: #5E584F;
+  --ui-text-3: #948D80;
+  --ui-text-4: #B0AB9F;
+  --ui-cyan: #B04A11;
+  --ui-gold: #8A6A1C;
+  --ui-gold-rule: rgba(138, 106, 28, 0.35);
+  --ui-crit: #9B2C15;
+  --ui-on-accent: #FDFBF5;
+  --ui-accent-wash: rgba(176, 74, 17, 0.10);
+  --ui-scrim: rgba(5, 8, 13, 0.58);
+  --ui-color-scheme: normal;
+  --ui-radius: 0;
+  --ui-radius-lg: 0;
+
+  position: fixed;
+  inset: 0;
+  z-index: 1460;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+  background: var(--ui-scrim);
+  color: var(--ui-text-1);
+  color-scheme: var(--ui-color-scheme);
+  font-family: var(--ui-font);
+  user-select: none;
+  -webkit-user-select: none;
+}
+#cheat-menu-layer.is-visible { display: flex; }
+#cheat-menu-layer * { box-sizing: border-box; }
+
+.cm-sheet {
+  width: min(760px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--ui-bg);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-lg);
+  box-shadow: 6px 7px 0 rgba(18, 14, 6, 0.28);
+}
+.cm-head {
+  grid-column: 1 / span 2;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 14px 16px 6px;
+  border-bottom: 1px solid var(--ui-gold-rule);
+}
+.cm-title { margin: 0; font: 700 20px/24px var(--ui-font-display); color: var(--ui-text-1); }
+.cm-key { font: 11px var(--ui-font-mono); color: var(--ui-text-3); }
+.cm-page { padding: 16px; min-width: 0; }
+.cm-page + .cm-page { border-left: 1px solid var(--ui-hairline); }
+.cm-note { margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--ui-hairline); font-size: 12.5px; color: var(--ui-gold); }
+.cm-host { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--ui-hairline); font-size: 12.5px; color: var(--ui-text-2); cursor: pointer; }
+
+/* Commands: a grid of plain command buttons. */
+.cm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.cm-cmd {
+  display: flex; align-items: center; gap: 8px;
+  min-height: 30px; padding: 4px 8px; text-align: left;
+  border: 1px solid var(--ui-border); border-radius: var(--ui-radius);
+  background: var(--ui-surface-raised); color: var(--ui-text-1);
+  font: 12px/1.25 var(--ui-font); cursor: pointer;
+}
+.cm-cmd:hover, .cm-cmd:focus-visible { border-color: var(--ui-cyan); color: var(--ui-cyan); outline: none; }
+.cm-cmd:active { background: var(--ui-accent-wash); }
+.cm-cmd.is-crit { color: var(--ui-crit); }
+.cm-cmd:disabled { color: var(--ui-text-4); background: transparent; border-color: var(--ui-border); cursor: default; }
+.cm-chk { position: relative; flex: none; width: 14px; height: 14px; border: 1px solid var(--ui-border-bright); background: var(--ui-surface); }
+.cm-chk.is-on { background: var(--ui-cyan); border-color: var(--ui-cyan); }
+.cm-chk.is-on::after {
+  content: ''; position: absolute; left: 4px; top: 1px; width: 4px; height: 8px;
+  border: solid var(--ui-on-accent); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.cm-cmd:disabled .cm-chk { border-color: var(--ui-border); background: transparent; }
+.cm-cmd:disabled .cm-chk.is-on { background: var(--ui-text-4); border-color: var(--ui-text-4); }
+
+/* Body list: planets, moons indented; selection = the bracket signature. */
+.cm-list { height: 212px; overflow-y: auto; border-top: 1px solid var(--ui-hairline); border-bottom: 1px solid var(--ui-hairline); }
+.cm-li { position: relative; height: 22px; display: flex; align-items: center; padding: 0 8px; font-size: 12.5px; color: var(--ui-text-2); cursor: pointer; }
+.cm-li.is-moon { padding-left: 24px; color: var(--ui-text-3); }
+.cm-li:hover { color: var(--ui-text-1); }
+.cm-li.is-sel { background: var(--ui-surface-raised); color: var(--ui-text-1); }
+.cm-li.is-sel::before, .cm-li.is-sel::after { content: ''; position: absolute; left: 0; width: 6px; height: 6px; border-left: 1.5px solid var(--ui-cyan); }
+.cm-li.is-sel::before { top: 0; border-top: 1.5px solid var(--ui-cyan); }
+.cm-li.is-sel::after { bottom: 0; border-bottom: 1.5px solid var(--ui-cyan); }
+.cm-li .cm-tag { margin-left: auto; font: 10.5px var(--ui-font-mono); color: var(--ui-text-4); }
+
+.cm-form { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.cm-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cm-lbl { width: 96px; flex: none; font-size: 12px; color: var(--ui-text-3); }
+.cm-lbl.is-inline { width: auto; margin-left: 10px; }
+.cm-seg { display: inline-flex; border: 1px solid var(--ui-border-bright); }
+.cm-seg button {
+  height: 24px; padding: 0 10px; border: 0; border-radius: 0; background: transparent;
+  color: var(--ui-text-2); font: 12px var(--ui-font); cursor: pointer;
+}
+/* Prograde / Retrograde: its own row under the mode set, aligned with it (Dec 9 2026). */
+.cm-row.cm-dir-row { margin-top: -4px; }
+.cm-seg button + button { border-left: 1px solid var(--ui-border); }
+.cm-seg button.is-on { background: var(--ui-text-1); color: var(--ui-bg); }
+.cm-seg button:disabled { color: var(--ui-text-4); cursor: default; }
+.cm-fld { display: inline-flex; align-items: center; height: 24px; border: 1px solid var(--ui-border-bright); background: var(--ui-surface-raised); }
+.cm-fld input {
+  width: 64px; height: 22px; border: 0; outline: 0; background: transparent; padding: 0 6px; text-align: right;
+  font: 12px var(--ui-font-mono); color: var(--ui-text-1); user-select: text; -webkit-user-select: text;
+}
+.cm-fld i { font: normal 11px var(--ui-font-mono); color: var(--ui-text-3); padding: 0 6px 0 0; }
+.cm-fld:focus-within { border-color: var(--ui-cyan); }
+.cm-fld.is-bad { border-color: var(--ui-crit); }
+.cm-commit { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+.cm-go {
+  height: 28px; padding: 0 16px; border: 1px solid var(--ui-cyan); border-radius: var(--ui-radius);
+  background: var(--ui-cyan); color: var(--ui-on-accent); font: 700 13px var(--ui-font); cursor: pointer;
+}
+.cm-go:hover, .cm-go:focus-visible { background: var(--ui-surface-raised); color: var(--ui-cyan); outline: none; }
+.cm-go:disabled { background: transparent; border-color: var(--ui-border); color: var(--ui-text-4); cursor: default; }
+.cm-foot { grid-column: 1 / span 2; padding: 8px 16px 12px; border-top: 1px solid var(--ui-hairline); font-size: 11.5px; color: var(--ui-gold); }
+.cm-foot:empty { display: none; }
+
+#cheat-menu-layer.is-locked .cm-li, #cheat-menu-layer.is-locked .cm-lbl { color: var(--ui-text-4); }
+#cheat-menu-layer.is-locked .cm-seg, #cheat-menu-layer.is-locked .cm-fld, #cheat-menu-layer.is-locked .cm-list { opacity: 0.45; pointer-events: none; }
+
+/* DOM scale (BUG-199, Oct 30 2026). rendering/ui-utilities.js sets the
+   ui-dom-scaled class on <html> only when --ui-dom-scale is not 1. The sheet
+   zooms, not the full-screen scrim layer; its viewport limits are divided
+   back out so it stays centred and inside the window. */
+:root.ui-dom-scaled #cheat-menu-layer .cm-sheet {
+  zoom: var(--ui-dom-scale, 1);
+  width: min(760px, calc(100vw / var(--ui-dom-scale, 1) - 32px / var(--ui-dom-scale, 1)));
+  max-height: calc(100vh / var(--ui-dom-scale, 1) - 32px / var(--ui-dom-scale, 1));
+}

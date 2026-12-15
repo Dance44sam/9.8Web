@@ -1,0 +1,2891 @@
+/* Construction UI — Vehicle Integration Software
+   Design system: professional engineering tool in a neon-soaked universe.
+   Grays first, neon (cyan) only for selection/accents. */
+
+/* ── Design Tokens ── local aliases now read from rendering/ui-tokens.css
+   (--ui-*), the single source of truth. */
+/* Paper-instrument pass (2026-08-29): the VAB is a drafting office. The
+   local aliases pin the paper palette directly, overriding the night
+   --ui-* set until the shared tokens flip for every surface. */
+/* Scope-lift (2026-09-03): the in-flight stage plan reuses this file's
+   .ctl-stage-* and .sp2-* rules, but its three elements are appended to
+   document.body, outside #construction-ui, so those tokens used to resolve to
+   nothing there and the flight panel fell back to whatever the night :root set
+   or the browser default gave it. Listing the flight ids here is the single
+   definition both planners read, so the in-flight panel is the VAB panel.
+   The values live ONLY here; flight-control/stage-plan.js references them by
+   name and must not restate them. */
+#construction-ui,
+#flight-stage-plan,
+#flight-stage-tooltip,
+#flight-stage-action-menu,
+#replay-editor-ui,
+#replay-library-panel,
+#replay-keyframes-panel,
+#replay-editor-legend,
+#replay-editor-notice,
+#replay-export-dialog,
+#tta-part-flyout {
+  --bg: #F4F3F0;
+  --surface: #ECE9E1;
+  --surface-raised: #FDFBF5;
+  --surface-hover: #FDFBF5;
+  --border: #A8A295;
+  --border-bright: #7A7468;
+  --text-1: #28241E;
+  --text-2: #5E584F;
+  --text-3: #948D80;
+  --text-4: #B0AB9F;
+  --neon-cyan: #B04A11;
+  --accent-teal: #B04A11;
+  --amber: #B04A11;
+  --status-ok: #8A6A1C;
+  --status-warn: #B04A11;
+  --status-crit: #9B2C15;
+}
+
+/* ── Root Container ── */
+#construction-ui {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  font-family: var(--ui-font);
+  font-weight: 400;
+  color: var(--text-1);
+  font-size: 13px;
+  line-height: 1.4;
+  pointer-events: none; /* Let canvas receive mouse events for grid area */
+  user-select: none; /* Prevent text selection across all construction UI */
+}
+/* Re-enable pointer events only on interactive children */
+#ctl-manifest-header,
+#ctl-report,
+#ctl-flyout,
+.ctl-stage-action-menu,
+.ctl-stage-info-popover {
+  pointer-events: all;
+}
+/* Prevent cursor changes on non-interactive text */
+#construction-ui * {
+  cursor: default;
+}
+/* Restore proper cursors for interactive elements */
+#construction-ui input,
+#construction-ui button,
+#construction-ui .ctl-comp-entry,
+#construction-ui .ctl-cargo-entry,
+#construction-ui .ctl-crew-entry,
+#construction-ui .ctl-crew-recruit-action,
+#construction-ui .ctl-cat-chip,
+#construction-ui .ctl-flyout-tab,
+#construction-ui .ctl-stage-action-option {
+  cursor: pointer;
+}
+#construction-ui input[type="text"] {
+  cursor: text;
+}
+
+/* ── Manifest Header ── */
+#ctl-manifest-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 52px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 16px;
+  z-index: 10;
+}
+
+/* Vehicle name + revision */
+#ctl-vehicle-id {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+#ctl-vehicle-name {
+  font-family: var(--ui-font-display);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--text-1);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 0;
+  padding: 2px 6px;
+  outline: none;
+  transition: border-color 0.15s, background-color 0.15s;
+  max-width: 220px;
+}
+
+#ctl-vehicle-name:hover {
+  border-color: var(--border);
+  background: var(--surface-raised);
+}
+
+#ctl-vehicle-name:focus {
+  border-color: var(--neon-cyan);
+  background: var(--surface-raised);
+}
+
+#ctl-vehicle-rev {
+  display: none;
+  font-family: var(--ui-font-mono);
+  font-weight: 500;
+  font-size: 11px;
+  color: var(--text-4);
+}
+
+/* Mode switch = view switcher: underline tab bar (Item 11 control grammar) */
+#ctl-mode-switch {
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  gap: 2px;
+  background: transparent;
+  border: 1px solid transparent; /* keep box model, no box */
+  border-bottom: 1px solid var(--ui-hairline);
+  border-radius: 0;
+  flex-shrink: 0;
+}
+
+.ctl-mode-btn {
+  position: relative;
+  font-family: var(--ui-font);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.3px;
+  padding: 4px 10px;
+  color: var(--text-3);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.ctl-mode-btn.active {
+  color: var(--neon-cyan);
+  background: transparent;
+}
+
+.ctl-mode-btn.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 2px;
+  background: var(--neon-cyan);
+}
+
+.ctl-mode-btn:disabled {
+  color: var(--text-4);
+  cursor: not-allowed;
+}
+
+/* Status badge */
+#ctl-status-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 0;
+  font-family: var(--ui-font-mono);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+
+#ctl-status-badge.nominal {
+  display: none;
+  background: rgba(76, 128, 62, 0.1);
+  border: 1px solid rgba(76, 128, 62, 0.25);
+  color: var(--status-ok);
+}
+
+#ctl-status-badge.warning {
+  display: flex;
+  background: rgba(232, 160, 48, 0.1);
+  border: 1px solid rgba(232, 160, 48, 0.25);
+  color: var(--status-warn);
+}
+
+#ctl-status-badge.critical {
+  display: flex;
+  background: rgba(155, 44, 21, 0.1);
+  border: 1px solid rgba(155, 44, 21, 0.25);
+  color: var(--status-crit);
+}
+
+.ctl-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+#ctl-status-text {
+  text-transform: uppercase;
+}
+
+/* Stats area (flexible middle) */
+#ctl-stats {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--ui-font-mono);
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--text-2);
+  min-width: 0;
+  overflow: visible;
+}
+
+.ctl-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.ctl-stat-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--text-3);
+}
+
+.ctl-stat-value {
+  color: var(--text-2);
+}
+
+.ctl-stat.warning .ctl-stat-value {
+  color: var(--status-warn);
+}
+
+.ctl-stat.refund .ctl-stat-value {
+  color: var(--accent-teal);
+}
+
+.ctl-stats-more {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.ctl-stats-more summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--surface-raised);
+  color: var(--text-3);
+  cursor: pointer;
+  user-select: none;
+}
+
+.ctl-stats-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.ctl-stats-more[open] summary,
+.ctl-stats-more summary:hover {
+  border-color: var(--border-bright);
+  color: var(--text-1);
+}
+
+.ctl-stats-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 35;
+  min-width: 168px;
+  padding: 8px;
+  border: 1px solid var(--border-bright);
+  border-radius: 0;
+  background: var(--surface);
+  box-shadow: 5px 6px 0 rgba(18, 14, 6, 0.25);
+}
+
+.ctl-stats-popover div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 0;
+}
+
+.ctl-stats-popover span {
+  color: var(--text-4);
+}
+
+.ctl-stats-popover strong {
+  color: var(--text-2);
+  font-weight: 600;
+}
+
+/* Action buttons */
+#ctl-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ctl-btn {
+  font-family: var(--ui-font);
+  font-weight: 500;
+  font-size: 12px;
+  padding: 6px 14px;
+  border-radius: 0;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.ctl-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-bright);
+  color: var(--text-1);
+}
+
+/* Disabled reads as inert print, not a button: the border (the input
+   affordance) goes away entirely. */
+.ctl-btn:disabled,
+.ctl-btn:disabled:hover {
+  cursor: default;
+  opacity: 0.5;
+  color: var(--text-4);
+  border-color: transparent;
+  background: transparent;
+}
+
+/* Toolbar grouping: tools / history / file ops read as separate clusters
+   split by hairlines; the tool toggles sit a visual step quieter. */
+.ctl-action-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ctl-action-group + .ctl-action-group,
+.ctl-action-group + .ctl-launch-control {
+  border-left: 1px solid var(--ui-hairline, #DDD9D0);
+  padding-left: 12px;
+  margin-left: 4px;
+}
+#replay-library-panel .re-quiet,
+#ctl-actions .ctl-action-group:first-child .ctl-btn,
+#replay-editor-ui .re-quiet,
+#replay-keyframes-panel .re-quiet,
+#replay-export-dialog .re-quiet {
+  font-size: 11px;
+  padding: 5px 10px;
+  color: var(--text-3);
+}
+#replay-library-panel .re-quiet:hover,
+#ctl-actions .ctl-action-group:first-child .ctl-btn:hover,
+#replay-editor-ui .re-quiet:hover,
+#replay-keyframes-panel .re-quiet:hover,
+#replay-export-dialog .re-quiet:hover {
+  color: var(--text-1);
+}
+#replay-library-panel .re-quiet.active,
+#ctl-actions .ctl-action-group:first-child .ctl-btn.active,
+#replay-editor-ui .re-quiet.active,
+#replay-keyframes-panel .re-quiet.active,
+#replay-export-dialog .re-quiet.active {
+  color: var(--neon-cyan);
+}
+.ctl-btn-danger:hover {
+  border-color: var(--status-crit);
+  color: var(--status-crit);
+}
+
+.ctl-btn-launch {
+  background: #B04A11;
+  border-color: #B04A11;
+  color: #FDFBF5;
+  font-weight: 700;
+}
+
+.ctl-btn-launch:hover {
+  background: #C2571B;
+  border-color: #C2571B;
+}
+
+.ctl-launch-control {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.ctl-launch-control #ctl-btn-launch {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.ctl-launch-control:not(.has-facilities) #ctl-btn-launch {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.ctl-btn-launch-menu {
+  display: none;
+  min-width: 42px;
+  width: 42px;
+  padding-left: 7px;
+  padding-right: 7px;
+  gap: 6px;
+  background: var(--surface-raised);
+  color: var(--text-2);
+  border-right: 0;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.ctl-launch-control.has-facilities .ctl-btn-launch-menu {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ctl-launch-facility-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 10030;
+  min-width: 148px;
+  padding: 4px;
+  border: 1px solid var(--border-bright);
+  border-radius: 0;
+  background: var(--surface);
+  box-shadow: 5px 6px 0 rgba(18, 14, 6, 0.25);
+}
+
+.ctl-launch-facility-menu.open {
+  display: grid;
+  gap: 3px;
+}
+
+.ctl-launch-facility-option {
+  width: 100%;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-2);
+  font: 600 12px var(--ui-font);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ctl-launch-facility-option:hover,
+.ctl-launch-facility-option.active {
+  background: rgba(176, 74, 17, 0.10);
+  color: var(--text-1);
+}
+
+.ctl-launch-facility-option.active::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--neon-cyan);
+}
+
+.ctl-launch-selected-icon {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  border-radius: 0;
+  border: 1px solid rgba(176, 74, 17, 0.35);
+}
+
+.ctl-launch-selected-icon.launchPad::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 3px;
+  height: 4px;
+  border: 1px solid currentColor;
+  border-top: 0;
+  color: var(--neon-cyan);
+}
+
+.ctl-launch-selected-icon.airport::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  bottom: 2px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--neon-cyan);
+}
+
+.ctl-launch-selected-icon.airport::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 3px;
+  bottom: 3px;
+  border-top: 1px solid rgba(176, 74, 17, 0.8);
+  border-bottom: 1px solid rgba(176, 74, 17, 0.8);
+}
+
+.ctl-launch-caret {
+  width: 0;
+  height: 0;
+  flex: 0 0 auto;
+  margin-left: 2px;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid currentColor;
+}
+
+/* Snap toggle button */
+.ctl-btn-snap {
+  font-family: var(--ui-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--text-3);
+  border-color: var(--border);
+  background: var(--surface-raised);
+}
+.ctl-btn-snap.active {
+  color: var(--neon-cyan);
+  border-color: rgba(176, 74, 17, 0.3);
+  background: rgba(176, 74, 17, 0.08);
+}
+.ctl-btn-snap:hover {
+  border-color: var(--border-bright);
+}
+
+.ctl-btn-mirror {
+  box-sizing: border-box;
+  width: 74px;
+  min-width: 74px;
+  padding-left: 6px;
+  padding-right: 6px;
+}
+
+.ctl-btn-close {
+  font-size: 18px;
+  padding: 4px 10px;
+  line-height: 1;
+  color: var(--text-3);
+  border-color: transparent;
+  background: transparent;
+}
+
+.ctl-btn-close:hover {
+  color: var(--status-crit);
+  background: rgba(155, 44, 21, 0.1);
+}
+
+/* ── Integration Report (right panel) ── */
+#ctl-report {
+  position: absolute;
+  top: 82px; /* two-tier top bar B, 2026-09-07: 44 + 1 hairline + 37 */
+  right: 0;
+  bottom: 0;
+  width: 280px;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Manifest tab only: the transfer ledger needs two number columns plus the arrow
+   cluster, which does not fit 280px. The rail steps to 450 while the tab is open
+   and back when you leave it. _NEW_UI_PANEL_W in construction-menu.js mirrors
+   this, or the build board would draw underneath the panel. */
+#ctl-report.ctl-report-wide {
+  width: 450px;
+}
+
+/* Section headers */
+.ctl-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px 6px;
+}
+
+/* Panel eyebrow: gold caps + gold identity rule running right */
+.ctl-section-title {
+  font-family: var(--ui-font-display);
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--ui-gold);
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ctl-section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--ui-gold-rule);
+}
+
+.ctl-section-count {
+  font-family: var(--ui-font-mono);
+  font-weight: 500;
+  font-size: 11px;
+  color: var(--text-4);
+}
+
+/* Sea-level / Vacuum reference toggle for the stage-plan ΔV/TWR (rough styling). */
+.ctl-stage-env-toggle {
+  font-family: var(--ui-font-mono);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  color: var(--text-3);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  padding: 2px 9px;
+  cursor: pointer;
+  transition: background .1s, color .1s, border-color .1s;
+}
+.ctl-stage-env-toggle:hover {
+  color: var(--text-2);
+  background: var(--surface-hover);
+  border-color: var(--border-bright);
+}
+.ctl-stage-env-toggle.vacuum {
+  color: var(--neon-cyan);
+  border-color: rgba(176, 74, 17, 0.42);
+  background: rgba(176, 74, 17, 0.10);
+}
+
+/* Components section (scrollable) */
+#ctl-components-section {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.ctl-hangar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ctl-hangar-card {
+  border: 1px solid var(--ui-hairline);
+  background: var(--surface);
+  border-radius: 0;
+  padding: 10px;
+}
+
+.ctl-hangar-title {
+  color: var(--text-1);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.ctl-hangar-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--text-3);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.ctl-hangar-row strong {
+  color: var(--text-1);
+  font-weight: 700;
+}
+
+.ctl-hangar-slider {
+  width: 100%;
+  margin: 8px 0;
+  accent-color: var(--neon-cyan);
+}
+
+.ctl-hangar-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.ctl-hangar-action {
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 1px solid rgba(176, 74, 17, 0.35);
+  border-radius: 0;
+  background: rgba(176, 74, 17, 0.08);
+  color: var(--text-1);
+  font-family: var(--ui-font);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ctl-hangar-actions .ctl-hangar-action {
+  margin-top: 0;
+}
+
+.ctl-hangar-action:disabled {
+  border-color: var(--border);
+  background: rgba(255,255,255,0.03);
+  color: var(--text-4);
+  cursor: not-allowed;
+}
+
+/* Search area */
+#ctl-search-area {
+  position: relative;
+  padding: 0 14px 8px;
+}
+
+/* Search = underline field: no box, bottom hairline, cyan on focus */
+#ctl-search {
+  width: 100%;
+  font-family: var(--ui-font);
+  font-size: 12px;
+  color: var(--text-1);
+  background: transparent;
+  border: 1px solid transparent; /* keep box model */
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 6px 30px 6px 2px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+#ctl-search:focus {
+  border-bottom-color: var(--neon-cyan);
+}
+
+#ctl-search::placeholder {
+  color: var(--text-4);
+}
+
+/* The shortcut hint. One appearance, two placements: the parts search pins
+   it inside its field, the replay editor sits it inline in a button. Split so
+   the second surface shares the treatment instead of restating it. */
+#replay-library-panel kbd,
+#ctl-search-area kbd,
+#replay-editor-ui kbd,
+#replay-keyframes-panel kbd,
+#replay-export-dialog kbd {
+  font-family: var(--ui-font-mono);
+  font-size: 11px;
+  color: var(--text-4);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  padding: 1px 5px;
+  pointer-events: none;
+}
+
+#ctl-search-area kbd {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Categories (filter chips) */
+/* Aligned 3-column grid: chips line up in columns instead of a ragged
+   wrap, so the three rows read as a deliberate table. */
+#ctl-categories {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 2px 4px;
+  padding: 4px 12px 10px;
+}
+#ctl-categories .ctl-cat-chip {
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-left: 8px;
+  padding-right: 4px;
+}
+#ctl-categories .ctl-cat-chip.active::before { left: 8px; }
+
+/* Scrollable component list */
+#ctl-comp-list {
+  flex: 1;
+  min-height: 180px;
+  overflow-y: auto;
+  padding: 0 6px;
+}
+
+#ctl-comp-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+#ctl-comp-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#ctl-comp-list::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 0;
+}
+
+#ctl-comp-list::-webkit-scrollbar-thumb:hover {
+  background: var(--border-bright);
+}
+
+/* Component entry: surface band + hairline separators, no card borders.
+   Selection = corner brackets (the one signature treatment). */
+.ctl-comp-entry {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 0;
+  cursor: pointer;
+  position: relative;
+  background: transparent;
+  transition: background-color 0.15s;
+}
+
+.ctl-comp-entry + .ctl-comp-entry {
+  border-top: 1px solid var(--ui-hairline);
+}
+
+.ctl-comp-entry:hover {
+  background: var(--surface-hover);
+}
+
+.ctl-comp-entry.selected {
+  background: var(--surface-raised);
+}
+
+.ctl-comp-entry.selected::before,
+.ctl-comp-entry.selected::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  pointer-events: none;
+}
+
+.ctl-comp-entry.selected::before {
+  top: 0;
+  left: 0;
+  border-top: 1px solid var(--neon-cyan);
+  border-left: 1px solid var(--neon-cyan);
+}
+
+.ctl-comp-entry.selected::after {
+  bottom: 0;
+  right: 0;
+  border-bottom: 1px solid var(--neon-cyan);
+  border-right: 1px solid var(--neon-cyan);
+}
+
+.ctl-comp-model {
+  font-family: var(--ui-font);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ctl-comp-mfg {
+  margin-top: 2px;
+  font-family: var(--ui-font);
+  font-size: 11px;
+  line-height: 1.25;
+  color: var(--text-4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ctl-comp-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 5px;
+}
+
+.ctl-spec-tag {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  min-height: 16px;
+  padding: 1px 5px;
+  border: 1px solid var(--ui-hairline);
+  border-radius: 0;
+  background: var(--surface-raised);
+  color: var(--text-3);
+  font-family: var(--ui-font-mono);
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.ctl-spec-val {
+  color: var(--text-2);
+  font-weight: 700;
+}
+
+.ctl-spec-val.thrust {
+  color: var(--neon-cyan);
+}
+
+.ctl-fairing-entry {
+  border: 1px solid transparent; /* border diet: tint band carries the identity */
+  background: rgba(176, 74, 17, 0.025);
+}
+
+.ctl-fairing-entry:hover {
+  background: rgba(176, 74, 17, 0.06);
+}
+
+.ctl-fairing-badge {
+  width: 40px;
+  height: 44px;
+  border: 1px solid rgba(176, 74, 17, 0.32);
+  border-radius: 0;
+  background: rgba(176, 74, 17, 0.08);
+  color: var(--neon-cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ui-font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.ctl-fairing-status {
+  margin-top: 6px;
+  color: var(--text-2);
+  font-size: 11px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.ctl-fairing-status.error {
+  color: var(--status-crit);
+}
+
+.ctl-fairing-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 7px;
+}
+
+.ctl-fairing-axis-btn,
+.ctl-fairing-action-btn {
+  height: 22px;
+  padding: 0 7px;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--text-3);
+  font-family: var(--ui-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ctl-fairing-axis-btn:hover,
+.ctl-fairing-action-btn:hover {
+  border-color: rgba(176, 74, 17, 0.35);
+  color: var(--text-1);
+}
+
+.ctl-fairing-axis-btn.active {
+  border-color: rgba(176, 74, 17, 0.55);
+  background: rgba(176, 74, 17, 0.13);
+  color: var(--neon-cyan);
+}
+
+.ctl-fairing-action-btn:disabled {
+  opacity: 0.44;
+  color: var(--text-4);
+}
+
+.ctl-cargo-entry,
+.ctl-crew-entry {
+  grid-template-columns: 44px 1fr;
+}
+
+.ctl-cargo-entry.locked,
+.ctl-crew-entry.locked {
+  opacity: 0.48;
+}
+
+.ctl-cargo-entry.locked:hover,
+.ctl-crew-entry.locked:hover {
+  background: transparent;
+}
+
+.ctl-cargo-badge,
+.ctl-crew-badge {
+  width: 40px;
+  height: 40px;
+  background: var(--surface-raised);
+  border: 1px solid var(--ui-hairline);
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ui-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-3);
+}
+
+.ctl-cargo-entry.selected .ctl-cargo-badge,
+.ctl-crew-entry.selected .ctl-crew-badge {
+  color: var(--neon-cyan);
+  border-color: rgba(176, 74, 17, 0.35);
+}
+
+.ctl-cargo-entry.locked .ctl-cargo-badge,
+.ctl-crew-entry.locked .ctl-crew-badge {
+  color: var(--status-warn);
+}
+
+.ctl-cargo-specs,
+.ctl-crew-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+/* Sub-section label: sentence case with a right-running hairline rule */
+.ctl-crew-section-label {
+  margin: 10px 0 4px;
+  color: var(--text-2);
+  font-family: var(--ui-font);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ctl-crew-section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--ui-hairline);
+}
+
+.ctl-crew-recruit-label {
+  margin: 14px 0 2px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.ctl-crew-recruit-note {
+  margin: 0 0 7px;
+  color: var(--text-3);
+  font-size: 11px;
+}
+
+.ctl-crew-recruit-action {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid rgba(232, 160, 48, 0.28);
+  border-radius: 0;
+  background: rgba(232, 160, 48, 0.07);
+  color: var(--text-1);
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.ctl-crew-recruit-action:hover {
+  background: rgba(232, 160, 48, 0.11);
+  border-color: rgba(232, 160, 48, 0.44);
+}
+
+.ctl-crew-recruit-action.locked {
+  opacity: 0.55;
+}
+
+.ctl-crew-recruit-action.locked:hover {
+  background: rgba(232, 160, 48, 0.07);
+  border-color: rgba(232, 160, 48, 0.28);
+}
+
+.ctl-crew-recruit-copy {
+  min-width: 0;
+}
+
+.ctl-crew-recruit-title {
+  font-family: var(--ui-font);
+  font-weight: 650;
+  font-size: 12px;
+  color: var(--text-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ctl-crew-recruit-subtitle {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ctl-crew-recruit-button {
+  padding: 5px 8px;
+  border-radius: 0;
+  border: 1px solid rgba(232, 160, 48, 0.4);
+  background: rgba(232, 160, 48, 0.16);
+  color: var(--amber);
+  font-family: var(--ui-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ctl-cargo-stepper,
+.ctl-crew-stepper {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.ctl-cargo-step,
+.ctl-crew-step {
+  width: 22px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--surface-raised);
+  color: var(--text-2);
+  font-family: var(--ui-font-mono);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ctl-cargo-step:hover:not(:disabled),
+.ctl-crew-step:hover:not(:disabled) {
+  border-color: rgba(176, 74, 17, 0.35);
+  color: var(--neon-cyan);
+}
+
+.ctl-cargo-step:disabled,
+.ctl-crew-step:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.ctl-cargo-qty,
+.ctl-crew-qty {
+  min-width: 18px;
+  text-align: center;
+  color: var(--text-3);
+  font-family: var(--ui-font-mono);
+  font-size: 11px;
+}
+
+.ctl-cargo-empty,
+.ctl-crew-empty {
+  padding: 16px 12px;
+  text-align: center;
+  color: var(--text-4);
+  font-size: 12px;
+}
+
+.ctl-comp-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--surface-raised);
+  border: 1px solid transparent; /* border diet: raised background carries the shape */
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ctl-comp-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.ctl-comp-name {
+  font-family: var(--ui-font);
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--text-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ctl-comp-desc {
+  font-size: 11px;
+  color: var(--text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Readiness Section ── */
+#ctl-readiness-section {
+  flex-shrink: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  border-top: 1px solid var(--border);
+}
+
+#ctl-readiness-checks {
+  padding: 0 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ctl-check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.ctl-check-icon {
+  width: 14px;
+  height: 14px;
+  border-radius: 0;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ctl-check-icon.ok {
+  background: rgba(76, 128, 62, 0.15);
+  color: var(--status-ok);
+}
+
+.ctl-check-icon.warn {
+  background: rgba(232, 160, 48, 0.15);
+  color: var(--status-warn);
+}
+
+.ctl-check-icon.crit {
+  background: rgba(155, 44, 21, 0.15);
+  color: var(--status-crit);
+}
+
+.ctl-check-label {
+  color: var(--text-2);
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ctl-check-detail {
+  font-family: var(--ui-font-mono);
+  font-weight: 500;
+  font-size: 11px;
+  color: var(--text-3);
+  flex-shrink: 0;
+}
+
+.ctl-check-row.crit {
+  align-items: flex-start;
+}
+
+.ctl-check-row.crit .ctl-check-detail {
+  color: var(--status-crit);
+  flex: 1;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.ctl-check-expandable {
+  display: block;
+}
+
+.ctl-check-expandable summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.ctl-check-expandable summary::-webkit-details-marker {
+  display: none;
+}
+
+.ctl-check-expandable[open] summary {
+  margin-bottom: 6px;
+}
+
+/* ── Stage Plan Section ── */
+/* ── Stage plan — Ops Dock app panel (summoned from the left rail in the VAB) ──
+   Anchored beside the rail (left:76, like the flight dock panels), hidden until
+   the Staging dock icon opens it. NOT a permanent column — the rail owns the left
+   edge. pointer-events re-enabled because it now lives outside the (pointer-events:all)
+   #ctl-report. */
+#ctl-stageplan-section {
+  position: fixed;
+  left: var(--ops-dock-right, 68px);
+  top: var(--ops-dock-top, 96px);
+  width: 350px;
+  max-height: calc(100vh - var(--ops-dock-top, 96px) - 16px);
+  display: none;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: 5px 6px 0 rgba(18, 14, 6, 0.25);
+  z-index: 950;
+  overflow: hidden;
+  pointer-events: auto;
+}
+#ctl-stageplan-section.ctl-dock-open { display: flex; }
+#ctl-stageplan-section .ctl-section-header {
+  flex-shrink: 0;
+  justify-content: flex-start;
+  gap: 6px;
+}
+#ctl-stageplan-section .ctl-stage-env-toggle { margin-left: auto; }
+
+#ctl-stage-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ctl-stage-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  font-size: 12px;
+  transition: background 0.1s;
+  border: 2px solid transparent;
+  border-radius: 0;
+  margin-bottom: 2px;
+  cursor: grab;
+}
+.ctl-stage-row:active {
+  cursor: grabbing;
+}
+.ctl-stage-row.ctl-stage-row-dragging {
+  opacity: 0.45;
+}
+.ctl-stage-row.ctl-stage-reorder-target {
+  border-color: var(--ui-gold);
+  background: rgba(218, 191, 112, 0.12);
+}
+.ctl-stage-row:hover {
+  background: var(--surface-hover);
+}
+.ctl-stage-row.selected {
+  border-color: rgba(176, 74, 17, 0.55);
+  background: rgba(176, 74, 17, 0.06);
+}
+.ctl-stage-row.auto-enabled:not(.selected) {
+  border-color: rgba(232, 160, 48, 0.26);
+}
+.ctl-stage-row.auto-selecting {
+  background: rgba(232, 160, 48, 0.08);
+}
+.ctl-stage-row.ctl-stage-drop-target {
+  border-color: var(--neon-cyan);
+  background: rgba(176, 74, 17, 0.04);
+}
+.ctl-stage-row-empty {
+  margin-bottom: 0;
+}
+
+.ctl-stage-num {
+  font-family: var(--ui-font-mono);
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--neon-cyan);
+  width: 18px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* Cells container: holds decoupler cells side by side */
+.ctl-stage-cells {
+  display: flex;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Individual decoupler cell */
+.ctl-stage-cell {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 6px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  text-align: center;
+  cursor: grab;
+  transition: background 0.1s, border-color 0.1s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+.ctl-stage-cell:hover {
+  border-color: var(--border-bright);
+  background: var(--surface-hover);
+}
+.ctl-stage-cell.fairing {
+  border-color: rgba(232, 160, 48, 0.36);
+  background: rgba(232, 160, 48, 0.08);
+}
+.ctl-stage-cell:active {
+  cursor: grabbing;
+}
+.ctl-stage-cell-label {
+  font-family: var(--ui-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-2);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ctl-stage-cell-pos {
+  font-family: var(--ui-font-mono);
+  font-size: 11px;
+  color: var(--text-4);
+}
+
+.ctl-stage-auto {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.ctl-stage-auto-btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--surface-raised);
+  color: var(--text-4);
+  font-family: var(--ui-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.ctl-stage-auto-btn.active {
+  border-color: rgba(232, 160, 48, 0.42);
+  color: var(--amber);
+}
+
+/* Armed/selecting state: the ONE semantic glow on the construction screen */
+.ctl-stage-auto-btn.selecting {
+  border-color: var(--amber);
+  background: rgba(232, 160, 48, 0.16);
+  color: var(--amber);
+  box-shadow: none;
+}
+
+/* ── Stage-plan v2 — icon cells + aligned stat columns (VAB editor only) ──
+   Scoped to #ctl-stage-list / the sp2- classes. The in-flight planner keeps the
+   old .ctl-stage-* text cells until it's unified (UI-pass step C). */
+/* Icons wrap to a second row instead of overflowing into the number columns. */
+#ctl-stage-list .ctl-stage-cells { gap: 4px; flex-wrap: wrap; }
+.ctl-stage-cell.sp2-cell {
+  flex: 0 0 auto;
+  position: relative;
+  width: 25px;
+  height: 23px;
+  padding: 0;
+  flex-direction: row;
+  justify-content: center;
+  color: var(--text-2);
+}
+.ctl-stage-cell.sp2-cell:hover { color: var(--text-1); }
+.ctl-stage-cell.sp2-cell svg {
+  width: 14px; height: 14px;
+  fill: none; stroke: currentColor; stroke-width: 1.6;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.sp2-dot { position: absolute; top: 3px; right: 3px; width: 5px; height: 5px; border-radius: 50%; }
+.sp2-dot-on { background: var(--neon-cyan); }
+.sp2-dot-off { background: var(--text-4); }
+
+.sp2-dv, .sp2-sig, .sp2-tw {
+  font-family: var(--ui-font-mono);
+  font-size: 11px;
+  text-align: right;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.sp2-dv  { width: 38px; color: var(--text-1); }
+.sp2-sig { width: 40px; color: var(--text-2); }
+.sp2-tw  { width: 30px; color: var(--text-1); }
+.sp2-none { color: var(--text-4); }
+.sp2-low  { color: var(--amber); }
+
+.sp2-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px 5px;
+  border: 2px solid transparent;   /* match .ctl-stage-row so columns align */
+  margin-bottom: 3px;
+  font-size: 10px;
+  letter-spacing: 0.4px;
+  color: var(--text-4);
+  font-weight: 600;
+}
+.sp2-head .sp2-h-num { width: 18px; flex-shrink: 0; }
+.sp2-head .sp2-h-act { flex: 1; min-width: 0; }
+.sp2-head .sp2-h-dv  { width: 38px; text-align: right; flex-shrink: 0; }
+.sp2-head .sp2-h-sig { width: 40px; text-align: right; flex-shrink: 0; }
+.sp2-head .sp2-h-tw  { width: 30px; text-align: right; flex-shrink: 0; }
+.sp2-head .sp2-h-a   { width: 24px; flex-shrink: 0; }
+
+/* Folded group cell: one icon + a ×N count (left-click splits, right-click clears). */
+.ctl-stage-cell.sp2-group {
+  width: auto;
+  padding: 0 8px 0 7px;
+  gap: 4px;
+  cursor: pointer;
+}
+.sp2-group .sp2-ic { position: relative; display: inline-flex; align-items: center; }
+.sp2-group .sp2-dot { top: -1px; right: -2px; }
+.sp2-count {
+  font-family: var(--ui-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.ctl-stage-cell.sp2-group:hover .sp2-count { color: var(--text-1); }
+
+/* Add stage button */
+.ctl-stage-add {
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 2px 12px 4px;
+  padding: 3px;
+  background: transparent;
+  border: 1px dashed var(--border);
+  border-radius: 0;
+  font-family: var(--ui-font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-4);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+.ctl-stage-add:hover,
+.ctl-stage-add.ctl-stage-add-hover {
+  color: var(--neon-cyan);
+  border-color: rgba(176, 74, 17, 0.3);
+  background: rgba(176, 74, 17, 0.04);
+}
+.ctl-stage-add-inline {
+  flex: 1;
+  margin: 0;
+  min-height: 28px;
+}
+
+/* Empty stage: dashed drop target */
+.ctl-stage-cell-empty {
+  flex: 1;
+  padding: 6px;
+  border: 1px dashed var(--border);
+  border-radius: 0;
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-4);
+  cursor: default;
+}
+
+/* Legacy bar styles kept for compatibility */
+.ctl-stage-bar-track {
+  flex: 1;
+  height: 6px;
+  background: var(--surface-raised);
+  border-radius: 0;
+  overflow: hidden;
+}
+.ctl-stage-bar-fill {
+  height: 100%;
+  background: var(--neon-cyan);
+  border-radius: 0;
+  transition: width 0.15s;
+}
+.ctl-stage-dv {
+  font-family: var(--ui-font-mono);
+  font-weight: 600;
+  font-size: 11px;
+  color: var(--text-2);
+  flex-shrink: 0;
+  min-width: 64px;
+  text-align: right;
+}
+
+.ctl-stage-action-menu {
+  position: fixed;
+  z-index: 960;
+  width: 200px;
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border-bright);
+  border-radius: 0;
+  box-shadow: 5px 6px 0 rgba(18, 14, 6, 0.25);
+}
+
+.ctl-stage-action-title {
+  font-family: var(--ui-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-3);
+  text-transform: uppercase;
+  margin: 0 0 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ctl-stage-action-section-title {
+  margin: 8px 0 4px;
+  padding-top: 6px;
+  border-top: 1px solid var(--ui-hairline);
+  color: var(--text-3);
+  font-family: var(--ui-font);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ctl-stage-action-title + .ctl-stage-action-section-title {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.ctl-stage-action-option {
+  width: 100%;
+  display: block;
+  margin: 0 0 4px;
+  padding: 6px 8px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  color: var(--text-1);
+  font-family: var(--ui-font);
+  font-size: 12px;
+  text-align: left;
+}
+
+.ctl-stage-action-option:last-child {
+  margin-bottom: 0;
+}
+
+.ctl-stage-action-option:hover {
+  border-color: rgba(176, 74, 17, 0.35);
+  background: var(--surface-hover);
+}
+
+/* Autopilot slots card (Andre, Nov 2 2026: candidate B of __vab-redesign-mockup.html#ap-slots).
+   Sockets fill from a glyph grid of researched modes; Skip and Done in the footer. */
+.ctl-stage-action-menu.ctl-ap-card {
+  width: 236px;
+  padding: 10px;
+}
+.ctl-ap-sockets {
+  display: flex;
+  gap: 6px;
+  margin: 4px 0 10px;
+}
+.ctl-ap-sock {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-bright);
+  border-radius: 0;
+  color: var(--text-1);
+}
+#construction-ui .ctl-ap-sock { cursor: pointer; }
+.ctl-ap-sock.empty {
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--border);
+}
+#construction-ui .ctl-ap-sock.empty { cursor: default; }
+.ctl-ap-sock .ap-mark,
+.ctl-ap-sock > svg {
+  width: 18px;
+  height: 18px;
+}
+.ctl-ap-axis {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-3);
+  margin: 6px 0 4px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+.ctl-ap-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  background: #DDD9D0;
+  width: max-content;
+  max-width: 100%;
+}
+.ctl-ap-g {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-raised);
+  border: 0;
+  border-radius: 0;
+  color: var(--text-3);
+}
+#construction-ui .ctl-ap-g { cursor: pointer; }
+.ctl-ap-g .ap-mark,
+.ctl-ap-g > svg {
+  width: 16px;
+  height: 16px;
+}
+.ctl-ap-g:hover { color: var(--text-1); }
+.ctl-ap-g.sel {
+  background: rgba(138, 106, 28, 0.12);
+  color: var(--neon-cyan);
+}
+.ctl-ap-g.dis { color: var(--text-4); }
+#construction-ui .ctl-ap-g.dis { cursor: default; }
+.ctl-ap-g.dis svg { opacity: 0.36; }
+.ctl-ap-g.dis .ap-mark::after { opacity: 0.5; }
+.ctl-ap-desc {
+  margin-top: 8px;
+  min-height: 30px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+.ctl-ap-desc b {
+  color: var(--text-1);
+  font-weight: 600;
+}
+.ctl-ap-foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+.ctl-ap-btn {
+  font-family: var(--ui-font);
+  font-size: 12px;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--surface-raised);
+  color: var(--text-1);
+}
+#construction-ui .ctl-ap-btn { cursor: pointer; }
+.ctl-ap-btn:hover { border-color: rgba(176, 74, 17, 0.35); }
+.ctl-ap-btn.ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-2);
+  padding-left: 0;
+}
+/* Main control part switch (ticket-fb-1207-12): a ghost button that lights when on. */
+.ctl-ap-main { margin-top: 8px; }
+.ctl-ap-main .ctl-ap-main-btn { padding-left: 0; }
+.ctl-ap-main .ctl-ap-main-btn::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border: 1px solid var(--text-2); vertical-align: middle; }
+.ctl-ap-main .ctl-ap-main-btn.sel { color: var(--text-1); }
+.ctl-ap-main .ctl-ap-main-btn.sel::before { background: rgba(176, 74, 17, 0.85); border-color: rgba(176, 74, 17, 0.85); }
+
+/* Stage info popover */
+.ctl-stage-info-popover {
+  position: fixed;
+  z-index: 965;
+  width: 230px;
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border-bright);
+  border-radius: 0;
+  box-shadow: 5px 6px 0 rgba(18, 14, 6, 0.25);
+  pointer-events: none;
+}
+
+.ctl-stage-info-title {
+  font-family: var(--ui-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--neon-cyan);
+  text-transform: uppercase;
+  margin: 0 0 6px;
+}
+
+.ctl-stage-info-row {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 8px;
+  padding: 3px 0;
+  border-top: 1px solid var(--ui-hairline);
+}
+
+.ctl-stage-info-row:first-of-type {
+  border-top: 0;
+}
+
+.ctl-stage-info-key {
+  font-family: var(--ui-font);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-3);
+}
+
+.ctl-stage-info-value {
+  min-width: 0;
+  color: var(--text-1);
+  font-size: 11px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+/* ── Flyout ── */
+/* #tta-part-flyout is the same card shown over the Research panel's unlock
+   list (ui/ops-dock-techtree.js, Dec 7 2026). It lives on document.body, so it
+   restates what #ctl-flyout inherits from #construction-ui, ignores the
+   pointer so it never steals the hover, and zooms with the DOM scale. */
+#tta-part-flyout {
+  font-family: var(--ui-font);
+  font-weight: 400;
+  color: var(--text-1);
+  font-size: 13px;
+  line-height: 1.4;
+  pointer-events: none;
+  user-select: none;
+}
+:root.ui-dom-scaled #tta-part-flyout { zoom: var(--ui-dom-scale, 1); }
+#ctl-flyout,
+#tta-part-flyout {
+  position: fixed;
+  width: 220px;
+  max-height: 300px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: 5px 6px 0 rgba(18, 14, 6, 0.25);
+  overflow: hidden;
+  z-index: 1010;
+  display: flex;
+  flex-direction: column;
+}
+
+/* No colored accent strip: a quiet gold identity rule instead */
+.ctl-flyout-accent {
+  height: 1px;
+  background: var(--ui-gold-rule);
+  flex-shrink: 0;
+}
+
+.ctl-flyout-body {
+  padding: 12px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.ctl-flyout-body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.ctl-flyout-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ctl-flyout-body::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 0;
+}
+
+/* Flyout tabs */
+.ctl-flyout-tabs {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 10px;
+}
+
+.ctl-flyout-tab {
+  font-family: var(--ui-font);
+  font-weight: 500;
+  font-size: 11px;
+  color: var(--text-4);
+  padding: 3px 8px;
+  border-radius: 0;
+  cursor: pointer;
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.ctl-flyout-tab:hover {
+  color: var(--text-2);
+}
+
+.ctl-flyout-tab.active {
+  color: var(--neon-cyan);
+  background: rgba(176, 74, 17, 0.08);
+}
+
+#ctl-flyout-title,
+#tta-part-flyout .ctl-flyout-title {
+  font-family: var(--ui-font-display);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-1);
+  margin-bottom: 2px;
+}
+
+#ctl-flyout-subtitle,
+#tta-part-flyout .ctl-flyout-subtitle {
+  font-size: 11px;
+  color: var(--text-3);
+  margin-bottom: 10px;
+}
+
+#ctl-flyout-stats,
+#tta-part-flyout .ctl-flyout-stats {
+  font-family: var(--ui-font-mono);
+  font-weight: 500;
+  font-size: 11px;
+  color: var(--text-2);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ctl-flyout-stat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+  align-items: baseline;
+  column-gap: 12px;
+}
+
+.ctl-flyout-stat-label {
+  min-width: 0;
+  color: var(--text-3);
+}
+
+.ctl-flyout-stat-val {
+  min-width: 0;
+  color: var(--text-1);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.ctl-flyout-stat-val small {
+  margin-left: 3px;
+  color: var(--text-3);
+  font: inherit;
+}
+
+.ctl-flyout-divider {
+  height: 1px;
+  background: var(--ui-hairline);
+  margin: 10px 0;
+}
+
+#ctl-flyout-flavor,
+#tta-part-flyout .ctl-flyout-flavor {
+  font-size: 11px;
+  color: var(--text-4);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+#ctl-flyout-technical {
+  font-family: var(--ui-font-mono);
+  font-weight: 500;
+  font-size: 11px;
+  color: var(--text-2);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Flyout arrow (points right, for left-side flyouts) */
+.ctl-flyout-arrow {
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-left: 6px solid var(--surface);
+  filter: drop-shadow(1px 0 0 var(--border));
+}
+
+/* ── Category Filters ── */
+/* Ghost filters: plain text, active = cyan text + short cyan underline.
+   Transparent border keeps the box model so layout does not shift. */
+.ctl-cat-chip {
+  position: relative;
+  font-family: var(--ui-font);
+  font-weight: 600;
+  font-size: 11px;
+  color: var(--text-2);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 0;
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.ctl-cat-chip:hover {
+  color: var(--text-1);
+  background: transparent;
+  border-color: transparent;
+}
+
+.ctl-cat-chip.active {
+  color: var(--neon-cyan);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.ctl-cat-chip.active::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  bottom: 1px;
+  width: 18px;
+  height: 2px;
+  background: var(--neon-cyan);
+}
+
+/* ── Blueprint Save/Load Modal ── */
+#ctl-blueprint-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: all;
+}
+#ctl-bp-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+#ctl-bp-panel {
+  position: relative;
+  width: 380px;
+  max-height: 80vh;
+  background: var(--surface);
+  border: 1px solid var(--border-bright);
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: 6px 7px 0 rgba(18, 14, 6, 0.28);
+}
+#ctl-bp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+#ctl-bp-title {
+  font-family: var(--ui-font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-1);
+}
+#ctl-bp-save-form {
+  padding: 16px;
+}
+/* The blueprint dialog is paper like the rest of the VAB (Andre, Sep 11: the
+   name box was a black slab and the recover message was invisible: both were
+   inline dark-theme styles left in the markup). The label is the section
+   eyebrow; the name box is the parts search input, boxed; the confirm text is
+   body ink with the panel's own padding. */
+.ctl-bp-label {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--ui-font-display);
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--ui-gold);
+}
+#ctl-bp-name-input {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 12px;
+  padding: 7px 10px;
+  font-family: var(--ui-font);
+  font-size: 13px;
+  color: var(--text-1);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  outline: none;
+  transition: border-color 0.15s;
+}
+#ctl-bp-name-input:focus {
+  border-color: var(--neon-cyan);
+}
+#ctl-bp-name-input::selection {
+  background: var(--neon-cyan);
+  color: var(--surface);
+}
+#ctl-bp-confirm {
+  padding: 16px;
+}
+#ctl-bp-confirm-msg {
+  font-family: var(--ui-font);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-1);
+  margin: 0 0 14px 0;
+}
+.ctl-bp-confirm-actions {
+  display: flex;
+  gap: 8px;
+}
+.ctl-bp-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 0;
+  cursor: pointer;
+  border: 1px solid transparent;
+  margin-bottom: 2px;
+}
+.ctl-bp-item:hover {
+  background: var(--surface-hover);
+  border-color: var(--border);
+}
+.ctl-bp-item-info { flex: 1; min-width: 0; }
+.ctl-bp-item-name {
+  font-family: var(--ui-font);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-1);
+}
+.ctl-bp-item-meta {
+  font-family: var(--ui-font-mono);
+  font-size: 11px;
+  color: var(--text-2);
+  margin-top: 2px;
+}
+.ctl-bp-item-delete {
+  font-size: 14px;
+  color: var(--text-4);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 0;
+}
+.ctl-bp-item-delete:hover {
+  color: var(--status-crit);
+  background: rgba(155, 44, 21, 0.08);
+}
+
+/* ── Save and Load screens with design folders (E8 to E10, Andre, Nov 10 2026;
+   mockup __vab-folders-mockup.html). The panel widens from 380px to 640px so
+   the folder tree sits beside the designs. The body has a fixed height: a deep
+   nest or a long list scrolls inside its column and the modal never grows. ── */
+#ctl-bp-panel.ctl-bp-wide { width: 640px; max-width: calc(100vw - 32px); }
+#ctl-bp-browser { display: flex; height: min(530px, calc(80vh - 48px)); }
+#ctl-bp-tree-col { width: 236px; flex: 0 0 236px; border-right: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0; }
+#ctl-bp-list-col { position: relative; flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.ctl-bp-col-head { padding: 10px 12px 0; }
+.ctl-bp-col-head .ctl-bp-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#ctl-bp-tree-tools { display: flex; gap: 4px; padding: 0 12px 8px; border-bottom: 1px solid var(--ui-hairline); }
+#ctl-bp-tree-tools .ctl-btn { flex: 0 0 auto; font-size: 11px; padding: 4px 9px; }
+#ctl-bp-tree-tools .ctl-btn.is-off,
+#ctl-bp-tree-tools .ctl-btn.is-off:hover { cursor: default; opacity: 0.5; color: var(--text-4); border-color: transparent; background: transparent; }
+.ctl-bp-tree-reason { margin: 0 12px; padding: 6px 0 8px; font-size: 11.5px; color: var(--text-3); line-height: 1.35; border-bottom: 1px solid var(--ui-hairline); }
+.ctl-bp-tree-reason b { color: var(--text-2); font-weight: 600; }
+.ctl-bp-refuse { margin: 6px 10px 4px; padding: 8px 10px; background: var(--surface-raised); border-left: 3px solid var(--status-crit); font-size: 12px; color: var(--text-1); line-height: 1.4; }
+.ctl-bp-refuse-why { color: var(--text-2); font-size: 11.5px; margin-top: 2px; }
+
+#ctl-bp-tree { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 6px 6px 8px; }
+.ctl-bp-trow { display: flex; align-items: center; gap: 5px; height: 26px; padding: 0 6px; border: 1px solid transparent; cursor: pointer; white-space: nowrap; }
+.ctl-bp-trow:hover { background: var(--surface-hover); border-color: var(--border); }
+.ctl-bp-trow.is-sel { background: rgba(176, 74, 17, 0.09); border-color: var(--neon-cyan); }
+.ctl-bp-trow.is-sel .ctl-bp-tname { color: var(--text-1); font-weight: 700; }
+.ctl-bp-trow.is-drop { border: 1px dashed var(--neon-cyan); background: var(--surface-raised); }
+.ctl-bp-trow.is-fixed .ctl-bp-tname { color: var(--text-2); }
+.ctl-bp-tw { width: 10px; flex: 0 0 10px; color: var(--text-3); font-size: 9px; text-align: center; }
+.ctl-bp-tico { width: 14px; height: 12px; flex: 0 0 14px; background-repeat: no-repeat; background-size: 14px 12px; }
+.ctl-bp-tico.is-closed { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 12'%3E%3Cpath d='M0.5 1.5h4.5l1.3 1.5h7.2v8.5h-13z' fill='none' stroke='%235E584F' stroke-width='1'/%3E%3C/svg%3E"); }
+.ctl-bp-tico.is-open { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 12'%3E%3Cpath d='M0.5 1.5h4.5l1.3 1.5h6.2v2' fill='none' stroke='%235E584F' stroke-width='1'/%3E%3Cpath d='M0.5 11.5l2-6.5h11l-2 6.5z' fill='%23FDFBF5' stroke='%235E584F' stroke-width='1'/%3E%3C/svg%3E"); }
+.ctl-bp-tico.is-stock { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 12'%3E%3Cpath d='M0.5 1.5h4.5l1.3 1.5h7.2v8.5h-13z' fill='%23E2DED3' stroke='%23948D80' stroke-width='1'/%3E%3C/svg%3E"); }
+.ctl-bp-tico.is-tray { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 12'%3E%3Cpath d='M0.5 6.5l2-5h9l2 5v5h-13z M0.5 6.5h4l1 1.5h3l1-1.5h4' fill='none' stroke='%23948D80' stroke-width='1'/%3E%3C/svg%3E"); }
+.ctl-bp-tname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text-1); font-size: 12.5px; }
+.ctl-bp-tcount { font-family: var(--ui-font-mono); font-size: 10.5px; color: var(--text-3); }
+.ctl-bp-tlock { width: 9px; height: 11px; flex: 0 0 9px; opacity: 0.7; background-repeat: no-repeat; background-size: 9px 11px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 11'%3E%3Crect x='0.5' y='4.5' width='8' height='6' fill='%23948D80'/%3E%3Cpath d='M2 4.5v-1.5a2.5 2.5 0 0 1 5 0v1.5' fill='none' stroke='%23948D80' stroke-width='1.2'/%3E%3C/svg%3E"); }
+.ctl-bp-ttag { font-family: var(--ui-font-display); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-3); border: 1px solid var(--ui-hairline); padding: 0 4px; line-height: 14px; white-space: nowrap; }
+.ctl-bp-tsep { height: 1px; background: var(--ui-hairline); margin: 6px 6px; }
+.ctl-bp-tgroup { font-family: var(--ui-font-display); font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-3); padding: 4px 8px 2px; }
+.ctl-bp-rename { flex: 1; min-width: 0; height: 22px; margin: 0; padding: 2px 6px; box-sizing: border-box; font-family: var(--ui-font); font-size: 12.5px; color: var(--text-1); background: var(--surface-raised); border: 1px solid var(--neon-cyan); border-radius: 0; outline: none; }
+
+#ctl-bp-design-list { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 4px 8px 8px; }
+#ctl-bp-design-list .ctl-bp-item { gap: 8px; padding: 8px 10px; }
+.ctl-bp-item.is-sel { background: rgba(176, 74, 17, 0.09); border-color: var(--neon-cyan); }
+.ctl-bp-item-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ctl-bp-move-btn.ctl-btn { flex: 0 0 auto; font-size: 11px; padding: 3px 8px; color: var(--text-3); border-color: var(--ui-hairline); white-space: nowrap; }
+.ctl-bp-move-btn.ctl-btn:hover { color: var(--text-1); border-color: var(--neon-cyan); }
+.ctl-bp-empty { padding: 16px; text-align: center; color: var(--text-4); font-size: 12px; }
+
+.ctl-bp-picker { position: absolute; z-index: 3; width: 214px; max-height: 300px; overflow-y: auto; background: var(--surface-raised); border: 1px solid var(--border-bright); box-shadow: 4px 5px 0 rgba(18, 14, 6, 0.22); padding: 4px; box-sizing: border-box; }
+.ctl-bp-picker .ctl-bp-label { padding: 4px 8px 2px; margin: 0; }
+.ctl-bp-prow { display: flex; align-items: center; gap: 5px; height: 23px; padding: 0 8px; font-size: 12px; color: var(--text-1); cursor: pointer; white-space: nowrap; }
+.ctl-bp-prow:hover { background: rgba(176, 74, 17, 0.09); }
+.ctl-bp-prow.is-cur { color: var(--text-3); }
+.ctl-bp-prow.is-off { color: var(--text-4); cursor: default; }
+.ctl-bp-prow.is-off:hover { background: none; }
+.ctl-bp-pname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ctl-bp-ptag { margin-left: auto; font-size: 10px; color: var(--text-4); font-family: var(--ui-font-display); text-transform: uppercase; letter-spacing: 0.5px; }
+
+#ctl-bp-list-col #ctl-bp-save-form { padding: 12px 14px 14px; border-top: 1px solid var(--border); }
+#ctl-bp-save-into { font-size: 11.5px; color: var(--text-3); margin: -2px 0 8px; overflow-wrap: anywhere; }
+#ctl-bp-save-into b { color: var(--text-1); font-weight: 600; }
+#ctl-bp-list-col #ctl-bp-name-input { margin-bottom: 10px; }
+#ctl-bp-load-actions { padding: 12px 14px 14px; border-top: 1px solid var(--border); }
+#ctl-bp-load-hint { font-size: 11.5px; color: var(--text-3); margin: 0 0 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#ctl-bp-load-hint b { color: var(--text-1); }
+.ctl-bp-btn-row { display: flex; gap: 8px; }
+.ctl-bp-btn-row .ctl-btn { flex: 1; }
+
+/* ── Manifest tab (rocket / base transfer ledger) ──
+   The row IS the ledger: name, on-rocket count, the four transfer arrows, the
+   at-base count, then Buy/Hire. An arrow points at the side the goods move TO,
+   and the rocket column sits left of the arrows, so « ‹ load and › » unload.
+   Column widths are pinned so both number columns line up down the whole panel;
+   the rail itself widens to 450px in this tab (#ctl-report.ctl-report-wide). */
+.ctl-res-banner { display: flex; align-items: center; font-size: 11px; color: var(--text-2); padding: 6px 9px; border: 1px dashed var(--border); border-radius: 0; margin: 0 3px 4px; }
+.ctl-res-banner-sel { color: var(--neon-cyan); border: 1px solid rgba(176, 74, 17, 0.4); background: rgba(176, 74, 17, 0.1); border-style: solid; }
+.ctl-res-step { margin-left: auto; padding-left: 10px; font-family: var(--ui-font-mono); font-size: 10.5px; color: var(--text-3); white-space: nowrap; }
+.ctl-res-n { color: var(--neon-cyan); font-weight: 600; }
+
+/* The column header, pinned once above the list, is what names the two sides. */
+.ctl-res-head { display: grid; grid-template-columns: 1fr 46px 102px 46px 72px; align-items: end; gap: 6px; padding: 4px 9px 6px; border-bottom: 1px solid var(--border); }
+.ctl-res-head span { font-family: var(--ui-font-display); font-weight: 700; font-size: 10.5px; letter-spacing: 1.1px; text-transform: uppercase; color: var(--text-3); text-align: center; }
+.ctl-res-head span.l { text-align: left; }
+
+.ctl-res-group { display: flex; align-items: center; gap: 8px; padding: 12px 6px 5px; }
+.ctl-res-group b { font-family: var(--ui-font-display); font-weight: 700; font-size: 10.5px; letter-spacing: 1.1px; text-transform: uppercase; color: var(--text-3); }
+.ctl-res-group i { flex: 1; height: 1px; background: var(--ui-hairline); }
+
+.ctl-res-entry { position: relative; display: grid; grid-template-columns: 1fr 46px 102px 46px 72px; align-items: center; gap: 6px; min-height: 40px; padding: 7px 9px; background: transparent; border-top: 1px solid var(--ui-hairline); border-radius: 0; cursor: pointer; }
+.ctl-res-entry-sel { background: rgba(176, 74, 17, 0.08); }
+.ctl-res-entry-sel::before, .ctl-res-entry-sel::after { content: ''; position: absolute; width: 6px; height: 6px; pointer-events: none; }
+.ctl-res-entry-sel::before { top: 0; left: 0; border-top: 1px solid var(--neon-cyan); border-left: 1px solid var(--neon-cyan); }
+.ctl-res-entry-sel::after { bottom: 0; right: 0; border-bottom: 1px solid var(--neon-cyan); border-right: 1px solid var(--neon-cyan); }
+.ctl-res-name { display: flex; align-items: center; gap: 7px; min-width: 0; color: var(--text-1); }
+.ctl-res-name svg { color: var(--text-2); flex: none; }
+.ctl-res-name span { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ctl-res-col { display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 0; }
+.ctl-res-num { font-family: var(--ui-font-mono); font-size: 15px; font-weight: 600; color: var(--neon-cyan); line-height: 1; }
+.ctl-res-num.base { color: var(--text-1); }
+.ctl-res-num.zero { color: var(--text-4); font-weight: 400; }
+.ctl-res-cap, .ctl-res-unit { font-family: var(--ui-font-mono); font-size: 10.5px; font-weight: 400; color: var(--text-3); white-space: nowrap; }
+.ctl-res-ctrl { display: flex; align-items: center; justify-content: center; gap: 3px; }
+.ctl-res-a { height: 22px; min-width: 22px; padding: 0 4px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: 0; background: var(--surface-raised); color: var(--text-2); cursor: pointer; font-size: 11px; font-family: var(--ui-font-mono); }
+.ctl-res-a.all { color: var(--text-3); }
+.ctl-res-a:hover:not(:disabled) { border-color: rgba(176, 74, 17, 0.45); color: var(--neon-cyan); background: rgba(176, 74, 17, 0.07); }
+.ctl-res-a:disabled { opacity: 0.3; cursor: default; }
+.ctl-res-avail { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; min-width: 0; }
+.ctl-res-buy { flex: 0 0 auto; max-width: 100%; height: 20px; padding: 0 7px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(176, 74, 17, 0.4); border-radius: 0; background: rgba(176, 74, 17, 0.12); color: var(--neon-cyan); cursor: pointer; font-size: 10.5px; font-family: var(--ui-font-mono); white-space: nowrap; }
+.ctl-res-buy:hover { background: rgba(176, 74, 17, 0.2); }
+/* Long localized verbs ("Contratar 425cr", "Embaucher 425cr") overflow the 72px
+   column on one line; let the price wrap under the verb instead of spilling out. */
+.ctl-res-buy:not(.ctl-res-buy-locked) { white-space: normal; height: auto; min-height: 20px; padding: 2px 6px; line-height: 1.15; text-align: center; }
+/* A locked Buy carries a full sentence, so it drops to its own line under the row. */
+.ctl-res-buy-locked { grid-column: 1 / -1; flex: 1 1 100%; height: auto; min-height: 22px; padding: 4px 8px; justify-content: flex-start; border-color: rgba(155, 163, 176, 0.24); background: rgba(155, 163, 176, 0.08); color: var(--text-3); cursor: default; white-space: normal; line-height: 1.25; text-align: left; overflow-wrap: anywhere; }
+.ctl-res-lock { min-height: 22px; display: inline-flex; align-items: center; justify-content: flex-end; color: var(--text-2); font-size: 11px; text-align: right; line-height: 1.2; }
+
+/* ══ VAB money-first + Engineer app (2026-07 redesign) ══════════════════════
+   The header stops shouting engineering (MASS/TWR/DV) and leads with money;
+   part cards drop the spec-chip wall for name + one trait + a bold price; every
+   engineering number moves to the Engineer Ops-Dock app. */
+#construction-ui,
+#replay-editor-ui,
+#replay-library-panel,
+#replay-keyframes-panel,
+#replay-editor-legend,
+#replay-editor-notice,
+#replay-export-dialog { --gold: #8A6A1C; --ui-hairline: #DDD9D0; --ui-gold: #8A6A1C; --ui-gold-rule: rgba(138, 106, 28, 0.35); }
+
+/* ── Money hero (replaces #ctl-stats MASS/TWR/DV/BILL + the credits popover) ── */
+.ctl-wallet { display: flex; align-items: center; gap: 14px; margin-left: auto; padding: 4px 14px; border: 1px solid var(--border-bright); border-radius: 0; background: var(--surface); }
+.ctl-wallet-cell { display: flex; flex-direction: column; line-height: 1; }
+.ctl-wallet-cell.after { padding-left: 14px; border-left: 1px solid var(--ui-hairline); }
+.ctl-wallet-k { font-family: var(--ui-font); font-size: 10px; font-weight: 600; letter-spacing: 0.4px; color: var(--text-3); }
+.ctl-wallet-v { font-family: var(--ui-font-mono); font-size: 18px; font-weight: 700; color: var(--text-1); margin-top: 3px; white-space: nowrap; }
+.ctl-wallet-v.cost { font-size: 13px; color: var(--amber); margin-top: 5px; }
+.ctl-wallet-v.refund { font-size: 13px; color: var(--status-ok); margin-top: 5px; }
+.ctl-wallet-v.ok { color: var(--status-ok); }
+.ctl-wallet-v.crit { color: var(--status-crit); }
+.ctl-wallet-arrow { color: var(--text-4); font-size: 14px; }
+
+/* ── Minimal part card: thumbnail | name + one trait | bold price ── */
+.ctl-comp-entry.ctl-part-entry { grid-template-columns: 40px 1fr auto; align-items: center; }
+.ctl-comp-trait { margin-top: 2px; font-family: var(--ui-font-mono); font-size: 11px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ctl-comp-price { font-family: var(--ui-font-mono); font-size: 13px; font-weight: 700; color: var(--gold); white-space: nowrap; text-align: right; align-self: center; }
+
+/* ── Engineer app panel (anchored beside the rail, like the stage plan) ── */
+#ctl-engineer-panel { position: fixed; left: var(--ops-dock-right, 68px); top: var(--ops-dock-top, 96px); width: 300px; max-height: calc(100vh - var(--ops-dock-top, 96px) - 16px); display: none; flex-direction: column; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 0; box-shadow: 5px 6px 0 rgba(18, 14, 6, 0.25); z-index: 950; pointer-events: auto; }
+#ctl-engineer-panel.ctl-dock-open { display: flex; }
+.ctl-eng-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 11px 13px 10px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--surface); }
+.ctl-eng-t { font-family: var(--ui-font-display); font-size: 15px; font-weight: 600; color: var(--text-1); }
+.ctl-eng-head-actions { min-width: 0; display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.ctl-eng-head-actions .ctl-stage-env-toggle { flex: 0 0 auto; }
+.ctl-eng-r { font-family: var(--ui-font-mono); font-size: 11px; color: var(--neon-cyan); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ctl-eng-sec { font-family: var(--ui-font); font-size: 11px; font-weight: 600; letter-spacing: 0.4px; color: var(--text-2); padding: 12px 13px 5px; display: flex; align-items: center; gap: 8px; }
+.ctl-eng-sec::after { content: ''; flex: 1; height: 1px; background: var(--ui-hairline); }
+.ctl-eng-row { display: flex; justify-content: space-between; gap: 10px; padding: 4px 13px; font-size: 12px; }
+.ctl-eng-row .l { color: var(--text-2); }
+.ctl-eng-row .v { font-family: var(--ui-font-mono); color: var(--text-1); white-space: nowrap; }
+.ctl-eng-row .v.cy { color: var(--neon-cyan); }
+.ctl-eng-stage { padding: 6px 13px; border-top: 1px solid var(--ui-hairline); }
+.ctl-eng-stage:first-of-type { border-top: none; }
+.ctl-eng-stage .sh { display: flex; justify-content: space-between; font-size: 11.5px; margin-bottom: 3px; }
+.ctl-eng-stage .sh b { font-family: var(--ui-font-mono); color: var(--neon-cyan); font-weight: 700; }
+.ctl-eng-stage .sh .dv { font-family: var(--ui-font-mono); color: var(--text-1); }
+.ctl-eng-stage .sr { display: flex; flex-wrap: wrap; gap: 2px 12px; font-family: var(--ui-font-mono); font-size: 11px; color: var(--text-3); }
+.ctl-eng-sel { margin: 8px 10px 12px; border: 0; border-radius: 0; background: var(--surface-raised); padding: 10px 12px; }
+.ctl-eng-sel .st { font-family: var(--ui-font); font-size: 13px; font-weight: 600; color: var(--text-1); margin-bottom: 1px; }
+.ctl-eng-sel .ss { font-size: 11px; color: var(--text-3); margin-bottom: 7px; }
+.ctl-eng-sel .ctl-eng-row { padding: 3px 0; }
+.ctl-eng-empty { padding: 10px 13px 16px; font-size: 11.5px; color: var(--text-4); line-height: 1.5; }
+
+/* ── Panel texture ── near-subliminal 3%-alpha scanline on the main panels
+   (matches the mockup v2/v3 treatment; background-color comes from each
+   panel's own rule, this only layers the texture on top). */
+#ctl-manifest-header,
+#ctl-report,
+#ctl-stageplan-section,
+#ctl-engineer-panel,
+#ctl-bp-panel,
+#ctl-flyout {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px, transparent 3px);
+}
+
+/* Catalog plate sprites in the part rail (baked ink schematics). The cell
+   matches the 40x44 canvas thumbnails it replaces. */
+.ctl-comp-drawing { flex: 0 0 40px; min-width: 40px; display: flex; align-items: center; justify-content: center; }
+.ctl-comp-schematic { max-width: 38px; max-height: 42px; display: block; }
+
+/* Paper grain pilot (2026-08-29, Andre's texture note): one uniform
+   fractal-noise tile multiplied over the whole VAB at 5%, unifying the
+   board, sheet, and panels as a single sheet of stock. Pointer-events
+   stay off; kill this block if the texture reads as noise on low-DPI. */
+#construction-ui::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>");
+}
+
+/* == VAB top bar, candidate B (Andre pick, 2026-09-07) =====================
+   Two tiers instead of one 52 px line. The upper line is the decision: craft
+   name, the Hangar / VAB / Manifest tabs, the Balance / Cost / After ledger as
+   quiet inline mono, the launch site as a named picker, the one rust Launch,
+   and close. The lower line is the workshop: snap glyph, the Mirror Off/V/H
+   segment, Aero, undo and redo arrows, and Save / Load / Clear as words. No
+   workshop tool can compete with Launch however it is styled.
+
+   Bar height 52 -> 82 px (44 + 1 hairline + 37). The board viewport reads
+   _NEW_UI_HEADER_H in construction-menu.js and #ctl-report reads top: 82px
+   below, so the board moves down instead of being overlapped.
+
+   Rust (#B04A11) is a FILL on the Launch button only. The active tab keeps the
+   rust text plus underline it already ships with, and the Cost number keeps the
+   var(--amber) it already ships with; neither is introduced here.
+
+   The markup is built by buildTwoTierManifestHeader() in construction-menu.js
+   by moving the existing header children into two lines. index.html is
+   deliberately untouched, so every battery pinning that markup stays valid. */
+
+#ctl-manifest-header {
+  height: 82px;
+  display: block;
+  padding: 0;
+}
+
+.ctl-hdr-line {
+  display: flex;
+  align-items: center;
+}
+.ctl-hdr-decide {
+  height: 44px;
+  gap: 16px;
+  padding: 0 16px;
+}
+.ctl-hdr-shop {
+  height: 37px;
+  gap: 10px;
+  padding: 0 16px;
+  border-top: 1px solid var(--ui-hairline);
+}
+.ctl-hdr-rule {
+  flex: 0 0 1px;
+  width: 1px;
+  height: 26px;
+  background: var(--ui-hairline);
+}
+
+/* -- Decision line -- */
+.ctl-hdr-decide #ctl-vehicle-name {
+  font-size: 19px;
+  font-weight: 700;
+}
+.ctl-hdr-decide #ctl-mode-switch {
+  padding: 0;
+  gap: 0;
+  border-bottom-color: transparent;
+}
+.ctl-hdr-decide .ctl-mode-btn {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+}
+.ctl-hdr-decide .ctl-mode-btn.active::after {
+  left: 10px;
+  right: 10px;
+  bottom: -4px;
+}
+.ctl-hdr-decide #ctl-stats {
+  flex: 1 1 auto;
+  justify-content: flex-end;
+}
+
+/* Ledger: a readout line, not a card. Class names are unchanged so the
+   hangar_vab_edit_bill battery keeps pinning the same markup. */
+.ctl-hdr-decide .ctl-wallet {
+  align-items: baseline;
+  gap: 9px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  white-space: nowrap;
+}
+.ctl-hdr-decide .ctl-wallet-cell {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 6px;
+  line-height: 1.15;
+}
+.ctl-hdr-decide .ctl-wallet-cell.after {
+  padding-left: 0;
+  border-left: 0;
+}
+.ctl-hdr-decide .ctl-wallet-k {
+  font-family: var(--ui-font);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--text-3);
+}
+.ctl-hdr-decide .ctl-wallet-v {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+  margin-top: 0;
+}
+.ctl-hdr-decide .ctl-wallet-v.cost,
+.ctl-hdr-decide .ctl-wallet-v.refund {
+  font-size: 13px;
+  margin-top: 0;
+}
+.ctl-hdr-decide .ctl-wallet-v.ok,
+.ctl-hdr-decide .ctl-wallet-v.crit {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-1);
+}
+.ctl-hdr-decide .ctl-wallet-v.crit {
+  color: var(--status-crit);
+}
+.ctl-hdr-decide .ctl-wallet-arrow {
+  color: var(--text-4);
+  font-size: 12px;
+}
+
+/* Launch site picker: always named, never a bare glyph. It still opens the
+   same facility menu and is still disabled when only one facility exists;
+   disabled it reads as a quiet plate rather than a half-faded button, and the
+   caret is drawn only when the menu can actually open. */
+.ctl-hdr-decide .ctl-launch-control {
+  align-items: center;
+  gap: 10px;
+}
+.ctl-hdr-decide .ctl-btn-launch-menu,
+.ctl-hdr-decide .ctl-launch-control.has-facilities .ctl-btn-launch-menu {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+  width: auto;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-raised);
+  color: var(--text-1);
+  text-align: left;
+}
+.ctl-hdr-decide .ctl-btn-launch-menu:disabled,
+.ctl-hdr-decide .ctl-btn-launch-menu:disabled:hover {
+  opacity: 1;
+  cursor: default;
+  color: var(--text-1);
+  border-color: var(--ui-hairline);
+  background: transparent;
+}
+.ctl-launch-site {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+}
+/* Pass 3 (2026-09-07, Andre's ruling): the two lines are swapped. The place
+   is the quiet upper line and the facility type is the line the eye lands on.
+   The two type steps are unchanged, only moved between the lines, so the
+   picker keeps its metrics and nothing else on the bar shifts. */
+.ctl-launch-name {
+  font-family: var(--ui-font);
+  font-size: 10.5px;
+  font-weight: 400;
+  color: var(--text-3);
+}
+.ctl-launch-kind {
+  font-family: var(--ui-font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-1);
+  white-space: nowrap;
+}
+
+/* The one primary. */
+.ctl-hdr-decide .ctl-btn-launch {
+  height: 40px;
+  min-width: 150px;
+  padding: 0 26px;
+  font-family: var(--ui-font-display);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+.ctl-hdr-decide .ctl-btn-launch:disabled,
+.ctl-hdr-decide .ctl-btn-launch:disabled:hover {
+  opacity: 1;
+  background: transparent;
+  border-color: var(--ui-hairline);
+  color: var(--text-4);
+}
+.ctl-hdr-decide .ctl-btn-close {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  font-size: 19px;
+}
+
+/* -- Workshop line -- */
+.ctl-hdr-shop #ctl-actions {
+  width: 100%;
+  gap: 10px;
+}
+.ctl-hdr-shop .ctl-action-group {
+  gap: 2px;
+}
+.ctl-hdr-shop .ctl-action-group + .ctl-action-group {
+  border-left: 1px solid var(--ui-hairline);
+  padding-left: 12px;
+  margin-left: 6px;
+}
+
+/* Square glyph tool; hover reveals the word already in the markup. */
+#ctl-actions .ctl-action-group .ctl-tool {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-3);
+}
+#ctl-actions .ctl-action-group .ctl-tool:hover {
+  color: var(--text-1);
+  background: var(--surface-raised);
+  border-color: var(--ui-hairline);
+}
+#ctl-actions .ctl-action-group .ctl-tool.active {
+  color: var(--text-1);
+  background: var(--surface-raised);
+  border-color: var(--border);
+}
+#ctl-actions .ctl-action-group .ctl-tool svg {
+  display: block;
+}
+#ctl-actions .ctl-action-group .ctl-tool[data-label]:hover::after {
+  content: attr(data-label);
+  position: absolute;
+  top: 31px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  padding: 3px 7px;
+  font-family: var(--ui-font);
+  font-size: 11px;
+  white-space: nowrap;
+  background: var(--text-1);
+  color: var(--bg);
+}
+#ctl-actions .ctl-action-group .ctl-tool:disabled,
+#ctl-actions .ctl-action-group .ctl-tool:disabled:hover {
+  opacity: 0.4;
+  background: transparent;
+  border-color: transparent;
+}
+#ctl-actions .ctl-action-group .ctl-tool:disabled:hover::after {
+  content: none;
+}
+
+/* Mirror: three fixed states in one segment. The cells are spans inside the
+   same #ctl-btn-mirror button, so the existing listener, the disabled/title
+   handling and every id lookup keep working. */
+#ctl-actions .ctl-action-group #ctl-btn-mirror {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: auto;
+  min-width: 0;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--ui-font);
+  letter-spacing: 0;
+}
+#ctl-actions .ctl-action-group #ctl-btn-mirror:disabled {
+  opacity: 0.5;
+}
+.ctl-mirror-lbl {
+  font-family: var(--ui-font);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--text-3);
+}
+.ctl-mirror-seg {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  background: var(--surface-raised);
+}
+.ctl-mirror-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  font-family: var(--ui-font);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--text-3);
+}
+.ctl-mirror-cell + .ctl-mirror-cell {
+  border-left: 1px solid var(--ui-hairline);
+}
+.ctl-mirror-cell.on {
+  background: var(--text-1);
+  color: var(--bg);
+}
+#ctl-btn-mirror:not(:disabled):hover .ctl-mirror-cell:not(.on) {
+  background: var(--surface);
+  color: var(--text-1);
+}
+
+/* Aero stays a plain button that opens the existing overlay: no readout copy
+   ships here, that waits for its own redesign. Pass 2 (2026-09-07) hides it for
+   the demo. The rule below is the whole removal: the button, its handler and
+   the overlay are untouched, and the workshop row closes up on its own because
+   a flex row gives no gap to a child that is not displayed. Delete the display
+   line below and the hidden flag in applyTopBarControlStyles to bring the tool
+   back. */
+#ctl-actions .ctl-action-group #ctl-btn-aero {
+  display: none;
+  height: 28px;
+  padding: 0 10px;
+  font-family: var(--ui-font);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-2);
+}
+#ctl-actions .ctl-action-group #ctl-btn-aero:hover {
+  color: var(--text-1);
+  background: var(--surface-raised);
+  border-color: var(--ui-hairline);
+}
+#ctl-actions .ctl-action-group #ctl-btn-aero.active {
+  color: var(--text-1);
+  background: var(--surface-raised);
+  border-color: var(--border);
+}
+
+/* File actions stay words where words are cheap. */
+#ctl-actions .ctl-action-group .ctl-txtbtn {
+  height: 28px;
+  padding: 0 11px;
+  font-family: var(--ui-font);
+  font-size: 12px;
+  font-weight: 400;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-2);
+}
+#ctl-actions .ctl-action-group .ctl-txtbtn:hover {
+  color: var(--text-1);
+  background: var(--surface-raised);
+  border-color: var(--ui-hairline);
+}
+#ctl-actions .ctl-action-group .ctl-txtbtn.ctl-btn-danger:hover {
+  color: var(--status-crit);
+  border-color: var(--status-crit);
+}
+#ctl-actions .ctl-action-group .ctl-txtbtn:disabled,
+#ctl-actions .ctl-action-group .ctl-txtbtn:disabled:hover {
+  opacity: 0.5;
+  color: var(--text-4);
+  background: transparent;
+  border-color: transparent;
+}
+
+/* DOM scale (Oct 25 2026, 4K report). Scoped to the ui-dom-scaled class that
+   rendering/ui-utilities.js sets only when --ui-dom-scale is not 1. The whole
+   hangar layer zooms; construction-menu.js scales the canvas header and rail
+   widths (82, 280, 450) by the same factor so the board stays beside them.
+   The two dock-anchored panels inside it divide their viewport-px anchors
+   back out of the zoom. */
+:root.ui-dom-scaled #construction-ui {
+  zoom: var(--ui-dom-scale, 1);
+}
+:root.ui-dom-scaled #construction-ui #ctl-stageplan-section,
+:root.ui-dom-scaled #construction-ui #ctl-engineer-panel {
+  left: calc(var(--ops-dock-right, 68px) / var(--ui-dom-scale, 1)) !important;
+  top: calc(var(--ops-dock-top, 96px) / var(--ui-dom-scale, 1)) !important;
+  max-height: calc(100vh / var(--ui-dom-scale, 1) - var(--ops-dock-top, 96px) / var(--ui-dom-scale, 1) - 16px);
+}
+
+/* Deployed size rule (Nov 29 2026): a start state the craft cannot hold is greyed out with its reason. */
+.ctl-stage-action-option.ctl-stage-action-option-disabled,
+.ctl-stage-action-option.ctl-stage-action-option-disabled:hover {
+  color: var(--text-3);
+  border-color: var(--border);
+  background: var(--surface-raised);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.ctl-stage-action-hint {
+  margin: -2px 0 4px;
+  color: var(--text-3);
+  font-family: var(--ui-font);
+  font-size: 11px;
+}

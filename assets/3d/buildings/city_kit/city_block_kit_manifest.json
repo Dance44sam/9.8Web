@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "note": "City block PRODUCTION KIT (B 'Podium District' + Frutiger Aero, user-approved 2026-07-10). building-3d-layer.js composes one 3D group per generated block: podium street piece scaled to block width + one kit building per blockData.buildings entry, scaled from native dims to the entry's bw/height. hero_beacon nodes toggle per instance from isHero. VISUAL-ONLY; 2D catalog remains the instant fallback.",
+  "family": "cityBlockKit",
+  "blenderToGame": 10,
+  "axis": {
+    "surfaceOut": "+Y",
+    "foundation": "-Y",
+    "tangent": "X",
+    "depth": "Z"
+  },
+  "origin": "baseContactCenter",
+  "nominalBlockWidth": 30.0,
+  "groundLiftGame": 2.88,
+  "backRankOffsetUnits": 0.22,
+  "styles": {
+    "tower": {
+      "model": "assets/3d/buildings/city_kit/city_kit_tower.glb",
+      "w": 5.2,
+      "h": 22.0,
+      "heightMode": "linear",
+      "heroCapable": true
+    },
+    "apartment": {
+      "model": "assets/3d/buildings/city_kit/city_kit_apartment.glb",
+      "w": 5.6,
+      "h": 14.0,
+      "heightMode": "linear",
+      "heroCapable": false
+    },
+    "dome": {
+      "model": "assets/3d/buildings/city_kit/city_kit_dome.glb",
+      "w": 6.4,
+      "h": 11.0,
+      "heightMode": "dome",
+      "heroCapable": false
+    },
+    "antenna": {
+      "model": "assets/3d/buildings/city_kit/city_kit_antenna.glb",
+      "w": 5.4,
+      "h": 20.0,
+      "heightMode": "linear",
+      "heroCapable": false
+    },
+    "warehouse": {
+      "model": "assets/3d/buildings/city_kit/city_kit_warehouse.glb",
+      "w": 6.4,
+      "h": 12.0,
+      "heightMode": "linear",
+      "heroCapable": false
+    },
+    "spire": {
+      "model": "assets/3d/buildings/city_kit/city_kit_spire.glb",
+      "w": 5.0,
+      "h": 24.0,
+      "heightMode": "spire",
+      "heroCapable": true
+    },
+    "skyscraper": {
+      "model": "assets/3d/buildings/city_kit/city_kit_skyscraper.glb",
+      "w": 5.8,
+      "h": 30.0,
+      "heightMode": "linear",
+      "heroCapable": true
+    },
+    "helix": {
+      "model": "assets/3d/buildings/city_kit/city_kit_helix.glb",
+      "w": 5.4,
+      "h": 26.0,
+      "heightMode": "linear",
+      "heroCapable": true
+    },
+    "obelisk": {
+      "model": "assets/3d/buildings/city_kit/city_kit_obelisk.glb",
+      "w": 5.2,
+      "h": 28.0,
+      "heightMode": "linear",
+      "heroCapable": false
+    },
+    "platform": {
+      "model": "assets/3d/buildings/city_kit/city_kit_platform.glb",
+      "w": 6.6,
+      "h": 6.0,
+      "heightMode": "platform",
+      "heroCapable": false
+    },
+    "silo": {
+      "model": "assets/3d/buildings/city_kit/city_kit_silo.glb",
+      "w": 5.0,
+      "h": 16.0,
+      "heightMode": "linear",
+      "heroCapable": false
+    },
+    "neonSign": {
+      "model": "assets/3d/buildings/city_kit/city_kit_neonSign.glb",
+      "w": 6.0,
+      "h": 14.0,
+      "heightMode": "linear",
+      "heroCapable": false
+    }
+  },
+  "street": {
+    "podium": {
+      "model": "assets/3d/buildings/city_kit/city_kit_podium.glb",
+      "w": 30.0
+    }
+  },
+  "animationCues": "emissive_role_sign_* slow flicker; emissive_(white|red)_beacon pulse; windows steady; aws_spin yaw (antenna scan head)."
+}

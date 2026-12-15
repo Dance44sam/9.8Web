@@ -1,0 +1,50 @@
+{
+  "format": "factory-canonical-body-sidecar/v1",
+  "bodyKey": "amber",
+  "generatedBy": "tools/publish_body.mjs",
+  "publicationSequence": 6,
+  "facePolicy": {
+    "version": "face-by-radius-2",
+    "faceSize": 512,
+    "policyFace": 512,
+    "policyRadiusWu": 704,
+    "offPolicy": false
+  },
+  "terrain": {
+    "heightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "fragmentHeightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "heightAtlas": {
+      "url": "assets/planets/amber/canonical-surface-v1/height.png",
+      "faceSize": 512,
+      "encodeMin": -0.64,
+      "encodeSpan": 1.23
+    },
+    "canonicalGeometry": {
+      "surfaceRevision": 2,
+      "manifestPath": "assets/planets/amber/canonical-surface-v1/manifest.json",
+      "manifestSha256": "1a9edaa84a053fee60f1a0a98396f03980ce8192b53587f42aa8436310cd2dfa",
+      "heightSha256": "c181a81f94fb6b2f334087ed18197eb0070780ed40867fe8720125a3ea97b4a2"
+    },
+    "colliderSource": "json"
+  },
+  "publication": {
+    "bodyName": "Amber",
+    "hudLabel": "AMBER",
+    "foundationMode": "canonical"
+  },
+  "contact": {
+    "bodyRadiusWu": 704,
+    "halfCoverageRad": 0.0641,
+    "ring": {
+      "count": 82,
+      "anchorRad": -1.5707963267948966,
+      "forceAnchorChunk": false
+    },
+    "capture": {
+      "height": 1024,
+      "masterShortPx": 1536
+    },
+    "maxAssetBytes": 1572864,
+    "colliderSmoothing": "none"
+  }
+}

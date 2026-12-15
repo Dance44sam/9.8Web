@@ -1,0 +1,50 @@
+{
+  "format": "factory-canonical-body-sidecar/v1",
+  "bodyKey": "coal",
+  "generatedBy": "tools/publish_body.mjs",
+  "publicationSequence": 9,
+  "facePolicy": {
+    "version": "face-by-radius-2",
+    "faceSize": 512,
+    "policyFace": 512,
+    "policyRadiusWu": 896,
+    "offPolicy": false
+  },
+  "terrain": {
+    "heightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "fragmentHeightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "heightAtlas": {
+      "url": "assets/planets/coal/canonical-surface-v1/height.png",
+      "faceSize": 512,
+      "encodeMin": -0.66,
+      "encodeSpan": 1.38
+    },
+    "canonicalGeometry": {
+      "surfaceRevision": 2,
+      "manifestPath": "assets/planets/coal/canonical-surface-v1/manifest.json",
+      "manifestSha256": "34fafca817a045b6eb9349973d50db553dbcbcec0b7517eaf03420ba77df4f5c",
+      "heightSha256": "e0d9bdedc401ab727a92f102460a66cda7139f285bbab5bb7b371d2a28ce9efa"
+    },
+    "colliderSource": "json"
+  },
+  "publication": {
+    "bodyName": "Coal",
+    "hudLabel": "COAL",
+    "foundationMode": "canonical"
+  },
+  "contact": {
+    "bodyRadiusWu": 896,
+    "halfCoverageRad": 0.0505,
+    "ring": {
+      "count": 104,
+      "anchorRad": -1.5707963267948966,
+      "forceAnchorChunk": false
+    },
+    "capture": {
+      "height": 1280,
+      "masterShortPx": 1536
+    },
+    "maxAssetBytes": 2097152,
+    "colliderSmoothing": "none"
+  }
+}

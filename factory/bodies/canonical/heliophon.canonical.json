@@ -1,0 +1,48 @@
+{
+  "format": "factory-canonical-body-sidecar/v1",
+  "bodyKey": "heliophon",
+  "generatedBy": "tools/publish_body.mjs",
+  "publicationSequence": 29,
+  "coreContract": true,
+  "facePolicy": {
+    "version": "face-by-radius-2",
+    "faceSize": 512,
+    "policyFace": 512,
+    "policyRadiusWu": 832,
+    "offPolicy": false
+  },
+  "terrain": {
+    "heightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "fragmentHeightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "heightAtlas": {
+      "url": "assets/planets/heliophon/canonical-surface-v1/height.png",
+      "faceSize": 512,
+      "encodeMin": -1.52,
+      "encodeSpan": 2.02
+    },
+    "canonicalGeometry": {
+      "surfaceRevision": 1,
+      "manifestPath": "assets/planets/heliophon/canonical-surface-v1/manifest.json",
+      "manifestSha256": "d7f65995820851e4096f3e082853e972636f1b717d7ef8ea0458eba5004d8620",
+      "heightSha256": "8d75f6f862257735fb125213975ddd52a4a15d60405fcf24e03b12296a8f7206"
+    },
+    "colliderSource": "json"
+  },
+  "publication": {
+    "bodyName": "Heliophon",
+    "hudLabel": "HELIOPHON",
+    "foundationMode": "canonical"
+  },
+  "contact": {
+    "bodyRadiusWu": 832,
+    "halfCoverageRad": 0.0546,
+    "ring": {
+      "count": 96,
+      "anchorRad": -1.5707963267948966,
+      "forceAnchorChunk": false
+    },
+    "capture": null,
+    "maxAssetBytes": 1048576,
+    "colliderSmoothing": "none"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "format": "factory-canonical-body-sidecar/v1",
+  "bodyKey": "tack",
+  "generatedBy": "tools/publish_body.mjs",
+  "publicationSequence": 28,
+  "facePolicy": {
+    "version": "face-by-radius-2",
+    "faceSize": 512,
+    "policyFace": 512,
+    "policyRadiusWu": 512,
+    "offPolicy": false
+  },
+  "terrain": {
+    "heightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "fragmentHeightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "heightAtlas": {
+      "url": "assets/planets/tack/canonical-surface-v1/height.png",
+      "faceSize": 512,
+      "encodeMin": -1.7,
+      "encodeSpan": 0.81
+    },
+    "canonicalGeometry": {
+      "surfaceRevision": 1,
+      "manifestPath": "assets/planets/tack/canonical-surface-v1/manifest.json",
+      "manifestSha256": "775882571fcba2b2b55823b74368392c0fa231f937c34bb48f54d581bd634d62",
+      "heightSha256": "04e46fb24893fa71f6031379f1a2371499fa7e535849e77da9c28947ac4424fe"
+    },
+    "colliderSource": "json",
+    "baseShapeGLSL": null,
+    "baseShapeFold": {
+      "valueSpace": "folded-base",
+      "relief": 0.4,
+      "baseShapeSha256": "d194fd69e27829c8534d91c6a7baf0a3d6f368e9e6b1528e52cfd05d6779b763"
+    }
+  },
+  "publication": {
+    "bodyName": "Tack",
+    "hudLabel": "TACK",
+    "foundationMode": "canonical"
+  },
+  "contact": {
+    "bodyRadiusWu": 512,
+    "coverageRadiusWu": 218,
+    "halfCoverageRad": 0.1293,
+    "ring": {
+      "count": 59,
+      "anchorRad": -1.5707963267948966,
+      "forceAnchorChunk": false
+    },
+    "capture": null,
+    "maxAssetBytes": 1048576,
+    "colliderSmoothing": "none"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "format": "factory-canonical-body-sidecar/v1",
+  "bodyKey": "mouraxis",
+  "generatedBy": "tools/publish_body.mjs",
+  "publicationSequence": 21,
+  "facePolicy": {
+    "version": "face-by-radius-2",
+    "faceSize": 1024,
+    "policyFace": 1024,
+    "policyRadiusWu": 5280,
+    "offPolicy": false
+  },
+  "terrain": {
+    "heightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "fragmentHeightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "heightAtlas": {
+      "url": "assets/planets/mouraxis/canonical-surface-v1/height.png",
+      "faceSize": 1024,
+      "encodeMin": -0.71,
+      "encodeSpan": 1.29
+    },
+    "canonicalGeometry": {
+      "surfaceRevision": 1,
+      "manifestPath": "assets/planets/mouraxis/canonical-surface-v1/manifest.json",
+      "manifestSha256": "73b74e34bbc3e98935c5d36c5fd3e6b2dc9cc519875aa8c1363ce9b236575f07",
+      "heightSha256": "5195ecc16781f451b7066ef4ef5b637fd3a9387b0ee87eb97907e65976d4198c"
+    },
+    "colliderSource": "json"
+  },
+  "publication": {
+    "bodyName": "Mouraxis",
+    "hudLabel": "MOURAXIS",
+    "foundationMode": "canonical"
+  },
+  "contact": {
+    "bodyRadiusWu": 5280,
+    "halfCoverageRad": 0.0086,
+    "ring": {
+      "count": 612,
+      "anchorRad": -1.5707963267948966,
+      "forceAnchorChunk": false
+    },
+    "capture": {
+      "height": 1024,
+      "masterShortPx": 1536
+    },
+    "maxAssetBytes": 8388608,
+    "colliderSmoothing": "none"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "format": "factory-canonical-body-sidecar/v1",
+  "bodyKey": "midge",
+  "generatedBy": "tools/publish_body.mjs",
+  "publicationSequence": 8,
+  "facePolicy": {
+    "version": "face-by-radius-2",
+    "faceSize": 512,
+    "policyFace": 512,
+    "policyRadiusWu": 768,
+    "offPolicy": false
+  },
+  "terrain": {
+    "heightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "fragmentHeightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "heightAtlas": {
+      "url": "assets/planets/midge/canonical-surface-v1/height.png",
+      "faceSize": 512,
+      "encodeMin": -0.19,
+      "encodeSpan": 0.26
+    },
+    "canonicalGeometry": {
+      "surfaceRevision": 2,
+      "manifestPath": "assets/planets/midge/canonical-surface-v1/manifest.json",
+      "manifestSha256": "dd936adfa002b0b47c1f6a6eb30e4c51cfd2a83e02884eb83e877d954f9cd8dd",
+      "heightSha256": "c7ed56245ac97efc0883029df3a8edfb91015c8df3b0f5803c5333cb75e08713"
+    },
+    "colliderSource": "json"
+  },
+  "publication": {
+    "bodyName": "Midge",
+    "hudLabel": "MIDGE",
+    "foundationMode": "canonical"
+  },
+  "contact": {
+    "bodyRadiusWu": 768,
+    "halfCoverageRad": 0.0589,
+    "ring": {
+      "count": 89,
+      "anchorRad": -1.5707963267948966,
+      "forceAnchorChunk": false
+    },
+    "capture": null,
+    "maxAssetBytes": 1048576,
+    "colliderSmoothing": "none"
+  }
+}

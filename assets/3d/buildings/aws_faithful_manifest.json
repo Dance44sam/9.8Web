@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "note": "VISUAL-ONLY AWS tier-family mockup. No gameplay system depends on this. Four online tier variants (NOT material-deposit construction phases).",
+  "scope": "stableOnlineAwsTierBodies",
+  "familyRule": "One upgrade ladder, one shared material language, growing height/complexity. Per-tier accent: T1 cyan-green scanner, T2 amber analyzer, T3 violet array, T4 red HEL.",
+  "familySplit": "Distinct from tracking station (large aimed comms dish + long beam), orbital sensor grid (telemetry service-cabinet pair + small dish), and launch tower (narrow truss). AWS is a mast ladder of scanner/analyzer/array/turret hardware with NO long world beam.",
+  "materialResponse": "Conforms to the master no-IBL raking-key rig: 3D read comes from CURVED hero forms (round masts, concave parabolic scanner dishes z=depth*(r/R)^2, real hemisphere dome, round steel barrels). Low-metalness painted utility metals, role-distinct values (base/mast/frame/trim/recess/reflector/steel), recessed dark-glass apertures, hex bolts, panel-zone textures, big readable bevels + weighted normals, authored occlusion (contact seams, collars, muzzle/aperture interiors), sparse edge wear + ground dust.",
+  "accentPolicy": "ONE hue per tier, minimal area: beacon + receiver/sensor-eye/aperture/barrel-tip/power-node only. No neon outline trim.",
+  "animationCues": "Moving sub-assemblies are parented to named pivot EMPTIES the visual layer animates procedurally (same overlay approach as the sensor-grid sweep; ported to building-3d-layer.js at integration): 'aws_spin' = continuous yaw (T1 scanner head+dish), 'aws_roll' = roll about the view axis so the near face-on scope rings spin in-plane (T3 readout ring+nodes, T4 targeting ring), 'aws_osc' = oscillating yaw scan (T2 side analysis antenna, T4 turret+twin barrels). Plus emissive pulses on emiss_* materials (beacons blink, sensor accents breathe).",
+  "animationNodes": {
+    "aws_spin": "continuous yaw about node origin (Y)",
+    "aws_roll": "continuous roll about the view axis (Z) for face-on scope rings",
+    "aws_osc": "oscillating yaw (sin) about node origin (Y)"
+  },
+  "axis": {
+    "surfaceOut": "+Y",
+    "foundation": "-Y",
+    "tangent": "X",
+    "depth": "Z"
+  },
+  "units": "blender",
+  "family": "awsTierFamily",
+  "origin": "baseContactCenter",
+  "scalePolicy": "Per-tier nominal width = current 2D base width (catalog px): T1 20, T2 24, T3 30, T4 34. Runtime maps model width -> AWS catalog footprint (catalogBaseR 22/28/35/50, runtime scale ~0.32) at integration, like AIRPORT_MODEL_LENGTH_UNITS.",
+  "approvalView": "fixed in-game-style orthographic front-on (no tilt/orbit); the four tiers shown side by side as one ladder",
+  "neonCounterpart": {
+    "renderer": "buildings/aws_buildings.js:drawAWSTier1..4",
+    "pose": "rendering/ui-infrastructure.js:drawAsteroidWarningSystemAdjacent",
+    "collider": "buildings/building_colliders.js:ensureAWSLocalPoly (rasterized from the 2D draws)",
+    "preservedTraits": [
+      "four-step upgrade ladder growing in height + complexity",
+      "tier roles: proximity scanner, trajectory analyzer, defense grid, HEL point defense",
+      "per-tier accent hue (cyan-green / amber / violet / red)",
+      "rotating scanner head + receiver (T1)",
+      "side analysis antenna + top sensor dome eye (T2)",
+      "twin sensor pods + targeting/readout ring + spire (T3)",
+      "turret + twin laser barrels + power conduits + targeting ring (T4)",
+      "base platform + status beacon on every tier"
+    ]
+  },
+  "variants": [
+    {
+      "id": "aws_tier1_proximity_scanner",
+      "tier": 1,
+      "accent": "cyan-green",
+      "label": "T1 - Proximity Scanner",
+      "description": "Smallest installed warning instrument: chunky equipment base, short ROUND sealed mast, azimuth head + yoke lifting a small REAL concave scanner dish (parabolic bowl, rolled rim, tripod feed) with a cyan-green receiver, caged beacon. Compact scanner head - deliberately NOT a comms dish.",
+      "model": "assets/3d/buildings/aws_faithful_aws_tier1_proximity_scanner.glb",
+      "runtimeModel": "assets/3d/buildings/__aws_t1_aero_probe.glb"
+    },
+    {
+      "id": "aws_tier2_trajectory_analyzer",
+      "tier": 2,
+      "accent": "amber",
+      "label": "T2 - Trajectory Analyzer",
+      "description": "Taller braced analyzer: round service tower with reinforcement rings, a mounted side analysis antenna (bracket arm + small dish), and a protected top sensor DOME (real hemisphere) with an inset dark-glass amber eye. Slimmer than T3/T4.",
+      "model": "assets/3d/buildings/aws_faithful_aws_tier2_trajectory_analyzer.glb",
+      "runtimeModel": "assets/3d/buildings/__aws_t2_aero_probe.glb"
+    },
+    {
+      "id": "aws_tier3_defense_grid",
+      "tier": 3,
+      "accent": "violet",
+      "label": "T3 - Defense Grid",
+      "description": "Higher-capacity tracking grid (not a weapon): strong round mast, twin mounted sensor pods (boxed housings + dark-glass violet apertures + cooling ribs on angled arms), a physical targeting/readout RING (real tilted torus with violet node markers), top spire + beacon. No giant dish or beam, so it does not compete with the tracking station.",
+      "model": "assets/3d/buildings/aws_faithful_aws_tier3_defense_grid.glb",
+      "runtimeModel": "assets/3d/buildings/__aws_t3_aero_probe.glb"
+    },
+    {
+      "id": "aws_tier4_hel_point_defense",
+      "tier": 4,
+      "accent": "red",
+      "label": "T4 - HEL Point Defense",
+      "description": "The only AWS tier that reads as active defense: fortified base with armored corner blocks, stout round tower, turret housing with a dark-glass red visor, twin compact STEEL laser barrels (collar sleeve + dark muzzle recess + emissive tips), twin side power conduits (couplers + red power nodes), tilted targeting ring, red warning beacon. Point-defense scale, not an artillery tower.",
+      "model": "assets/3d/buildings/aws_faithful_aws_tier4_hel_point_defense.glb",
+      "runtimeModel": "assets/3d/buildings/__aws_t4_aero_probe.glb"
+    }
+  ]
+}

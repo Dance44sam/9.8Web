@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "note": "VISUAL-ONLY deck-slab-only mockup manifest. No gameplay system depends on this.",
+  "scope": "deckSlabOnly",
+  "axis": {
+    "surfaceOut": "+Y",
+    "foundation": "-Y",
+    "tangent": "X",
+    "depth": "Z"
+  },
+  "units": "blender",
+  "family": "launchPlatform",
+  "origin": "baseContactCenter",
+  "nominalGameLength": 52,
+  "nominalGameThickness": 2,
+  "approvalView": "fixed in-game-style orthographic side-on (no tilt/orbit)",
+  "neonCounterpart": {
+    "renderer": "rendering/ui-infrastructure.js:drawLaunchPlatforms",
+    "preservedTraits": [
+      "long flat landing deck",
+      "cyan technical guide-light identity",
+      "surface-base silhouette"
+    ]
+  },
+  "variants": [
+    {
+      "id": "a1_clean_slate",
+      "label": "A1 - Clean Slate",
+      "description": "Deck-slab only: smooth deck, continuous recessed cyan edge strip.",
+      "model": "assets/3d/buildings/launch_pad_faithful_a1_clean_slate.glb",
+      "runtimeModel": "assets/3d/buildings/__launch_pad_aero_probe.glb",
+      "staticMergedRuntimeModel": "assets/3d/buildings/runtime/__launch_pad_aero_probe.static.runtime.glb"
+    },
+    {
+      "id": "a2_guide_light",
+      "label": "A2 - Guide-Light Deck",
+      "description": "Deck-slab only: grated panels, recessed blast plate, segmented cyan beads.",
+      "model": "assets/3d/buildings/launch_pad_faithful_a2_guide_light.glb"
+    },
+    {
+      "id": "a3_kerb_deck",
+      "label": "A3 - Kerb Deck",
+      "description": "Deck-slab only: low top bumper lip with a recessed glowing cyan rim.",
+      "model": "assets/3d/buildings/launch_pad_faithful_a3_kerb_deck.glb"
+    }
+  ]
+}

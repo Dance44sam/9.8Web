@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "note": "VISUAL-ONLY colony body models. A (linked pods) is the SELECTED online colony; B and C are kept on STANDBY for future implementation. Includes optional construction phase siblings phase_0..phase_3; runtime uses a phase model only when that exact GLB is loaded and falls back to the 2D construction renderer otherwise. No gameplay system depends on this.",
+  "scope": "colonyBodyAndConstructionPhaseVisuals",
+  "identity": "Compact surface habitat CLUSTER (2-3 modules: hab/tank/mast/dome) on a fixed span W=27, with an online protective dome/field identity, a relay mast+beam from a physical emitter, warm inhabited windows, and green/cyan status. NOT a city, NOT residential houses, NOT a giant biodome.",
+  "directions": {
+    "A": "Linked Pods - modular pressure-vessel pods + airlock hub; minimal protective-field rim.",
+    "B": "Domed Habitat - translucent protective dome as hero over a small cluster.",
+    "C": "Bermed Outpost - low regolith-bermed habs + central warm lantern dome."
+  },
+  "materialResponse": "One shared colony family (no-IBL raking-key rig): low-metalness muted neutral shells, dark frames, light trim; warm inset windows (dark recess + warm emissive behind a framed gasket), restrained green/cyan status + white beacons; curved hero forms (pressure-vessel pods, real hemisphere domes, round tanks/masts) gradient under the key; panel-zone textures; authored occlusion (contact seams, recesses); regolith dust/berms for grounding.",
+  "axis": {
+    "surfaceOut": "+Y",
+    "foundation": "-Y",
+    "tangent": "X",
+    "depth": "Z"
+  },
+  "units": "blender",
+  "family": "colonyMockups",
+  "defaultVariant": "colony_a_linked_pods",
+  "online": {
+    "variant": "colony_a_linked_pods",
+    "model": "assets/3d/buildings/colony_mockup_colony_a_linked_pods.glb",
+    "runtimeModel": "assets/3d/buildings/__colony_yaw_aero_probe.glb"
+  },
+  "standby": [
+    "colony_b_domed_habitat",
+    "colony_c_bermed_outpost"
+  ],
+  "phases": {
+    "phase_0": {
+      "model": "assets/3d/buildings/colony_mockup_colony_phase_0.glb",
+      "runtimeModel": "assets/3d/buildings/__colony_phase_0_aero_probe.glb",
+      "fallback2d": true
+    },
+    "phase_1": {
+      "model": "assets/3d/buildings/colony_mockup_colony_phase_1.glb",
+      "runtimeModel": "assets/3d/buildings/__colony_phase_1_aero_probe.glb",
+      "fallback2d": true
+    },
+    "phase_2": {
+      "model": "assets/3d/buildings/colony_mockup_colony_phase_2.glb",
+      "runtimeModel": "assets/3d/buildings/__colony_phase_2_aero_probe.glb",
+      "fallback2d": true
+    },
+    "phase_3": {
+      "model": "assets/3d/buildings/colony_mockup_colony_phase_3.glb",
+      "runtimeModel": "assets/3d/buildings/__colony_phase_3_aero_probe.glb",
+      "fallback2d": true
+    }
+  },
+  "phaseNote": "FOUR distinct construction states for the colony's 4 deposits (ADVANCED_DEPOSITS_NEEDED=4; the 2D renderer caps at 3 visuals, so the 3D adds the missing 4th). Construction builds TOWARD the protective dome (the shared constant of every arrangement): phase_0 prepared site (dome footing + module footings), phase_1 dome frame/skeleton rising, phase_2 dome ENCLOSED over sparse early groundwork, phase_3 NEARLY COMPLETE (fuller generic modules). The central relay rod stays at x=0 and grows across all phases; the dome envelope matches the online dome. phase_3 (last before online) is deliberately AMBIGUOUS so online can resolve into A (linked pods), B (boxy habs), C (bermed), or a procedural layout. 3D selects the phase by min(3, materialsDeposited); every phase falls back to the 2D construction renderer if its model is absent.",
+  "animationNodes": {
+    "aws_spin": "rotating relay head/dish scan (yaw)"
+  },
+  "animationCues": "Relay head + dish parented to an 'aws_spin' pivot (yaw scan from the dome apex); emissive pulses on emiss_* status/beacon materials (warm windows steady). Same overlay convention as AWS; ported to building-3d-layer.js at integration.",
+  "origin": "baseContactCenter",
+  "nominalGameWidth": 27.0,
+  "modelWidthUnits": 2.7,
+  "approvalView": "fixed in-game-style orthographic front-on; the three directions shown side by side",
+  "neonCounterpart": {
+    "renderer": "rendering/ui-infrastructure.js:drawColonyAdjacent (~3517)",
+    "layout": "rendering/ui-infrastructure.js:ensureColonyLayoutData (~2983)",
+    "preservedTraits": [
+      "compact 2-3 module habitat cluster on a fixed W=27 span",
+      "module roles: hab / tank / mast / dome",
+      "online protective dome / field identity",
+      "relay / scan beam from a physical emitter",
+      "warm inhabited windows + green/cyan status + beacons",
+      "low service base; skirt/foundation stays 2D"
+    ]
+  },
+  "variants": [
+    {
+      "id": "colony_a_linked_pods",
+      "label": "A - Linked Pods",
+      "description": "SELECTED ONLINE colony. A populated domed habitat row: central airlock hub + flanking pressure-vessel pods + edge utility tanks joined by connector tunnels, ALL under a flat wide protective dome that completely covers the cluster; a rotating relay dish scans from the dome apex. Warm inhabited windows, green/cyan status.",
+      "model": "assets/3d/buildings/colony_mockup_colony_a_linked_pods.glb"
+    },
+    {
+      "id": "colony_b_domed_habitat",
+      "label": "B - Domed Habitat",
+      "description": "STANDBY (future). Populated clustered settlement fully under the protective dome: a central boxy hab + flanking habs + two seated glass cupolas + tanks; rotating relay dish on the apex. The classic colony-under-glass read.",
+      "model": "assets/3d/buildings/colony_mockup_colony_b_domed_habitat.glb"
+    },
+    {
+      "id": "colony_c_bermed_outpost",
+      "label": "C - Bermed Outpost",
+      "description": "STANDBY (future). A populated dug-in frontier outpost fully under a broad low protective dome: a row of regolith-bermed habitats + a central warm seated skylight cupola + edge tanks; rotating relay dish on the apex. Grounded, cozy, settled.",
+      "model": "assets/3d/buildings/colony_mockup_colony_c_bermed_outpost.glb"
+    }
+  ]
+}

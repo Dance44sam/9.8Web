@@ -1,0 +1,57 @@
+{
+  "format": "factory-canonical-body-sidecar/v1",
+  "bodyKey": "umbrael",
+  "generatedBy": "tools/publish_body.mjs",
+  "publicationSequence": 24,
+  "facePolicy": {
+    "version": "face-by-radius-2",
+    "faceSize": 512,
+    "policyFace": 512,
+    "policyRadiusWu": 1433.6,
+    "offPolicy": false
+  },
+  "terrain": {
+    "heightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "fragmentHeightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "heightAtlas": {
+      "url": "assets/planets/umbrael/canonical-surface-v1/height.png",
+      "faceSize": 512,
+      "encodeMin": -0.34,
+      "encodeSpan": 0.58
+    },
+    "canonicalGeometry": {
+      "surfaceRevision": 1,
+      "manifestPath": "assets/planets/umbrael/canonical-surface-v1/manifest.json",
+      "manifestSha256": "6a64c26469fe6c6a4e00a5869a4cf6dc80dc37f97c70611306eb398bd7439a47",
+      "heightSha256": "d6113ab9a3e0fb2bd3086e0f9207361df26b1b8be217881660637f9ca0d71d9d"
+    },
+    "colliderSource": "json",
+    "baseShapeGLSL": null,
+    "baseShapeFold": {
+      "valueSpace": "folded-base",
+      "relief": 0.48,
+      "baseShapeSha256": "025d6fe66b765d8cb0bfd8a876cdbc01502456b4c4b1ab31ad4fc5ab319ab309"
+    }
+  },
+  "publication": {
+    "bodyName": "Umbrael",
+    "hudLabel": "UMBRAEL",
+    "foundationMode": "canonical"
+  },
+  "contact": {
+    "bodyRadiusWu": 1280,
+    "coverageRadiusWu": 1165,
+    "halfCoverageRad": 0.0366,
+    "ring": {
+      "count": 148,
+      "anchorRad": -1.5707963267948966,
+      "forceAnchorChunk": false
+    },
+    "capture": {
+      "height": 768,
+      "masterShortPx": 1536
+    },
+    "maxAssetBytes": 2097152,
+    "colliderSmoothing": "none"
+  }
+}

@@ -1,0 +1,1 @@
+"use strict";const data=require("./boundary-inventory.json");function freeze(e){return e&&"object"==typeof e&&(Object.values(e).forEach(freeze),Object.freeze(e)),e}module.exports=freeze(data);

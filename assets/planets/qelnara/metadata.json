@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "body": "qelnara",
+  "layout": "cube-atlas-3x2",
+  "faceSize": 512,
+  "width": 1536,
+  "height": 1024,
+  "files": {
+    "albedo": "albedo_atlas.png",
+    "normal": "normal_atlas.png",
+    "material": "material_atlas.png"
+  },
+  "bake": {
+    "zoomLevel": 4,
+    "qualityLevel": 2,
+    "colorDetail": 2,
+    "triplanarEnabled": true,
+    "colorNormalStrength": 0.58,
+    "normalOutputStrength": 0.88,
+    "albedoHeightFloorOffset": 0
+  },
+  "generatedBy": "tools/bake_material_atlas.js",
+  "detail": {
+    "normal": "qelnara_material_family_atlas_v1.png",
+    "strength": 0.001,
+    "scale": 58,
+    "zoomFadeStart": 0.35,
+    "zoomFadeEnd": 1.25,
+    "minQuality": 1,
+    "familyAtlas": true,
+    "familyOrder": [
+      "vegetationSoil",
+      "beachSand",
+      "exposedRock",
+      "snowCrust"
+    ],
+    "hierarchy": {
+      "closeScale": 3.1,
+      "closeStrength": 0.3,
+      "closeZoomStart": 6.5,
+      "closeZoomEnd": 18,
+      "ultraScale": 9,
+      "ultraStrength": 0.13,
+      "ultraZoomStart": 34,
+      "ultraZoomEnd": 72
+    },
+    "responses": {
+      "normal": [
+        0.46,
+        0.31,
+        0.7,
+        0.2
+      ],
+      "signedAlbedo": [
+        0.11,
+        0.08,
+        0.14,
+        0.04
+      ],
+      "signedRoughness": [
+        0.055,
+        0.035,
+        0.145,
+        0.035
+      ],
+      "microOcclusion": [
+        0.055,
+        0.035,
+        0.105,
+        0.022
+      ]
+    }
+  }
+}

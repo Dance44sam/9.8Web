@@ -1,0 +1,50 @@
+{
+  "format": "factory-canonical-body-sidecar/v1",
+  "bodyKey": "keel",
+  "generatedBy": "tools/publish_body.mjs",
+  "publicationSequence": 14,
+  "facePolicy": {
+    "version": "face-by-radius-2",
+    "faceSize": 512,
+    "policyFace": 512,
+    "policyRadiusWu": 1152,
+    "offPolicy": false
+  },
+  "terrain": {
+    "heightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "fragmentHeightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "heightAtlas": {
+      "url": "assets/planets/keel/canonical-surface-v1/height.png",
+      "faceSize": 512,
+      "encodeMin": -0.42,
+      "encodeSpan": 0.85
+    },
+    "canonicalGeometry": {
+      "surfaceRevision": 2,
+      "manifestPath": "assets/planets/keel/canonical-surface-v1/manifest.json",
+      "manifestSha256": "dfb87888eccd57dab3f78b2a31a98aefffef41074ffdff36915e7913e6392898",
+      "heightSha256": "c0581d5f767fb66daf80a473dacd7fafa2f62eccbd3ffbd1ad04408e2f81bfa9"
+    },
+    "colliderSource": "json"
+  },
+  "publication": {
+    "bodyName": "Keel",
+    "hudLabel": "KEEL",
+    "foundationMode": "canonical"
+  },
+  "contact": {
+    "bodyRadiusWu": 1152,
+    "halfCoverageRad": 0.0392,
+    "ring": {
+      "count": 134,
+      "anchorRad": -1.5707963267948966,
+      "forceAnchorChunk": false
+    },
+    "capture": {
+      "height": 1280,
+      "masterShortPx": 1536
+    },
+    "maxAssetBytes": 2621440,
+    "colliderSmoothing": "none"
+  }
+}

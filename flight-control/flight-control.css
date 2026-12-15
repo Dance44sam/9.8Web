@@ -1,0 +1,1158 @@
+/* Flight Control panel - in-flight vehicle ops dashboard.
+   Opens on the right side during flight; R opens it directly.
+
+   D-DIN instrument treatment (2026-07-05, ui-restyle wave 1A):
+   segmented autopilot control, underline systems tab bar, schematic rule
+   lines (hairlines + background shifts) instead of inner 1px boxes,
+   tabular JetBrains Mono hero telemetry, gold panel eyebrow + gold rule,
+   corner brackets as the only selection signature, one glow per panel
+   (the control badge), 0px controls / 2px containers radius scale.
+   Reference: __ui-deai-mockup.html column 3 (.skin-v3) and
+   docs/design/AI_UI_SMELL_BENCHMARK.md Part 2.
+
+   Scoping: every rule is namespaced under #flight-control-ui so it cannot
+   collide with the other overlay panels. */
+
+/* ── Design tokens (aliased from rendering/ui-tokens.css) ── */
+#flight-control-ui {
+  --fc-bg:           var(--ui-bg);
+  --fc-surface:      var(--ui-surface);
+  --fc-surface-hov:  var(--ui-surface-hover);
+  --fc-border:       var(--ui-border);
+  --fc-border-bright:var(--ui-border-bright);
+  --fc-text-1:       var(--ui-text-1);
+  --fc-text-2:       var(--ui-text-2);
+  --fc-text-3:       var(--ui-text-3);
+  --fc-text-4:       var(--ui-text-4);
+  --fc-accent-cyan:  var(--ui-cyan);
+  --fc-accent-warm:  var(--ui-gold);
+  --fc-status-ok:    var(--ui-ok);
+  --fc-status-warn:  var(--ui-warn);
+  --fc-status-crit:  var(--ui-crit);
+  --fc-status-inert: var(--ui-inert);
+  /* FTS plate: the one surface the 2026-08-28 paper pass never converted, so
+     these two still render the original night maroon on paper. They are left
+     as literals on purpose (2026-09-20): every other value here is the exact
+     paper colour, and remapping these onto a --ui-* token would repaint the
+     FTS module in paper mode. Needs a design call before it gets a token. */
+  --fc-fts-tint:     #2a1816;
+  --fc-fts-border:   #4a2820;
+}
+
+/* Theme seam (2026-09-20, dark-mode phase 2): the --fc-* aliases above already
+   read from the shared --ui-* family, and the paper block at the foot of this
+   file pins those tokens to the paper palette inside this panel. The alpha
+   washes through the sheet used to restate the rust and brass as rgba literals,
+   so they stayed paper under a dark projection. They now derive from the same
+   tokens via color-mix, which yields the identical colour at the identical
+   alpha, so paper is byte-for-byte what it was. */
+
+/* ── Root: fullscreen overlay, click-through except inside the panel ── */
+#flight-control-ui {
+  position: fixed;
+  inset: 0;
+  z-index: 950;        /* below construction-ui (1000), above world */
+  pointer-events: none;
+  font-family: var(--ui-font);
+  font-size: 12px;
+  color: var(--fc-text-1);
+  user-select: none;
+  display: none;       /* JS toggles this */
+}
+#flight-control-ui.open { display: block; }
+
+#flight-control-ui * {
+  cursor: default;
+  box-sizing: border-box;
+}
+/* ── Panel container (left-edge dock, full height, fixed width) ── */
+#flight-control-ui .fc-panel {
+  pointer-events: all;
+  position: absolute;
+  top: var(--ops-dock-top, 96px);
+  left: var(--ops-dock-right, 68px);
+  right: auto;
+  bottom: auto;
+  width: min(340px, calc(100vw - 110px));
+  min-width: 286px;
+  /* Keep the bottom edge inside the viewport when the Ops Dock moves down to
+     clear a tall telemetry HUD. */
+  max-height: calc(100dvh - var(--ops-dock-top, 96px) - 12px);
+  background-color: var(--fc-bg);
+  /* near-subliminal instrument scanline (3% alpha, every 3px) */
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px, transparent 3px);
+  border: 1px solid var(--fc-border);
+  border-radius: var(--ui-radius-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+}
+#flight-control-ui .fc-panel * { cursor: grab; }
+#flight-control-ui .fc-panel button,
+#flight-control-ui .fc-panel [data-fc-act] { cursor: pointer; }
+/* __FC_BUTTON_CHILD_CURSOR (2026-09-11): the autopilot glyph buttons hold an
+   svg and spans; the descendant rule above gave those children the drag hand
+   over the button rule, so the pointer read as grab on every icon. The
+   children follow their button. Exact false adds fc-legacy-child-cursor on
+   the root and restores the drag hand on children. */
+#flight-control-ui:not(.fc-legacy-child-cursor) .fc-panel:not(.fc-dragging) button *,
+#flight-control-ui:not(.fc-legacy-child-cursor) .fc-panel:not(.fc-dragging) [data-fc-act] * { cursor: pointer; }
+#flight-control-ui:not(.fc-legacy-child-cursor) .fc-panel:not(.fc-dragging) button[disabled] *,
+#flight-control-ui:not(.fc-legacy-child-cursor) .fc-panel:not(.fc-dragging) [disabled] * { cursor: not-allowed; }
+#flight-control-ui .fc-panel button[disabled],
+#flight-control-ui .fc-panel [disabled] { cursor: not-allowed; }
+#flight-control-ui .fc-panel input[type="range"] { cursor: ew-resize; }
+#flight-control-ui .fc-panel.fc-dragging { cursor: grabbing; }
+#flight-control-ui .fc-panel.fc-dragging * { cursor: grabbing; }
+
+/* ── ISS-043: geometry release outside a drag ──
+   Dragging pins inline width/height on the panel so the pointer maths has a
+   fixed box to clamp against. Nothing ever cleared those pins, so a panel that
+   was dragged once kept a frozen box for the rest of the session: because
+   .fc-panel is overflow:hidden with flex-shrink:0 headers, any later content
+   growth (a new module, a longer pad list) was silently cut off with no
+   scrollbar. Re-asserting the authored geometry with !important outranks the
+   stale inline style while the panel is not being dragged, so the position the
+   player chose stays sticky (left/top are untouched) and only the box is
+   released back to the stylesheet. Content still scrolls inside .fc-modules. */
+#flight-control-ui .fc-panel:not(.fc-dragging) {
+  width: min(340px, calc(100vw - 110px)) !important;
+  height: auto !important;
+}
+
+@media (max-width: 920px) {
+  #flight-control-ui .fc-panel {
+    left: clamp(12px, 10vw, 72px);
+    right: 12px;
+    top: 286px;
+    bottom: auto;
+    width: auto;
+    min-width: 0;
+    max-height: calc(100vh - 298px);
+  }
+  /* Narrow layout is fluid: release the width entirely, not to the 340px box. */
+  #flight-control-ui .fc-panel:not(.fc-dragging) {
+    width: auto !important;
+    height: auto !important;
+  }
+}
+
+/* ── Header ── */
+#flight-control-ui .fc-ph {
+  padding: 10px 13px 9px;
+  /* border diet: the telemetry strip's top hairline separates instead */
+  border-bottom: 0;
+  flex-shrink: 0;
+}
+/* Panel eyebrow: gold caps + gold rule running to the panel edge */
+#flight-control-ui .fc-ph-tag {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 1.4px; color: var(--fc-accent-warm);
+  text-transform: uppercase;
+}
+#flight-control-ui .fc-ph-tag::after {
+  content: '';
+  flex: 1; height: 1px;
+  background: var(--ui-gold-rule);
+}
+#flight-control-ui .fc-ph-title {
+  font-family: var(--ui-font-display);
+  font-size: 18px; font-weight: 600;
+  color: var(--fc-text-1);
+  margin: 2px 0 1px;
+  letter-spacing: 0.2px;
+  line-height: 1.1;
+}
+#flight-control-ui .fc-ph-sub {
+  font-size: 11px; color: var(--fc-text-3);
+  letter-spacing: 0;
+}
+#flight-control-ui .fc-ph-state {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#flight-control-ui .fc-hibernate {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  padding: 3px 6px;
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius);
+  background: transparent;
+  color: var(--fc-text-4);
+  font-family: var(--ui-font-mono);
+  font-size: 9px;
+  line-height: 1.1;
+  letter-spacing: 0.45px;
+  text-transform: uppercase;
+}
+#flight-control-ui .fc-hibernate:hover {
+  color: var(--fc-text-2);
+  border-color: var(--fc-border);
+  background: var(--ui-surface-raised);
+}
+#flight-control-ui .fc-hibernate-dot {
+  width: 6px;
+  height: 6px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+}
+#flight-control-ui .fc-hibernate.fc-on {
+  color: var(--fc-accent-warm);
+  border-color: color-mix(in srgb, var(--ui-gold) 32%, transparent);
+  background: color-mix(in srgb, var(--ui-gold) 6%, transparent);
+}
+#flight-control-ui .fc-hibernate.fc-on .fc-hibernate-dot {
+  background: currentColor;
+  box-shadow: none;
+}
+/* Control badge: the ONE glow in this panel (semantic: control state) */
+#flight-control-ui .fc-control-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  padding: 3px 7px;
+  border: 1px solid var(--fc-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface-raised);
+  color: var(--fc-text-2);
+  font-family: var(--ui-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.2px;
+}
+#flight-control-ui .fc-control-badge.fc-nom {
+  border-color: color-mix(in srgb, var(--ui-gold) 45%, transparent);
+  color: var(--fc-status-ok);
+  box-shadow: none;
+}
+#flight-control-ui .fc-control-badge.fc-caut {
+  border-color: color-mix(in srgb, var(--ui-warn) 50%, transparent);
+  color: var(--fc-status-warn);
+  box-shadow: none;
+}
+#flight-control-ui .fc-control-badge.fc-crit {
+  border-color: color-mix(in srgb, var(--ui-crit) 50%, transparent);
+  color: var(--fc-status-crit);
+  box-shadow: none;
+}
+#flight-control-ui .fc-control-badge .fc-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+
+/* ── Telemetry gauge strip: no outer box, ruled into the panel ── */
+#flight-control-ui .fc-tel {
+  display: grid;
+  /* Altitude (2026-10-23) joined as the first cell. The panel box is fixed
+     (340px, re-asserted by the ISS-043 rule), so the five cells share the old
+     width: the wide/narrow weights are kept and the hero numerals step down
+     from 19px to 16px with tighter side padding so a five-digit altitude and
+     a four-digit velocity still fit on one line. */
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.1fr) minmax(0, 0.85fr) minmax(0, 0.7fr) minmax(0, 1.1fr);
+  border-top: 1px solid var(--ui-hairline);
+  border-bottom: 1px solid var(--ui-hairline);
+  flex-shrink: 0;
+}
+#flight-control-ui .fc-tel-cell { padding: 5px 4px 6px; min-width: 0; }
+#flight-control-ui .fc-tel-cell + .fc-tel-cell { border-left: 1px solid var(--ui-hairline); }
+#flight-control-ui .fc-tel-lbl {
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.4px; color: var(--fc-text-3);
+  text-transform: none;
+  margin-bottom: 2px;
+}
+/* Hero numerals: tabular bold mono carries the important numbers */
+#flight-control-ui .fc-tel-val {
+  font-family: var(--ui-font-mono);
+  font-size: 16px; font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--fc-text-1);
+  letter-spacing: 0;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+#flight-control-ui .fc-tel-val .fc-u {
+  font-family: var(--ui-font-mono);
+  font-size: 10px; color: var(--fc-text-3);
+  margin-left: 3px; font-weight: 400;
+  letter-spacing: 0.3px;
+}
+/* Night leftovers (flagged 2026-09-20): the 2026-08-28 paper pass never
+   reached these three hero inks, so pale green/tan/pink still paint on the
+   paper card. Deliberately NOT tokenised: --ui-ok / --ui-warn / --ui-crit
+   would repaint them in paper mode. A restyle call, not a theme seam. */
+#flight-control-ui .fc-tel-val.fc-nom  { color: #b5e0a2; }
+#flight-control-ui .fc-tel-val.fc-caut { color: #e6c682; }
+#flight-control-ui .fc-tel-val.fc-low  { color: #e0a8a0; }
+/* TWR keeps gold (panel identity accent on the hero readout) */
+#flight-control-ui .fc-tel-cell[data-fc-tel="twr"] .fc-tel-val {
+  color: var(--fc-accent-warm);
+}
+
+/* ── Module list (scrollable) ── */
+#flight-control-ui .fc-modules {
+  flex: 0 1 auto; min-height: 0;
+  max-height: min(52vh, 420px);
+  padding: 6px 8px 8px;
+  overflow-y: auto;
+}
+#flight-control-ui .fc-modules::-webkit-scrollbar { width: 6px; }
+#flight-control-ui .fc-modules::-webkit-scrollbar-track { background: transparent; }
+#flight-control-ui .fc-modules::-webkit-scrollbar-thumb {
+  background: var(--fc-border); border-radius: 3px;
+}
+#flight-control-ui .fc-modules-tag {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.4px;
+  color: var(--fc-text-2); text-transform: none;
+  padding: 3px 5px 5px;
+}
+
+/* ── Module card (legacy accordion; retained but no longer emitted) ── */
+#flight-control-ui .fc-m {
+  background: var(--fc-surface);
+  border: 1px solid var(--fc-border);
+  border-radius: var(--ui-radius-lg);
+  margin-bottom: 3px;
+  transition: border-color 0.15s, background 0.15s;
+  overflow: hidden;
+}
+#flight-control-ui .fc-m:hover {
+  border-color: var(--fc-border-bright);
+  background: var(--fc-surface-hov);
+}
+/* open state = gold tint, no accent bar */
+#flight-control-ui .fc-m.fc-open { border-color: color-mix(in srgb, var(--ui-gold) 48%, transparent); }
+#flight-control-ui .fc-m.fc-open .fc-m-head { background: color-mix(in srgb, var(--ui-gold) 8%, transparent); }
+
+#flight-control-ui .fc-m-head {
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: center;
+  padding: 5px 7px;
+  gap: 7px;
+  position: relative;
+}
+#flight-control-ui .fc-m-icon {
+  width: 24px; height: 24px;
+  background: var(--ui-surface-raised);
+  border: 0;
+  border-radius: var(--ui-radius);
+  display: flex; align-items: center; justify-content: center;
+}
+#flight-control-ui .fc-m-icon svg {
+  width: 13px; height: 13px;
+  stroke: var(--fc-text-2);
+  stroke-width: 1.5; fill: none;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+#flight-control-ui .fc-m.fc-open .fc-m-icon svg { stroke: var(--fc-text-1); }
+#flight-control-ui .fc-m-text { line-height: 1.25; min-width: 0; }
+#flight-control-ui .fc-m-title {
+  font-size: 12px; font-weight: 600;
+  color: var(--fc-text-1); letter-spacing: 0;
+}
+#flight-control-ui .fc-m-sub {
+  font-size: 11px; color: var(--fc-text-3);
+  margin-top: 1px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#flight-control-ui .fc-m-stat {
+  font-family: var(--ui-font-mono);
+  font-size: 11px;
+  color: var(--fc-text-3); letter-spacing: 0.3px;
+  text-align: right;
+}
+#flight-control-ui .fc-m-stat .fc-dot {
+  display: inline-block; width: 5px; height: 5px;
+  border-radius: 50%; margin-right: 3px;
+  vertical-align: middle;
+}
+#flight-control-ui .fc-dot.fc-nom    { background: var(--fc-status-ok); }
+#flight-control-ui .fc-dot.fc-caut   { background: var(--fc-status-warn); }
+#flight-control-ui .fc-dot.fc-crit   { background: var(--fc-status-crit); }
+#flight-control-ui .fc-dot.fc-inert  { background: var(--fc-status-inert); }
+/* fc-off keeps its night slate for the same reason as the telemetry inks. */
+#flight-control-ui .fc-dot.fc-off    { background: #3a4554; }
+
+/* ── Module body (visible when .fc-open) ── */
+#flight-control-ui .fc-m-body {
+  display: none;
+  padding: 2px 9px 8px;
+  border-top: 1px solid var(--ui-hairline);
+}
+#flight-control-ui .fc-m.fc-open .fc-m-body { display: block; }
+
+#flight-control-ui .fc-mr {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--ui-hairline);
+  font-size: 11px;
+  gap: 7px;
+}
+#flight-control-ui .fc-mr:last-of-type { border-bottom: none; }
+#flight-control-ui .fc-mr-lbl { color: var(--fc-text-1); }
+#flight-control-ui .fc-mr-lbl .fc-h {
+  font-size: 11px; color: var(--fc-text-3);
+  display: block; margin-top: 1px;
+}
+#flight-control-ui .fc-mr-v {
+  font-family: var(--ui-font-mono);
+  font-size: 11px;
+  color: var(--fc-text-2); letter-spacing: 0.5px;
+}
+#flight-control-ui .fc-mr-v.fc-nom  { color: var(--fc-status-ok); }
+#flight-control-ui .fc-mr-v.fc-caut { color: var(--fc-status-warn); }
+#flight-control-ui .fc-mr-v.fc-crit { color: var(--fc-status-crit); }
+#flight-control-ui .fc-mr-v.fc-dim  { color: var(--fc-text-4); }
+
+/* Lights lamp list (Dec 9 2026, ux-lights-lamp-list-1209): one compact row
+   per lamp; the row opens that lamp's controls under it, one at a time.
+   Same .fc-mr text sizes as every other row, so the UI scale applies as is. */
+#flight-control-ui .fc-lamp-row {
+  grid-template-columns: minmax(0, 1fr) auto 9px;
+  cursor: pointer;
+  border-radius: var(--ui-radius);
+  padding-left: 4px;
+  padding-right: 4px;
+}
+#flight-control-ui .fc-lamp-row:hover,
+#flight-control-ui .fc-lamp-row.fc-open { background: var(--fc-surface-hov); }
+#flight-control-ui .fc-lamp-row:focus-visible { outline: 1px solid var(--fc-text-3); outline-offset: -1px; }
+#flight-control-ui .fc-lamp-row.fc-open .fc-ap-caret { transform: rotate(180deg); stroke: var(--fc-text-2); }
+#flight-control-ui .fc-lamp-ctl { padding: 0 4px 4px; border-bottom: 1px solid var(--ui-hairline); }
+#flight-control-ui .fc-lamp-sw {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: 6px;
+  border-radius: 50%;
+  vertical-align: middle;
+  box-shadow: 0 0 0 1px var(--ui-hairline);
+}
+#flight-control-ui .fc-lamp-sw-white { background: #f4f4f0; }
+#flight-control-ui .fc-lamp-sw-amber { background: #ff9e33; }
+#flight-control-ui .fc-lamp-sw-red   { background: #ff4a3d; }
+#flight-control-ui .fc-lamp-sw-green { background: #4ade6a; }
+
+/* Harpoon launcher list (Dec 9 2026, ux-harpoon-per-launcher-1209): one row
+   per launcher; the row opens that launcher's controls under it, one at a
+   time. Same .fc-mr text sizes as every other row. */
+#flight-control-ui .fc-hl-row {
+  grid-template-columns: minmax(0, 1fr) auto 9px;
+  cursor: pointer;
+  border-radius: var(--ui-radius);
+  padding-left: 4px;
+  padding-right: 4px;
+}
+#flight-control-ui .fc-hl-row:hover,
+#flight-control-ui .fc-hl-row.fc-open { background: var(--fc-surface-hov); }
+#flight-control-ui .fc-hl-row.fc-open .fc-ap-caret { transform: rotate(180deg); stroke: var(--fc-text-2); }
+#flight-control-ui .fc-hl-ctl { padding: 0 4px 4px; border-bottom: 1px solid var(--ui-hairline); }
+
+#flight-control-ui .fc-engine-r {
+  grid-template-columns: minmax(0, 1fr) auto minmax(66px, auto);
+}
+#flight-control-ui .fc-engine-r .fc-mr-lbl {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#flight-control-ui .fc-engine-r .fc-mr-v {
+  min-width: 50px;
+  text-align: right;
+}
+#flight-control-ui .fc-engine-btn {
+  min-width: 66px;
+  padding-inline: 6px;
+}
+/* Per-engine max-thrust row: match the engine row's value column so the
+   readout lines up with the state text above it instead of drifting
+   sideways as the digit count changes during a drag. */
+#flight-control-ui .fc-engine-limit-r .fc-mr-v {
+  min-width: 50px;
+  text-align: right;
+}
+
+/* ── Action buttons: sharp rectangles, radius 0 ── */
+#flight-control-ui .fc-mb-actions {
+  display: flex; gap: 4px; flex-wrap: wrap; margin-top: 5px;
+}
+#flight-control-ui .fc-mb-btn {
+  padding: 4px 8px;
+  font-family: var(--ui-font);
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.3px; text-transform: none;
+  border: 1px solid var(--fc-border-bright);
+  background: transparent; color: var(--fc-text-1);
+  border-radius: var(--ui-radius);
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+#flight-control-ui .fc-mb-btn:hover {
+  background: var(--fc-surface-hov);
+  border-color: var(--fc-text-4);
+}
+#flight-control-ui .fc-mb-btn.fc-primary {
+  background: color-mix(in srgb, var(--ui-cyan) 8%, transparent);
+  border-color: color-mix(in srgb, var(--ui-cyan) 45%, transparent);
+  color: var(--fc-accent-cyan);
+}
+#flight-control-ui .fc-mb-btn.fc-primary:hover {
+  background: color-mix(in srgb, var(--ui-cyan) 14%, transparent);
+  border-color: color-mix(in srgb, var(--ui-cyan) 65%, transparent);
+}
+#flight-control-ui .fc-mb-btn.fc-caut {
+  border-color: color-mix(in srgb, var(--ui-warn) 45%, transparent); color: var(--fc-status-warn);
+}
+#flight-control-ui .fc-mb-btn.fc-caut:hover { background: color-mix(in srgb, var(--ui-warn) 10%, transparent); }
+#flight-control-ui .fc-mb-btn.fc-danger {
+  border-color: color-mix(in srgb, var(--ui-crit) 45%, transparent); color: var(--fc-status-crit);
+}
+#flight-control-ui .fc-mb-btn.fc-danger:hover { background: color-mix(in srgb, var(--ui-crit) 10%, transparent); }
+#flight-control-ui .fc-mb-btn[disabled] {
+  color: var(--fc-text-4); border-color: var(--fc-border);
+  pointer-events: none;
+}
+
+#flight-control-ui .fc-transfer-body .fc-mb-actions {
+  gap: 5px;
+}
+#flight-control-ui .fc-xfer-choice {
+  position: relative;
+  padding-left: 11px;
+  min-height: 25px;
+}
+#flight-control-ui .fc-xfer-choice::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+  background: var(--fc-border-bright);
+  opacity: 0.55;
+}
+#flight-control-ui .fc-xfer-source {
+  border-color: color-mix(in srgb, var(--ui-cyan) 34%, transparent);
+}
+#flight-control-ui .fc-xfer-source::before {
+  background: var(--ui-cyan);
+}
+#flight-control-ui .fc-xfer-target {
+  border-color: color-mix(in srgb, var(--ui-cyan) 38%, transparent);
+}
+/* Night leftover: the target marker and the two selected-row inks below are
+   still the old amber/teal/sand. Left literal so paper does not move. */
+#flight-control-ui .fc-xfer-target::before {
+  background: #e8a030;
+}
+#flight-control-ui .fc-xfer-source.fc-xfer-selected {
+  background: color-mix(in srgb, var(--ui-cyan) 13%, transparent);
+  border-color: color-mix(in srgb, var(--ui-cyan) 76%, transparent);
+  color: #49f0d4;
+}
+#flight-control-ui .fc-xfer-target.fc-xfer-selected {
+  background: color-mix(in srgb, var(--ui-cyan) 15%, transparent);
+  border-color: color-mix(in srgb, var(--ui-cyan) 82%, transparent);
+  color: #f0bd66;
+}
+#flight-control-ui .fc-xfer-source:hover {
+  background: color-mix(in srgb, var(--ui-cyan) 9%, transparent);
+}
+#flight-control-ui .fc-xfer-target:hover {
+  background: color-mix(in srgb, var(--ui-cyan) 10%, transparent);
+}
+
+/* ── Pill row (legacy autopilot mode selector; retained) ── */
+#flight-control-ui .fc-pill-row {
+  display: flex; flex-wrap: wrap; gap: 4px;
+  margin: 5px 0 2px;
+}
+#flight-control-ui .fc-pill {
+  padding: 3px 7px;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.3px; text-transform: none;
+  border: 1px solid var(--fc-border-bright);
+  color: var(--fc-text-2);
+  border-radius: var(--ui-radius);
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+#flight-control-ui .fc-pill:hover { background: var(--fc-surface-hov); }
+#flight-control-ui .fc-pill.fc-active {
+  background: color-mix(in srgb, var(--ui-gold) 12%, transparent);
+  border-color: color-mix(in srgb, var(--ui-gold) 55%, transparent);
+  color: var(--fc-accent-warm);
+}
+
+/* ── Autopilot: TWO SELECTOR ROWS ──
+   Andre picked candidate A on 2026-08-02 (__fc-redesign-mockup.html #apc).
+   This replaces the segmented pill grids on both axes: nineteen segments,
+   four of them permanently pale because nothing was targeted, become two rows
+   that name the concern and spell out the mode in full.
+
+   The row is a raised bar rather than a bordered box, so the block separates
+   by elevation the way the rest of the panel does. Gold is still the only
+   selection colour and corner brackets are still the only selection
+   signature: they move from the segment to the armed entry of the open list.
+
+   The list expands IN FLOW, deliberately. .fc-panel is overflow:hidden, so a
+   floating popover would be clipped by its own container; the panel gets
+   taller instead and the systems zone moves down. */
+#flight-control-ui .fc-ap-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto 9px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface-raised);
+  font-family: var(--ui-font);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+#flight-control-ui .fc-ap-row + .fc-ap-row { margin-top: 2px; }
+#flight-control-ui .fc-ap-row:hover { background: var(--fc-surface-hov); }
+/* Concern, then mode. The concern is the quiet half: it never changes, so it
+   must not compete with the answer sitting next to it. */
+#flight-control-ui .fc-ap-row .fc-ap-k {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: var(--fc-text-3);
+}
+#flight-control-ui .fc-ap-row .fc-ap-v {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: var(--fc-text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+/* Armed reads gold, off reads grey. One glance answers "is it on". */
+#flight-control-ui .fc-ap-row.fc-eng .fc-ap-v { color: var(--fc-accent-warm); }
+/* Live state, in the mono the panel uses for every readout. Right-aligned
+   against the caret so both rows share one right edge. */
+#flight-control-ui .fc-ap-row .fc-ap-st {
+  font-family: var(--ui-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  color: var(--fc-text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  text-align: right;
+}
+#flight-control-ui .fc-ap-caret {
+  width: 9px;
+  height: 9px;
+  stroke: var(--fc-text-4);
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.12s;
+}
+#flight-control-ui .fc-ap-row.fc-open { background: var(--fc-surface-hov); }
+#flight-control-ui .fc-ap-row.fc-open .fc-ap-caret {
+  transform: rotate(180deg);
+  stroke: var(--fc-text-2);
+}
+
+/* Persistence marker: the two translation modes that keep running on a craft
+   the player is no longer flying (Hold orbit, Seek). A 3px dot riding the mode
+   name, in the name's OWN colour, so it adds no hue to the panel and turns
+   gold with the name when the mode is armed. Modes that pause carry no
+   marker, because every mode keeps working while awake and only these two
+   survive dormancy. */
+#flight-control-ui .fc-ap-persist {
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.55;
+  vertical-align: middle;
+  margin: 0 0 2px 5px;
+}
+
+/* ── The open mode list ── */
+#flight-control-ui .fc-ap-list {
+  margin-top: 2px;
+  border: 1px solid var(--fc-border-bright);
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-surface-raised);
+  overflow: hidden;
+}
+#flight-control-ui .fc-ap-opt {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 24px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: var(--fc-text-2);
+  font-family: var(--ui-font);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  text-align: left;
+  cursor: pointer;
+}
+#flight-control-ui .fc-ap-opt:hover {
+  background: var(--fc-surface-hov);
+  color: var(--fc-text-1);
+}
+/* Reference-frame ranks: a hairline, not a box. The grouping is a reading aid,
+   not a second level of containment, and the panel already has enough boxes. */
+#flight-control-ui .fc-ap-opt.fc-ap-rank { border-top: 1px solid var(--ui-hairline); }
+#flight-control-ui .fc-ap-opt.fc-active {
+  background: color-mix(in srgb, var(--ui-gold) 12%, transparent);
+  color: var(--fc-accent-warm);
+  font-weight: 600;
+}
+/* corner brackets: THE selection signature, carried over from the pills */
+#flight-control-ui .fc-ap-opt.fc-active::before,
+#flight-control-ui .fc-ap-opt.fc-active::after {
+  content: '';
+  position: absolute;
+  width: 6px; height: 6px;
+  pointer-events: none;
+}
+#flight-control-ui .fc-ap-opt.fc-active::before {
+  top: 0; left: 0;
+  border-top: 1px solid var(--fc-accent-warm);
+  border-left: 1px solid var(--fc-accent-warm);
+}
+#flight-control-ui .fc-ap-opt.fc-active::after {
+  bottom: 0; right: 0;
+  border-bottom: 1px solid var(--fc-accent-warm);
+  border-right: 1px solid var(--fc-accent-warm);
+}
+#flight-control-ui .fc-ap-opt[disabled] {
+  opacity: 0.36;
+  pointer-events: none;
+}
+/* An unavailable mode says what is missing rather than only going pale. Mono,
+   because it is a readout, and dimmer than the label it explains. */
+#flight-control-ui .fc-ap-why {
+  font-family: var(--ui-font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--fc-text-4);
+}
+
+/* F3 autopilot glyph rows. Groups keep their own 1px grid; the bare 8px
+   between them communicates the reference-frame taxonomy without a new box. */
+#flight-control-ui .fc-ap-glyph-axis + .fc-ap-glyph-axis { margin-top: 4px; }
+#flight-control-ui .fc-ap-row.fc-ap-glyph-head {
+  grid-template-columns: auto auto 1fr;
+  height: 14px;
+  padding: 0 1px;
+  background: transparent;
+  border-radius: 0;
+  cursor: default;
+}
+#flight-control-ui .fc-ap-row.fc-ap-glyph-head:hover { background: transparent; }
+#flight-control-ui .fc-ap-glyph-head .fc-ap-k,
+#flight-control-ui .fc-ap-glyph-head .fc-ap-v,
+#flight-control-ui .fc-ap-glyph-head .fc-ap-st { line-height: 14px; }
+#flight-control-ui .fc-ap-glyph-strip { display: flex; gap: 8px; width: max-content; }
+#flight-control-ui .fc-ap-glyph-group { display: flex; gap: 1px; background: var(--ui-hairline); }
+#flight-control-ui .fc-ap-glyph {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  background: var(--ui-surface-raised);
+  color: var(--fc-text-3);
+  cursor: pointer;
+}
+#flight-control-ui .fc-ap-glyph svg { display: block; width: 16px; height: 16px; }
+/* Axis mark (autopilot slots, Nov 2 2026): the glyph's corner arc or arrow. */
+#flight-control-ui .fc-ap-glyph .ap-mark { width: 16px; height: 16px; }
+#flight-control-ui .fc-ap-glyph.fc-ap-glyph-blocked .ap-mark::after { opacity: 0.5; }
+#flight-control-ui .fc-ap-glyph:not(.fc-active):hover { background: var(--fc-surface-hov); color: var(--fc-text-1); }
+#flight-control-ui .fc-ap-glyph.fc-active { background: color-mix(in srgb, var(--ui-gold) 12%, transparent); color: var(--fc-accent-warm); }
+#flight-control-ui .fc-ap-glyph.fc-ap-glyph-blocked svg { opacity: 0.36; }
+#flight-control-ui .fc-ap-glyph.fc-ap-glyph-blocked:hover { color: var(--fc-text-3); }
+#flight-control-ui .fc-toggle-row {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 6px;
+}
+/* Use-RCS toggle: no box, raised background shift; the knob keeps its
+   border (it reads as a physical switch part) */
+#flight-control-ui .fc-switch {
+  display: inline-grid;
+  grid-template-columns: 24px auto;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface-raised);
+  color: var(--fc-text-2);
+  font-family: var(--ui-font);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: none;
+}
+#flight-control-ui .fc-switch span {
+  width: 24px;
+  height: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--fc-border-bright);
+  /* night leftover: the switch track never got the paper pass */
+  background: rgba(12, 24, 28, 0.8);
+  position: relative;
+}
+#flight-control-ui .fc-switch span::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--fc-text-3);
+  transition: transform 0.12s, background 0.12s;
+}
+#flight-control-ui .fc-switch.fc-on {
+  background: color-mix(in srgb, var(--ui-gold) 10%, transparent);
+  color: var(--fc-text-1);
+}
+#flight-control-ui .fc-switch.fc-on span::after {
+  transform: translateX(12px);
+  background: var(--fc-accent-warm);
+}
+
+#flight-control-ui .fc-bar {
+  height: 4px;
+  background: var(--fc-bg);
+  border: 1px solid var(--ui-hairline);
+  border-radius: var(--ui-radius);
+  margin-top: 4px;
+  overflow: hidden;
+}
+#flight-control-ui .fc-bar > i {
+  display: block; height: 100%;
+  background: color-mix(in srgb, var(--ui-cyan) 65%, transparent);
+}
+#flight-control-ui .fc-slider {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 4px;
+  background: var(--fc-border); border-radius: var(--ui-radius);
+  outline: none;
+  margin: 7px 0 3px;
+}
+/* Locked engines (solid boosters) render a disabled slider - dim it so it
+   reads as inert, matching .fc-mb-btn[disabled] and .fc-ap-opt[disabled]. */
+#flight-control-ui .fc-slider:disabled {
+  opacity: 0.35;
+}
+#flight-control-ui .fc-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 12px; height: 12px;
+  background: var(--fc-accent-cyan);
+  border-radius: var(--ui-radius);
+  border: 0;
+}
+#flight-control-ui .fc-slider::-moz-range-thumb {
+  width: 12px; height: 12px;
+  background: var(--fc-accent-cyan);
+  border-radius: var(--ui-radius);
+  border: 0;
+}
+
+/* ── FTS module: visually distinct (quiet but ominous) ── */
+#flight-control-ui .fc-m.fc-fts {
+  border-color: var(--fc-fts-border);
+  background: var(--fc-fts-tint);
+}
+#flight-control-ui .fc-m.fc-fts .fc-m-icon {
+  background: #1a0d08;
+  border-color: var(--fc-fts-border);
+}
+#flight-control-ui .fc-m.fc-fts .fc-m-icon svg {
+  stroke: var(--fc-status-crit);
+}
+#flight-control-ui .fc-m.fc-fts:hover {
+  border-color: #5a3028;
+  background: rgba(40, 20, 14, 0.85);
+}
+#flight-control-ui .fc-m.fc-fts.fc-open .fc-m-head {
+  background: color-mix(in srgb, var(--ui-crit) 8%, transparent);
+}
+
+/* ── Empty state (no modules present) ── */
+#flight-control-ui .fc-empty {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--fc-text-3);
+  font-size: 12px;
+}
+
+/* ── Recovery pad picker ── */
+#flight-control-ui .fc-recovery-pads {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 6px 0 4px;
+}
+#flight-control-ui .fc-pad-opt {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 9px;
+  background: var(--fc-surface);
+  border: 1px solid var(--fc-border);
+  border-radius: var(--ui-radius-lg);
+  color: var(--fc-text-2);
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+#flight-control-ui .fc-pad-opt:hover { background: var(--fc-surface-hov); border-color: var(--fc-border-bright); }
+#flight-control-ui .fc-pad-opt.unavailable,
+#flight-control-ui .fc-pad-opt:disabled {
+  cursor: not-allowed;
+  opacity: 0.68;
+  border-color: var(--fc-border);
+  background: var(--fc-surface);
+}
+#flight-control-ui .fc-pad-opt.unavailable:hover,
+#flight-control-ui .fc-pad-opt:disabled:hover {
+  border-color: var(--fc-border);
+  background: var(--fc-surface);
+}
+/* selection = cyan tint + corner brackets (no glow, no inner ring) */
+#flight-control-ui .fc-pad-opt.sel {
+  border-color: color-mix(in srgb, var(--ui-cyan) 55%, transparent);
+  background: color-mix(in srgb, var(--ui-cyan) 7%, transparent);
+  color: var(--fc-text-1);
+}
+#flight-control-ui .fc-pad-opt.sel::before,
+#flight-control-ui .fc-pad-opt.sel::after {
+  content: '';
+  position: absolute;
+  width: 6px; height: 6px;
+  pointer-events: none;
+}
+#flight-control-ui .fc-pad-opt.sel::before {
+  top: -1px; left: -1px;
+  border-top: 1px solid var(--fc-accent-cyan);
+  border-left: 1px solid var(--fc-accent-cyan);
+}
+#flight-control-ui .fc-pad-opt.sel::after {
+  bottom: -1px; right: -1px;
+  border-bottom: 1px solid var(--fc-accent-cyan);
+  border-right: 1px solid var(--fc-accent-cyan);
+}
+/* The pad name never shrinks below its own width (the breakdown beside it
+   wraps instead), so "Alpha Prime 1" stays on one line; a very long name
+   ellipsizes past 55% of the row. */
+#flight-control-ui .fc-pad-name { flex: 0 0 auto; max-width: 55%; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#flight-control-ui .fc-pad-net { flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+#flight-control-ui .fc-pad-net.nom { color: var(--fc-status-ok); }
+#flight-control-ui .fc-pad-net.caut { color: var(--fc-status-crit); }
+#flight-control-ui .fc-pad-breakdown { flex: 0 0 100%; font-size: 11px; color: var(--fc-text-2); letter-spacing: 0.2px; font-variant-numeric: tabular-nums; }
+#flight-control-ui .fc-pad-deliver { flex: 0 0 100%; font-size: 11px; color: var(--fc-accent-cyan); letter-spacing: 0.3px; }
+#flight-control-ui .fc-pad-deliver.trap { color: var(--fc-status-warn); }
+#flight-control-ui .fc-pad-fee { flex: 0 0 auto; font-size: 11px; color: var(--fc-text-2); }
+#flight-control-ui .fc-pad-fee.dim { color: var(--fc-text-4); }
+#flight-control-ui .fc-recovery-reason {
+  margin: 6px 0 4px;
+  padding: 5px 9px;
+  font-size: 11px;
+  color: var(--fc-text-2);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   Phase 1 restructure - pinned controls + systems tab bar (one body
+   open). Replaces the multi-open .fc-m accordion. The old .fc-m /
+   .fc-modules rules above are retained but no longer emitted
+   (cleanup: Phase 5).
+   ════════════════════════════════════════════════════════════════ */
+#flight-control-ui .fc-pinned-wrap { flex-shrink: 0; padding: 7px 9px 3px; }
+#flight-control-ui .fc-pinned { padding: 3px 4px 5px; }
+#flight-control-ui .fc-pinned + .fc-pinned {
+  margin-top: 6px; border-top: 1px solid var(--ui-hairline); padding-top: 8px;
+}
+/* Section label: sentence case, hairline rule running right */
+#flight-control-ui .fc-sec-tag {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.4px;
+  color: var(--fc-text-2); text-transform: none; margin-bottom: 6px;
+}
+#flight-control-ui .fc-sec-tag::after {
+  content: '';
+  order: 2;             /* label (anonymous, order 0) | rule | sub (order 3) */
+  flex: 1; height: 1px;
+  background: var(--ui-hairline);
+}
+#flight-control-ui .fc-sec-sub {
+  order: 3;
+  font-family: var(--ui-font-mono); font-size: 11px; font-weight: 500;
+  letter-spacing: 0.3px; color: var(--fc-text-3); text-transform: none;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+  flex: 0 1 auto;
+}
+#flight-control-ui .fc-cta-wrap .fc-mb-actions { margin-top: 0; }
+
+#flight-control-ui .fc-sys {
+  flex: 1 1 auto; min-height: 0;
+  display: flex; flex-direction: column; gap: 0;
+  padding: 9px 9px 9px; border-top: 1px solid var(--ui-hairline);
+}
+#flight-control-ui .fc-sys-tag {
+  flex-shrink: 0;
+  display: flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.4px;
+  color: var(--fc-text-2); text-transform: none;
+  margin-bottom: 7px;
+}
+#flight-control-ui .fc-sys-tag::after {
+  content: '';
+  flex: 1; height: 1px;
+  background: var(--ui-hairline);
+}
+/* Systems switcher: UNDERLINE TAB BAR. Plain text tabs on one hairline
+   baseline; active tab = cyan text + 2px cyan underline; the open module
+   card connects flush below. */
+#flight-control-ui .fc-chip-row {
+  flex-shrink: 0; display: flex; flex-wrap: wrap; gap: 0;
+  border-bottom: 1px solid var(--ui-hairline);
+}
+#flight-control-ui .fc-chip {
+  position: relative;
+  padding: 5px 8px 6px;
+  font-family: var(--ui-font);
+  font-size: 11px; font-weight: 500; letter-spacing: 0.3px;
+  color: var(--fc-text-2); background: transparent;
+  border: 0; border-radius: var(--ui-radius);
+  transition: color 0.12s;
+}
+#flight-control-ui .fc-chip:hover { color: var(--fc-text-1); }
+#flight-control-ui .fc-chip.fc-active {
+  background: transparent; color: var(--fc-accent-cyan);
+}
+#flight-control-ui .fc-chip.fc-active::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 2px;
+  background: var(--fc-accent-cyan);
+}
+#flight-control-ui .fc-chip.fc-fts-chip {
+  color: #e0938c; background: transparent; border: 0;
+}
+#flight-control-ui .fc-chip.fc-fts-chip:hover { color: var(--fc-status-crit); }
+#flight-control-ui .fc-chip.fc-fts-chip.fc-active {
+  background: transparent; color: var(--fc-status-crit);
+}
+#flight-control-ui .fc-chip.fc-fts-chip.fc-active::after {
+  background: var(--fc-status-crit);
+}
+/* Open module card: raised background shift, no box, flush under tabs */
+#flight-control-ui .fc-sys-body {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto;
+  background: var(--ui-surface-raised);
+  border: 0;
+  border-radius: 0 0 var(--ui-radius-lg) var(--ui-radius-lg);
+  padding: 5px 9px 8px;
+}
+#flight-control-ui .fc-sys-body::-webkit-scrollbar { width: 6px; }
+#flight-control-ui .fc-sys-body::-webkit-scrollbar-track { background: transparent; }
+#flight-control-ui .fc-sys-body::-webkit-scrollbar-thumb { background: var(--fc-border); border-radius: 3px; }
+
+
+/* ── Paper-instrument pass (2026-08-28) ─────────────────────────────────
+   The flight console is a summoned tool, so it joins the paper language
+   like the kneeboard and Mission Control: opaque paper card, no scanline
+   texture, radius 0, ink text, rust and brass accents. Token values
+   override the shared --ui-* set inside this panel only; the accent
+   remaps convert the hardcoded state colors. */
+#flight-control-ui {
+  --ui-bg: #F4F3F0;
+  --ui-surface: #ECE9E1;
+  --ui-surface-raised: #FDFBF5;
+  --ui-surface-hover: #FDFBF5;
+  --ui-border: #B3ADA2;
+  --ui-border-bright: #8F8A82;
+  --ui-hairline: #DDD9D0;
+  --ui-gold-rule: #B3ADA2;
+  --ui-text-1: #28241E;
+  --ui-text-2: #5E584F;
+  --ui-text-3: #948D80;
+  --ui-text-4: #B0AB9F;
+  --ui-cyan: #B04A11;
+  --ui-gold: #8A6A1C;
+  --ui-amber: #B04A11;
+  --ui-ok: #8A6A1C;
+  --ui-warn: #B04A11;
+  --ui-crit: #9B2C15;
+  --ui-inert: #948D80;
+}
+#flight-control-ui *, #flight-control-ui *::before, #flight-control-ui *::after { border-radius: 0; }
+#flight-control-ui .fc-panel {
+  background-image: none;
+  box-shadow: 6px 7px 0 rgba(18, 14, 6, 0.28);
+}
+
+/* DOM scale (BUG-199, Oct 30 2026). rendering/ui-utilities.js publishes
+   --ui-dom-scale and sets the ui-dom-scaled class on <html> only when the
+   scale is not exactly 1, so 1080p at 100% matches none of this. The panel
+   zooms, not the full-viewport #flight-control-ui root (its inset:0 hit layer
+   would shrink). The viewport-px anchors and limits are divided by the scale
+   so the zoom lands them where they were and the box stays on screen. Not
+   !important on left/top: a dragged panel's inline position must still win;
+   _onPanelPointerMove writes it in the panel's own px. */
+:root.ui-dom-scaled #flight-control-ui .fc-panel {
+  zoom: var(--ui-dom-scale, 1);
+  top: calc(var(--ops-dock-top, 96px) / var(--ui-dom-scale, 1));
+  left: calc(var(--ops-dock-right, 68px) / var(--ui-dom-scale, 1));
+  min-width: min(286px, calc(100vw / var(--ui-dom-scale, 1) - 110px));
+  max-height: calc(100dvh / var(--ui-dom-scale, 1) - var(--ops-dock-top, 96px) / var(--ui-dom-scale, 1) - 12px);
+}
+:root.ui-dom-scaled #flight-control-ui .fc-panel:not(.fc-dragging) {
+  width: min(340px, calc(100vw / var(--ui-dom-scale, 1) - 110px)) !important;
+}

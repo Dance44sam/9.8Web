@@ -1,0 +1,27 @@
+{
+  "format": "factory-canonical-collider-artifact/v1",
+  "bodyKey": "kite",
+  "surfaceRevision": 2,
+  "terrainProgramRevision": "height-program-v3-exact-corners",
+  "geometryManifest": {
+    "path": "assets/planets/kite/canonical-surface-v1/manifest.json",
+    "sha256": "17a29b054d024d99e19ca5d0ad09922cef23a64380e535459c7d0a89a0253379",
+    "byteLength": 1030
+  },
+  "asset": {
+    "path": "assets/planets/kite/canonical-surface-v1/kite.bake.json",
+    "sha256": "57f2a0ff7efa1ce962c751d65460692b2a5af37f6d6375a6421da259e6b3d3a7",
+    "byteLength": 401384
+  },
+  "bake": {
+    "version": 1,
+    "bakeToolVersion": 2,
+    "configHash": "6a312f4c",
+    "type": "radii",
+    "sampleCount": 16384,
+    "bakeSize": null,
+    "lodDiamPx": null,
+    "angleBackend": "cpu-derived-from-atlas",
+    "renderer": "tools/derive_collider_radii_from_height_atlas.mjs via tools/publish_body.mjs"
+  }
+}

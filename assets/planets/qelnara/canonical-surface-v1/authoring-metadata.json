@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "body": "qelnara",
+  "kind": "height",
+  "layout": "cube-atlas-3x2",
+  "projection": "cube",
+  "faceSize": 1024,
+  "width": 3072,
+  "height": 2048,
+  "encoding": "uint16-rg-be",
+  "encodeRange": [
+    -1,
+    1
+  ],
+  "observedRange": [
+    -0.5458915083543145,
+    0.2516365300984207
+  ],
+  "relief": 0.25,
+  "seaLevel": -0.09,
+  "generatedBy": "tools/bake_height_atlas.js",
+  "zoomLevel": 4,
+  "angleBackend": "vulkan",
+  "renderer": "ANGLE (NVIDIA, Vulkan 1.4.341 (NVIDIA NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D19)), NVIDIA)",
+  "terrainProgramRevision": "height-program-candidate-portable-fract-v1"
+}

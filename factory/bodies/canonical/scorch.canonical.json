@@ -1,0 +1,47 @@
+{
+  "format": "factory-canonical-body-sidecar/v1",
+  "bodyKey": "scorch",
+  "generatedBy": "tools/publish_body.mjs",
+  "publicationSequence": 5,
+  "facePolicy": {
+    "version": "face-by-radius-2",
+    "faceSize": 512,
+    "policyFace": 512,
+    "policyRadiusWu": 688,
+    "offPolicy": false
+  },
+  "terrain": {
+    "heightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "fragmentHeightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "heightAtlas": {
+      "url": "assets/planets/scorch/canonical-surface-v1/height.png",
+      "faceSize": 512,
+      "encodeMin": -0.3,
+      "encodeSpan": 0.7
+    },
+    "canonicalGeometry": {
+      "surfaceRevision": 3,
+      "manifestPath": "assets/planets/scorch/canonical-surface-v1/manifest.json",
+      "manifestSha256": "c65ecba119dcc7fdf0bb4ac5811cf9c94f9f4c2b1187ee8e9fa26e1ff86fae7d",
+      "heightSha256": "4c4799f6eeb4b1671cc1125630e9d47fe07e84f1a27876f1e246eaec1b69cfdd"
+    },
+    "colliderSource": "json"
+  },
+  "publication": {
+    "bodyName": "Scorch",
+    "hudLabel": "SCORCH",
+    "foundationMode": "canonical"
+  },
+  "contact": {
+    "bodyRadiusWu": 688,
+    "halfCoverageRad": 0.0656,
+    "ring": {
+      "count": 80,
+      "anchorRad": -1.5707963267948966,
+      "forceAnchorChunk": false
+    },
+    "capture": null,
+    "maxAssetBytes": 1048576,
+    "colliderSmoothing": "none"
+  }
+}

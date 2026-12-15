@@ -1,0 +1,1 @@
+console.log("[debug_asteroid_perf.js] Loaded. Enable with: window.AST_PERF_DEBUG = true");

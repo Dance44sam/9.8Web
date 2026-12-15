@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "note": "VISUAL-ONLY recruitment-center body-only mockup manifest. No gameplay system depends on this.",
+  "scope": "stableOnlineRecruitmentCenterBodyOnly",
+  "axis": {
+    "surfaceOut": "+Y",
+    "foundation": "-Y",
+    "tangent": "X",
+    "depth": "Z"
+  },
+  "units": "blender",
+  "family": "recruitment_center",
+  "origin": "baseContactCenter",
+  "nominalGameWidth": 26.6,
+  "nominalGameHeight": 33,
+  "approvalView": "fixed in-game-style orthographic front elevation (no tilt/orbit)",
+  "neonCounterpart": {
+    "renderer": "buildings/recruitment-center.js drawRecruitmentCenter; adapter rendering/ui-infrastructure.js:drawRecruitmentCenterAdjacent (~4015)",
+    "preservedTraits": [
+      "central atrium crew hall (tall center block + warm interior)",
+      "two flanking admin/training wings",
+      "entrance canopy / reception",
+      "small roof beacon (online cue, cyan)",
+      "thin above-ground plinth; compact 26.6x33 frame"
+    ]
+  },
+  "variants": [
+    {
+      "id": "v1_civic",
+      "label": "V1 - Civic Faithful",
+      "description": "Recruitment center body: central atrium with full-height recessed warm curtain wall + mullions, two flat-capped side wings with small inset warm windows + dark base, slab entrance canopy on brackets, small cyan roof beacon, thin plinth. Closest to the 2D.",
+      "model": "assets/3d/buildings/recruitment_center_faithful_v1_civic.glb"
+    },
+    {
+      "id": "v2_premium",
+      "label": "V2 - Premium Architectural",
+      "description": "Recruitment center body: atrium with stacked glass registers + light spandrel + corner pylons + clerestory setback, stepped wings with tall warm window slots, a deeper portico canopy on slender columns, small cyan roof beacon.",
+      "model": "assets/3d/buildings/recruitment_center_faithful_v2_premium.glb",
+      "runtimeModel": "assets/3d/buildings/__recruitment_center_aero_probe.glb"
+    },
+    {
+      "id": "v3_solid",
+      "label": "V3 - Solid Frame",
+      "description": "Recruitment center body: more building / less glass. Heavy frame around a deep-set narrow warm curtain wall, shoulder windows, extra roof cap, flat-capped wings, bracketed canopy, small cyan roof beacon. The most solid civic take.",
+      "model": "assets/3d/buildings/recruitment_center_faithful_v3_solid.glb"
+    }
+  ],
+  "phases": {
+    "phase_0": {
+      "model": "assets/3d/buildings/recruitment_center_faithful_phase_0.glb",
+      "runtimeModel": "assets/3d/buildings/__recruitment_center_phase_0_aero_probe.glb",
+      "fallback2d": true
+    },
+    "phase_1": {
+      "model": "assets/3d/buildings/recruitment_center_faithful_phase_1.glb",
+      "runtimeModel": "assets/3d/buildings/__recruitment_center_phase_1_aero_probe.glb",
+      "fallback2d": true
+    }
+  },
+  "phaseNote": "Optional construction-state siblings derived from the accepted v2_premium online body (same origin/frame/materials). Kept simple per the contract: phase_0 atrium structural frame (plinth, pylons, back wall, ring beams, wing footings), phase_1 shell + facade arriving with ALL-DARK glazing, wrapped wing, portico columns without the canopy, and no roof beacon. Warm inhabited windows, lobby glow, bollard lamps, and the cyan beacon arrive only at online. Construction dressing is the shared colony-canonical kit. Runtime selects min(1, materialsDeposited); missing GLBs fall back to the 2D renderer."
+}

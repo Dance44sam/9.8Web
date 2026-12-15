@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "note": "Visual-only satellite family bodies integrated at runtime for tracking small/large and private-contract variants. Gameplay remains on the existing satellite objects; 2D loops are retained as fallback and for scan/heat FX.",
+  "scope": "satelliteBodiesOnly",
+  "axis": {
+    "up": "+Y",
+    "span": "X",
+    "depth": "Z",
+    "spin": "runtime Z rotation"
+  },
+  "units": "blender",
+  "family": "satellites",
+  "origin": "busCenter",
+  "unitsPerGame": 0.1,
+  "approvalView": "fixed orthographic front; sun-sweep + grayscale verified (free-spinning objects must read at any roll)",
+  "neonCounterpart": {
+    "tracking": "rendering/telescope-sat-renderer.js (small hue 180 sc 1.8 / large hue 45 sc 2.2, variant-0 silhouettes)",
+    "private": "ui.js private satellite loop (~8060), variants 0..3, company hue accents (default 300)",
+    "keptIn2D": [
+      "scan cone FX",
+      "heat glow",
+      "company-hue tint (runtime emissive tint option at integration)"
+    ]
+  },
+  "variants": [
+    {
+      "id": "tracking_small",
+      "label": "Tracking Satellite \u2014 Small",
+      "description": "Small deployed tracking/telescope satellite: box bus, upward parabolic dish with tripod feed, flat solar wings, green status LED, restrained cyan sensor strip. Scan cone stays a 2D effect.",
+      "kind": "tracking",
+      "tier": "small",
+      "nominalGameSpan": 75.6,
+      "model": "assets/3d/satellites/satellite_tracking_small.glb"
+    },
+    {
+      "id": "tracking_large",
+      "label": "Tracking Satellite \u2014 Large",
+      "description": "Large deployed tracking/telescope satellite: horizontal optics tube with gold MLI wrap + trim bands, deep dark aperture, rear foil service module with comm dish, vertical solar arrays. Gold tier identity.",
+      "kind": "tracking",
+      "tier": "large",
+      "nominalGameSpan": 92.4,
+      "model": "assets/3d/satellites/satellite_tracking_large.glb"
+    },
+    {
+      "id": "private_p0_relay",
+      "label": "Private \u2014 Relay",
+      "description": "Private contract relay bird: box bus with conduit runs, LEFT comm dish with feed boom, twin 4-cell solar arrays, magenta status.",
+      "kind": "private",
+      "variant": 0,
+      "nominalGameSpan": 88.0,
+      "model": "assets/3d/satellites/satellite_private_p0_relay.glb"
+    },
+    {
+      "id": "private_p1_orb",
+      "label": "Private \u2014 Orb",
+      "description": "Private contract orb: ellipsoid pressure bus, equatorial frame band with six round ports, polar sensor + docking collar, two small panels.",
+      "kind": "private",
+      "variant": 1,
+      "nominalGameSpan": 56.0,
+      "model": "assets/3d/satellites/satellite_private_p1_orb.glb"
+    },
+    {
+      "id": "private_p2_dart",
+      "label": "Private \u2014 Dart",
+      "description": "Private contract dart: faceted bicone core with equator collar, thin faceted cell wings, spike antenna, magenta status.",
+      "kind": "private",
+      "variant": 2,
+      "nominalGameSpan": 56.0,
+      "model": "assets/3d/satellites/satellite_private_p2_dart.glb"
+    },
+    {
+      "id": "private_p3_hub",
+      "label": "Private \u2014 Hub",
+      "description": "Private contract hub: chamfered cube core with four status lamps + center sensor, side relay modules, long 6-cell solar arrays, top antenna.",
+      "kind": "private",
+      "variant": 3,
+      "nominalGameSpan": 104.0,
+      "model": "assets/3d/satellites/satellite_private_p3_hub.glb"
+    },
+    {
+      "id": "crate_pod",
+      "label": "Deployment Crate \u2014 Pod",
+      "description": "Countdown deployment crate (Holo Spinner): warm-white ratchet-strapped cargo pod with corner bumpers, RCS quads and a pulsing beacon. Authored at BODY span 1.0 so the runtime scale is the crate's 2D span in game px. The 2D countdown ring + seconds keep drawing on top; only the 2D box body is suppressed.",
+      "kind": "crate",
+      "nominalGameSpan": 1.0,
+      "model": "assets/3d/satellites/crate_deploy_pod.glb"
+    }
+  ]
+}

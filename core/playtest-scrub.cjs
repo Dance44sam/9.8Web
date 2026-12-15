@@ -1,0 +1,1 @@
+"use strict";function scrubText(e){return(null==e?"":String(e)).replace(/(?:file:\/\/\/?)?[A-Za-z]:[\\/][^\s"'<>]*/gi,"[path]").replace(/\\\\[^\s"'<>]+/g,"[path]").replace(/(?:^|\s)\/(?:[^\s/'")]+\/)*[^\s/'")]*/gm," [path]").replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi,"[email]")}module.exports={scrubText};

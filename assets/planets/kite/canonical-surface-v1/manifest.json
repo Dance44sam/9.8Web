@@ -1,0 +1,35 @@
+{
+  "format": "factory-canonical-persisted-geometry/v1",
+  "kind": "persisted-height-atlas",
+  "bodyKey": "kite",
+  "surfaceRevision": 2,
+  "terrainProgramRevision": "height-program-v3-exact-corners",
+  "asset": {
+    "path": "assets/planets/kite/canonical-surface-v1/height.png",
+    "sha256": "06f77bbe061eb87e4fc36d6423369c7f7ed2e889373cb8d52d7f7e22cbff7670",
+    "byteLength": 12360507,
+    "layout": "cube-atlas-3x2",
+    "faceSize": 1024,
+    "width": 3072,
+    "height": 2048
+  },
+  "decode": {
+    "encoding": "uint16-rg-be",
+    "valueSpace": "normalized-height",
+    "filter": "nearest-fetch-manual-bilinear",
+    "addressMode": "clamp-to-face",
+    "crossFaceInterpolation": false,
+    "faceInsetTexels": 1.5,
+    "encodeRange": [
+      -0.33,
+      0.11
+    ],
+    "reliefScale": 0.5
+  },
+  "authoring": {
+    "tool": "tools/bake_height_atlas.js",
+    "zoomLevel": 4,
+    "angleBackend": "vulkan",
+    "renderer": "ANGLE (NVIDIA, Vulkan 1.4.341 (NVIDIA NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D19)), NVIDIA)"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "format": "factory-canonical-body-sidecar/v1",
+  "bodyKey": "vesper",
+  "generatedBy": "tools/publish_body.mjs",
+  "publicationSequence": 16,
+  "facePolicy": {
+    "version": "face-by-radius-2",
+    "faceSize": 512,
+    "policyFace": 512,
+    "policyRadiusWu": 1408,
+    "offPolicy": false
+  },
+  "terrain": {
+    "heightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "fragmentHeightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "heightAtlas": {
+      "url": "assets/planets/vesper/canonical-surface-v1/height.png",
+      "faceSize": 512,
+      "encodeMin": -0.21,
+      "encodeSpan": 0.28
+    },
+    "canonicalGeometry": {
+      "surfaceRevision": 2,
+      "manifestPath": "assets/planets/vesper/canonical-surface-v1/manifest.json",
+      "manifestSha256": "630a5cfed6c1753672e14bef2ed4d62f9b49d8134f426714b9cae12cfed53b77",
+      "heightSha256": "be9e66a3d08401011c1a4919e5dff240106dc1f005091ec81246ef7403b5dfb5"
+    },
+    "colliderSource": "json"
+  },
+  "publication": {
+    "bodyName": "Vesper",
+    "hudLabel": "VESPER",
+    "foundationMode": "canonical"
+  },
+  "contact": {
+    "bodyRadiusWu": 1408,
+    "halfCoverageRad": 0.0322,
+    "ring": {
+      "count": 163,
+      "anchorRad": -1.5707963267948966,
+      "forceAnchorChunk": false
+    },
+    "capture": null,
+    "maxAssetBytes": 2097152,
+    "colliderSmoothing": "none"
+  }
+}

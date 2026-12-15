@@ -1,0 +1,50 @@
+{
+  "format": "factory-canonical-body-sidecar/v1",
+  "bodyKey": "rook",
+  "generatedBy": "tools/publish_body.mjs",
+  "publicationSequence": 20,
+  "facePolicy": {
+    "version": "face-by-radius-2",
+    "faceSize": 1024,
+    "policyFace": 1024,
+    "policyRadiusWu": 2096,
+    "offPolicy": false
+  },
+  "terrain": {
+    "heightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "fragmentHeightGLSL": "\nfloat heightField(vec3 sp) {\n  return factoryHeightAtlasSample(normalize(sp));\n}\n",
+    "heightAtlas": {
+      "url": "assets/planets/rook/canonical-surface-v1/height.png",
+      "faceSize": 1024,
+      "encodeMin": 0.07,
+      "encodeSpan": 0.71
+    },
+    "canonicalGeometry": {
+      "surfaceRevision": 2,
+      "manifestPath": "assets/planets/rook/canonical-surface-v1/manifest.json",
+      "manifestSha256": "bfdb19b83816d7a2d05e066a0f7123baf17439d4d32f63d3eeba7f19f563c468",
+      "heightSha256": "4b8a2c4b033a1ebc454daf3484256a5829bda1c3fc1597043d880503c799c4a5"
+    },
+    "colliderSource": "json"
+  },
+  "publication": {
+    "bodyName": "Rook",
+    "hudLabel": "ROOK",
+    "foundationMode": "canonical"
+  },
+  "contact": {
+    "bodyRadiusWu": 2096,
+    "halfCoverageRad": 0.0216,
+    "ring": {
+      "count": 243,
+      "anchorRad": -1.5707963267948966,
+      "forceAnchorChunk": false
+    },
+    "capture": {
+      "height": 2048,
+      "masterShortPx": 2560
+    },
+    "maxAssetBytes": 5242880,
+    "colliderSmoothing": "none"
+  }
+}
